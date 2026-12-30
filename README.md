@@ -1,20 +1,16 @@
-# Andrew Lott · Lean formalizations
+# AI disclosure
 
-> **AI Disclosure**
->
-> The Lean formalizations produced for this project are 100% AI-generated. OpenAI Codex generated the accompanying notes from the Lean proofs and their verification output. Codex also created and organized this repository.
->
-> **Project credit**  Codex (6.3 Astra Ultra)
->
-> Third-party formalizations, libraries, and other contributions are credited separately.
+**Andrew Lott did not write any of the Lean code or proof notes for this project.**
+
+OpenAI Codex generated 100% of the new Lean code, wrote the notes from the Lean proofs and verification output, and created this repository. Third-party formalizations and libraries are credited separately.
+
+**Project credit**  Codex (6.3 Astra Ultra)
+
+[All 16 papers](#papers) · [Major theorem imports](#major-theorem-imports) · [Verification records](STATUS.md) · [Build instructions](BUILD.md)
 
 **Lean has verified the listed main results for 15 of the 16 papers.** The only incomplete formalization is *Notes and computations on forbidden differences*. Completing Table 1 reduces to [eight upper bounds](GoogleDeepMind/2508.03650/TABLE.md#outstanding-lean-checks).
 
 The audits trace each proof through all its dependencies, including imported theorems, to at most three standard Lean axioms — propositional extensionality (`propext`), the axiom of choice (`Classical.choice`) and quotient soundness (`Quot.sound`).
-
-Each README contains a summary of the results, brief notes on the proof and links to the Lean declarations.
-
-[Verification records](STATUS.md) · [Build instructions](BUILD.md)
 
 ## Papers
 
