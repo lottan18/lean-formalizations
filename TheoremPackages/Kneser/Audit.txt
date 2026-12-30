@@ -1,0 +1,12 @@
+Kneser.addition.{u} {G : Type u} [AddCommGroup G] [DecidableEq G] {A B : Finset G} (hA : A.Nonempty) (hB : B.Nonempty) :
+  (A + Cslib.Combinatorics.Additive.sumsetStabilizer (A + B)).card +
+      (B + Cslib.Combinatorics.Additive.sumsetStabilizer (A + B)).card ≤
+    (A + B).card + (Cslib.Combinatorics.Additive.sumsetStabilizer (A + B)).card
+'Kneser.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kneser.finite_family.{u} {G : Type u} [AddCommGroup G] [DecidableEq G] {k : ℕ} (hk : 1 ≤ k) {A : Fin k → Finset G}
+  (hA : ∀ (i : Fin k), (A i).Nonempty) :
+  have S := ∑ i, A i;
+  have H := Cslib.Combinatorics.Additive.sumsetStabilizer S;
+  ∑ i, (A i + H).card ≤ S.card + (k - 1) * H.card ∧ ∑ i, (A i).card ≤ S.card + (k - 1) * H.card
+'Kneser.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 202 theorems in 4 local modules.

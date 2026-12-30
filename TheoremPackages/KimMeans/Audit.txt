@@ -1,0 +1,13 @@
+KimMeans.lines {n : ℕ} (hn : 1 < n) (D : LottTheorems.Simplex.Kim.Domain n) (H : ℝ) (hH : 0 ≤ H) :
+  LottTheorems.Simplex.Kim.quotientIntegral D.set 1 H =
+    (SimplexDensity.UnimodularSpace.haarMeasure n) D.set *
+      ENNReal.ofReal (SimplexDensity.LatticeCount.kimLatticeCoefficient n 1 * H ^ n)
+'KimMeans.lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+KimMeans.lattices {n b : ℕ} (hb : 0 < b) (hn : b < n) (D : LottTheorems.Simplex.Kim.Domain n) (H : ℝ) (hH : 0 ≤ H) :
+  LottTheorems.Simplex.Kim.quotientIntegral D.set b H =
+    (SimplexDensity.UnimodularSpace.haarMeasure n) D.set *
+      ENNReal.ofReal (SimplexDensity.LatticeCount.kimLatticeCoefficient n b * H ^ n)
+'KimMeans.lattices' depends on axioms: [propext, Classical.choice, Quot.sound]
+KimMeans.flags {n : ℕ} (D : LottTheorems.Simplex.Kim.Domain n) : LottTheorems.Simplex.FlagIntegral n D.set
+'KimMeans.flags' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 1319 theorems in 103 local modules.

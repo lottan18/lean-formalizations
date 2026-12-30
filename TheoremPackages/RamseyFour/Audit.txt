@@ -1,0 +1,11 @@
+RamseyFour.bound : Early.Ramsey.number 4 3 ⋯ ≤ 62
+'RamseyFour.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamseyFour.no_coloring (c : Early.Ramsey.FKR.Host) : ¬Early.Ramsey.FKR.Good c
+'RamseyFour.no_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamseyFour.extension {c : Fin 15 → Fin 15 → Early.Ramsey.FKR.D} (h : Early.Ramsey.FKR.Good c) :
+  ∃ d, Early.Ramsey.FKR.Good d ∧ ∀ (x y : Fin 15), d x.castSucc y.castSucc = c x y
+'RamseyFour.extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+RamseyFour.classification {c : Early.Ramsey.FKR.P → Early.Ramsey.FKR.P → Early.Ramsey.FKR.D}
+  (h : Early.Ramsey.FKR.Good c) : Early.Ramsey.FKR.Represented c
+'RamseyFour.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 1484 theorems in 73 local modules.

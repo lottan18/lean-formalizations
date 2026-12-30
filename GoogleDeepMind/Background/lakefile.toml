@@ -1,0 +1,13 @@
+name = "LottBackground"
+defaultTargets = ["AuditWeil","AuditMeans"]
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "AuditWeil"
+
+[[lean_lib]]
+name = "AuditMeans"

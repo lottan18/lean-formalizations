@@ -1,0 +1,3 @@
+'SquarePaper.signedUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePaper.noSquareDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePaper.signedLower' depends on axioms: [propext, Classical.choice, Quot.sound]

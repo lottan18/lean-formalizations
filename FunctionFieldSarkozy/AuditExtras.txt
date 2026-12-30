@@ -1,0 +1,2 @@
+'FunctionFieldSarkozy.Paper.odd_size_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.odd_first_row' depends on axioms: [propext, Classical.choice, Quot.sound]

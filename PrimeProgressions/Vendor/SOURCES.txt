@@ -1,0 +1,8 @@
+https://github.com/AxiomMath/PrimeGapsLib/tree/1faa7b14e82ddebc2772dfb9153922f01b106477
+https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac
+https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/0f15a38c619298b5cd786d39a84dd4bb8997324c
+https://github.com/kimihiro64/Robin1984/tree/bfa72aec0c25c8ee29cefe4449d778ff30412bee
+https://github.com/hanwenzhu/LeanArchitect/tree/d9013cc08bd2b5483e837368dfa4cc7ead92a5c2
+
+The three modified files in PrimeGapsTheory/NumberTheory carry local change notices.
+Maynard/Margin.lean adapts the proofs by Axiom Math under the same Apache 2.0 license.

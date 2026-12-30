@@ -1,0 +1,163 @@
+Passed. Audited 1051 declarations, including 824 theorem declarations, in 68 modules with declarations.
+'FunctionFieldSarkozy.Paper.theorem_1_lower_char_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Correction.theorem_1_lower_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_upper_of_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.full_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.proposition_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.proposition_5_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.proposition_5_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.theorem_1_upper_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.lemma_3_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.theorem_1_upper_of_prime_and_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldSarkozy.Paper.denominator_combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.lambdaCoefficient_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.proposition_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.corollary_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.theorem_1_upper_of_hayes_and_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldSarkozy.Paper.lemma_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.gcd_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Series.times_controlled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.pair_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.triple_coefficient_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.theorem_1_upper_of_hayes_and_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldSarkozy.Paper.Tail.lemma_9_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Tail.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Tail.lemma_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Tail.corollary_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.proposition_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.theorem_1_upper_of_hayes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.corollary_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.small_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.lemma_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.theorem_F_of_pollack_and_weil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldSarkozy.Paper.theorem_1_upper_of_pollack_and_weil' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FunctionFieldSarkozy.D_is_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.shiftedD_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_lower_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_upper_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldSarkozy.theorem_1_lower_D.{u_2} (K : Type u_2) [Field K] [Fintype K] {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Real.exp ((gamma K * Real.log 2 - ε) * ↑N * Real.log ↑(Fintype.card K) / (↑(Fintype.card K) * Real.log ↑N)) ≤
+      ↑(D K N)
+FunctionFieldSarkozy.theorem_1_upper_D.{u_1} {K : Type u_1} [Field K] [Fintype K] (h : ringChar K ≠ 2)
+  (p : Hayes.Pollack K) (w : Hayes.Weil22 K) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C, 0 < C ∧ ∀ᶠ (N : ℕ) in Filter.atTop, ↑(D K N) ≤ C * ↑(Fintype.card K) ^ ((↑N + 1) * (11 / 12 + ε))
+FunctionFieldSarkozy.shiftedD_eq.{u_1} {K : Type u_1} [Field K] [Fintype K] {a : K} (ha : a ≠ 0) (N : ℕ) :
+  shiftedD a N = D K N
+def FunctionFieldSarkozy.Paper.Hayes.Pollack.{u_2} : (K : Type u_2) → [Field K] → [Fintype K] → Prop :=
+fun K [Field K] [Fintype K] =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (χ ρ : AddChar (Polynomial K) ℂ) (r : Polynomial K),
+        Approximation n χ ρ r →
+          ‖∑ p ∈ Hayes.irreducibles K n, χ p - ↑(muOverPhi r) * (Hayes.phase n (ρ * χ) * ↑(primeCount K n))‖ ≤
+            ↑(Fintype.card K) ^ (↑n - ↑(n / 2) / 2)
+def FunctionFieldSarkozy.Paper.Hayes.Weil22.{u_2} : (K : Type u_2) → [Field K] → [Fintype K] → Prop :=
+fun K [Field K] [Fintype K] =>
+  ∀ (n : ℕ),
+    0 < n →
+      ∀ (r : Polynomial K),
+        r.Monic →
+          ∀ (ν : AddChar (Hayes.U r) ℂ),
+            ν ≠ 1 →
+              ‖Hayes.psi n ν‖ ≤
+                (↑r.natDegree - 1) * ↑(Fintype.card K) ^ (↑n / 2) +
+                  ∑ k ∈ Finset.range n with 0 < k ∧ k ∣ n ∧ k ≤ n / 2, ↑k * ↑(primeCount K k)
+'FunctionFieldSarkozy.Paper.Hayes.weil22_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.pollack_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_upper_D_of_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldSarkozy.theorem_1_upper_D_of_trace.{u_1} {K : Type u_1} [Field K] [Fintype K] (h : ringChar K ≠ 2)
+  (t : FunctionFieldSarkozy.Paper.Hayes.TraceFormula K) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop, ↑(FunctionFieldSarkozy.D K N) ≤ C * ↑(Fintype.card K) ^ ((↑N + 1) * (11 / 12 + ε))
+def FunctionFieldSarkozy.Paper.Hayes.TraceFormula.{u_2} : (K : Type u_2) → [Field K] → [Fintype K] → Prop :=
+fun K [Field K] [Fintype K] =>
+  ∀ (r : Polynomial K),
+    r.Monic →
+      ∀ (ℓ : ℕ) (ν : AddChar (FunctionFieldSarkozy.Paper.Hayes.Classes r ℓ) ℂ),
+        ν ≠ 1 →
+          ∃ d α,
+            d + 1 ≤ ℓ + r.natDegree ∧
+              (∀ (i : Fin d), ‖α i‖ ≤ √↑(Fintype.card K)) ∧
+                ∀ (n : ℕ),
+                  0 < n →
+                    FunctionFieldSarkozy.Paper.Hayes.powerSum ν n 1 +
+                        ∑ k ∈ FunctionFieldSarkozy.Paper.Hayes.proper n,
+                          FunctionFieldSarkozy.Paper.Hayes.powerSum ν k (n / k) =
+                      -∑ i, α i ^ n
+'FunctionFieldSarkozy.Paper.Hayes.trace_of_inverse_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_upper_D_of_inverse_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldSarkozy.theorem_1_upper_D_of_inverse_roots.{u_1} {K : Type u_1} [Field K] [Fintype K] (h : ringChar K ≠ 2)
+  (w : FunctionFieldSarkozy.Paper.Hayes.InverseRootBound K) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop, ↑(FunctionFieldSarkozy.D K N) ≤ C * ↑(Fintype.card K) ^ ((↑N + 1) * (11 / 12 + ε))
+def FunctionFieldSarkozy.Paper.Hayes.InverseRootBound.{u_2} : (K : Type u_2) → [Field K] → [Fintype K] → Prop :=
+fun K [Field K] [Fintype K] =>
+  ∀ (r : Polynomial K),
+    r.Monic →
+      ∀ (ℓ : ℕ) (ν : AddChar (FunctionFieldSarkozy.Paper.Hayes.Classes r ℓ) ℂ),
+        ν ≠ 1 →
+          ∃ d α,
+            d + 1 ≤ ℓ + r.natDegree ∧
+              (∀ (i : Fin d), ‖α i‖ ≤ √↑(Fintype.card K)) ∧
+                ∀ (n : ℕ),
+                  Polynomial.X ^ (n + 1) ∣
+                    FunctionFieldSarkozy.Paper.Hayes.inverseEuler ν n *
+                        FunctionFieldSarkozy.Paper.Hayes.rootsProduct α -
+                      1
+'FunctionFieldSarkozy.Paper.Hayes.euler_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.L_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.inverse_roots_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.pollack_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.weil22_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_upper_D_of_grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldSarkozy.theorem_1_upper_D_of_grh.{u_1} {K : Type u_1} [Field K] [Fintype K] (h : ringChar K ≠ 2)
+  (w : FunctionFieldSarkozy.Paper.Hayes.GRH K) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop, ↑(FunctionFieldSarkozy.D K N) ≤ C * ↑(Fintype.card K) ^ ((↑N + 1) * (11 / 12 + ε))
+def FunctionFieldSarkozy.Paper.Hayes.GRH.{u_2} : (K : Type u_2) → [Field K] → [Fintype K] → Prop :=
+fun K [Field K] [Fintype K] =>
+  ∀ (r : Polynomial K),
+    r.Monic →
+      ∀ (ℓ : ℕ) (ν : AddChar (FunctionFieldSarkozy.Paper.Hayes.Classes r ℓ) ℂ),
+        ν ≠ 1 → ∀ (z : ℂ), (FunctionFieldSarkozy.Paper.Hayes.L ν).IsRoot z → ‖z⁻¹‖ ≤ √↑(Fintype.card K)
+def FunctionFieldSarkozy.Paper.Hayes.L.{u_1} : {K : Type u_1} →
+  [inst : Field K] →
+    [Fintype K] →
+      {ℓ : ℕ} → {r : Polynomial K} → AddChar (FunctionFieldSarkozy.Paper.Hayes.Classes r ℓ) ℂ → Polynomial ℂ :=
+fun {K} [Field K] [Fintype K] {ℓ} {r} ν =>
+  ∑ k ∈ Finset.range (ℓ + r.natDegree), Polynomial.C (FunctionFieldSarkozy.Paper.Hayes.weight ν k ∅) * Polynomial.X ^ k
+'PaperLib.Polynomial.norm_inv_root_hayesLPoly_eq_one_or_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.Paper.Hayes.grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_lower_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FunctionFieldSarkozy.theorem_1_upper_D_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldSarkozy.theorem_1.{u_2} (K : Type u_2) [Field K] [Fintype K] :
+  FunctionFieldSarkozy.Lower K ∧ (ringChar K ≠ 2 → FunctionFieldSarkozy.Upper K)
+FunctionFieldSarkozy.theorem_1_lower_D.{u_2} (K : Type u_2) [Field K] [Fintype K] {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    Real.exp
+        ((FunctionFieldSarkozy.gamma K * Real.log 2 - ε) * ↑N * Real.log ↑(Fintype.card K) /
+          (↑(Fintype.card K) * Real.log ↑N)) ≤
+      ↑(FunctionFieldSarkozy.D K N)
+FunctionFieldSarkozy.theorem_1_upper_D_unconditional.{u_1} {K : Type u_1} [Field K] [Fintype K] (h : ringChar K ≠ 2)
+  {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop, ↑(FunctionFieldSarkozy.D K N) ≤ C * ↑(Fintype.card K) ^ ((↑N + 1) * (11 / 12 + ε))

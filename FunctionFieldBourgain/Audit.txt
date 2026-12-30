@@ -1,0 +1,594 @@
+Passed. Audited 1158 declarations, including 878 theorem declarations, in 96 modules with declarations.
+Verified proof dependencies for FunctionFieldBourgain.Arxiv.theorem_2 [FunctionFieldBourgain.EC.lemma_2_1,
+ FunctionFieldBourgain.EC.lemma_4_3,
+ FunctionFieldBourgain.EC.singular_bound,
+ FunctionFieldBourgain.EC.regular_moment,
+ FunctionFieldBourgain.EC.recurrence,
+ FunctionFieldBourgain.EC.high_moment,
+ FunctionFieldBourgain.LLWProof.prime_count,
+ FunctionFieldBourgain.LLWProof.kg_partition,
+ FunctionFieldBourgain.LLWProof.approximate_moment,
+ FunctionFieldBourgain.preliminary,
+ FunctionFieldBourgain.short_scale_fixed,
+ FunctionFieldBourgain.epsilonfree_fixed,
+ FunctionFieldBourgain.epsilonfree43,
+ FunctionFieldBourgain.Supplement.repeat_complete,
+ FunctionFieldBourgain.GaussSumBound,
+ FunctionFieldBourgain.minorarcestimate,
+ FunctionFieldBourgain.major_arc,
+ FunctionFieldBourgain.outermajorreduction,
+ FunctionFieldBourgain.Crosc,
+ FunctionFieldBourgain.D_maximal,
+ FunctionFieldBourgain.linear_maximal,
+ FunctionFieldBourgain.transfer,
+ FunctionFieldBourgain.normal_form,
+ FunctionFieldBourgain.osc_maximal,
+ FunctionFieldBourgain.osc_implies_ae,
+ FunctionFieldBourgain.norm_convergence_of_ae,
+ FunctionFieldBourgain.Arxiv.finiteOsc_le]
+Verified proof dependencies for FunctionFieldBourgain.Arxiv.theorem_6 [FunctionFieldBourgain.EC.lemma_2_1,
+ FunctionFieldBourgain.EC.lemma_4_3,
+ FunctionFieldBourgain.EC.singular_bound,
+ FunctionFieldBourgain.EC.regular_moment,
+ FunctionFieldBourgain.EC.recurrence,
+ FunctionFieldBourgain.EC.high_moment,
+ FunctionFieldBourgain.LLWProof.prime_count,
+ FunctionFieldBourgain.LLWProof.kg_partition,
+ FunctionFieldBourgain.LLWProof.approximate_moment,
+ FunctionFieldBourgain.preliminary,
+ FunctionFieldBourgain.short_scale_fixed,
+ FunctionFieldBourgain.epsilonfree_fixed,
+ FunctionFieldBourgain.Approx.reduced]
+Verified proof dependencies for FunctionFieldBourgain.Arxiv.theorem_7 [FunctionFieldBourgain.EC.lemma_2_1,
+ FunctionFieldBourgain.EC.lemma_4_3,
+ FunctionFieldBourgain.EC.singular_bound,
+ FunctionFieldBourgain.EC.regular_moment,
+ FunctionFieldBourgain.EC.recurrence,
+ FunctionFieldBourgain.EC.high_moment,
+ FunctionFieldBourgain.LLWProof.prime_count,
+ FunctionFieldBourgain.LLWProof.kg_partition,
+ FunctionFieldBourgain.LLWProof.approximate_moment,
+ FunctionFieldBourgain.preliminary,
+ FunctionFieldBourgain.short_scale_fixed,
+ FunctionFieldBourgain.epsilonfree_fixed]
+Verified proof dependencies for FunctionFieldBourgain.AtInfinity.theorem_6 [FunctionFieldBourgain.EC.lemma_2_1,
+ FunctionFieldBourgain.EC.lemma_4_3,
+ FunctionFieldBourgain.EC.singular_bound,
+ FunctionFieldBourgain.EC.regular_moment,
+ FunctionFieldBourgain.EC.recurrence,
+ FunctionFieldBourgain.EC.high_moment,
+ FunctionFieldBourgain.LLWProof.prime_count,
+ FunctionFieldBourgain.LLWProof.kg_partition,
+ FunctionFieldBourgain.LLWProof.approximate_moment,
+ FunctionFieldBourgain.preliminary,
+ FunctionFieldBourgain.short_scale_fixed,
+ FunctionFieldBourgain.epsilonfree_fixed,
+ FunctionFieldBourgain.AtInfinity.reduced_coprime,
+ FunctionFieldBourgain.AtInfinity.ord_accuracy]
+Verified proof dependencies for FunctionFieldBourgain.AtInfinity.theorem_7 [FunctionFieldBourgain.EC.lemma_2_1,
+ FunctionFieldBourgain.EC.lemma_4_3,
+ FunctionFieldBourgain.EC.singular_bound,
+ FunctionFieldBourgain.EC.regular_moment,
+ FunctionFieldBourgain.EC.recurrence,
+ FunctionFieldBourgain.EC.high_moment,
+ FunctionFieldBourgain.LLWProof.prime_count,
+ FunctionFieldBourgain.LLWProof.kg_partition,
+ FunctionFieldBourgain.LLWProof.approximate_moment,
+ FunctionFieldBourgain.preliminary,
+ FunctionFieldBourgain.short_scale_fixed,
+ FunctionFieldBourgain.epsilonfree_fixed,
+ FunctionFieldBourgain.AtInfinity.approx_pair]
+Verified proof dependencies for FunctionFieldBourgain.AtInfinity.corollary_C_3 [FunctionFieldBourgain.EC.lemma_2_1,
+ FunctionFieldBourgain.EC.lemma_4_3,
+ FunctionFieldBourgain.EC.singular_bound,
+ FunctionFieldBourgain.EC.regular_moment,
+ FunctionFieldBourgain.EC.recurrence,
+ FunctionFieldBourgain.EC.high_moment,
+ FunctionFieldBourgain.LLWProof.prime_count,
+ FunctionFieldBourgain.LLWProof.kg_partition,
+ FunctionFieldBourgain.LLWProof.approximate_moment,
+ FunctionFieldBourgain.preliminary,
+ FunctionFieldBourgain.short_scale_fixed,
+ FunctionFieldBourgain.epsilonfree_fixed,
+ FunctionFieldBourgain.Supplement.repeat_complete,
+ FunctionFieldBourgain.AtInfinity.residue_fraction,
+ FunctionFieldBourgain.Arxiv.height_frac]
+def FunctionFieldBourgain.Arxiv.Bounds.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℂ) → (ℕ → Ω → ℂ) → ℝ → ℝ → Prop :=
+fun {Ω} [MeasurableSpace Ω] μ g A C D =>
+  ⨆ m, ⨆ a, Arxiv.finiteOsc μ A a ^ (1 / 2) ≤ ENNReal.ofReal C * MeasureTheory.eLpNorm g 2 μ ∧
+    (∫⁻ (x : Ω), ⨆ n, ⨆ (_ : 0 < n), ‖A n x‖ₑ ^ 2 ∂μ) ^ (1 / 2) ≤ ENNReal.ofReal D * MeasureTheory.eLpNorm g 2 μ ∧
+      (∀ᵐ (x : Ω) ∂μ, ∃ c, Filter.Tendsto (fun n => A n x) Filter.atTop (nhds c)) ∧
+        ∃ g₀,
+          MeasureTheory.MemLp g₀ 2 μ ∧
+            Filter.Tendsto (fun n => MeasureTheory.eLpNorm (A n - g₀) 2 μ) Filter.atTop (nhds 0)
+def FunctionFieldBourgain.Arxiv.finiteOsc.{u_1} : {Ω : Type u_1} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (ℕ → Ω → ℂ) → {m : ℕ} → Arxiv.Partition m → ENNReal :=
+fun {Ω} [MeasurableSpace Ω] μ A {m} a =>
+  ∫⁻ (x : Ω), ∑ j, ⨆ n ∈ Finset.Ico (a.n j.castSucc) (a.n j.succ), ‖A n x - A (a.n j.succ) x‖ₑ ^ 2 ∂μ
+def FunctionFieldBourgain.jointAverage.{u, u_3} : {F : Type u} →
+  [inst : Field F] →
+    [Fintype F] →
+      {Ω : Type u_3} →
+        [inst_2 : MeasurableSpace Ω] →
+          {μ : MeasureTheory.Measure Ω} →
+            {ℓ : ℕ} → (Fin ℓ → Polynomial (Polynomial F)) → (Fin ℓ → Action (Polynomial F) μ) → (Ω → ℂ) → ℕ → Ω → ℂ :=
+fun {F} [Field F] [Fintype F] {Ω} [MeasurableSpace Ω] {μ} {ℓ} P T g n x =>
+  (↑(Fintype.card F))⁻¹ ^ n * ∑ f ∈ ball F n, g (compose T (List.finRange ℓ) (fun i => Polynomial.eval f (P i)) x)
+def FunctionFieldBourgain.DiscreteTheorem.{u_4} : (F : Type u_4) → [Field F] → [Fintype F] → ℕ → Prop :=
+fun F [Field F] [Fintype F] p =>
+  ∀ (κ : Type) [Fintype κ] (r : κ → ℕ),
+    Function.Injective r → (∀ (i : κ), 0 < r i) → (∀ (i : κ), p.Coprime (r i)) → ∃ C, 0 < C ∧ C ≠ ⊤ ∧ DiscreteOsc F r C
+def FunctionFieldBourgain.EpsilonFree.{u_3} : (F : Type u_3) → [Field F] → [Fintype F] → ℕ → Prop :=
+fun F [Field F] [Fintype F] p =>
+  ∀ (κ : Type) [inst_2 : Fintype κ] (r : κ → ℕ),
+    Function.Injective r →
+      (∀ (i : κ), 0 < r i) →
+        ∃ c C D,
+          0 < c ∧
+            0 < C ∧
+              0 < D ∧
+                ∃ N,
+                  ∀ n ≥ N,
+                    ∀ (α : κ → Torus F) (η : ℝ),
+                      0 ≤ η →
+                        η ≤ c * ↑n →
+                          threshold F η ≤ ‖weyl r n α‖ₑ → ∀ (i : κ), StarMax p r i → Approx (r i) n (C * η + D) (α i)
+FunctionFieldBourgain.Arxiv.theorem_2.{v, u} {F : Type u} [Field F] [Fintype F] {ℓ : ℕ}
+  (P : Fin ℓ → Polynomial (Polynomial F)) :
+  ∃ C D,
+    0 < C ∧
+      0 < D ∧
+        ∀ (Ω : Type v) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.SigmaFinite μ]
+          (T : Fin ℓ → Action (Polynomial F) μ),
+          CommuteActions T → ∀ (g : Ω → ℂ), MeasureTheory.MemLp g 2 μ → Arxiv.Bounds μ g (jointAverage P T g) C D
+'FunctionFieldBourgain.Arxiv.theorem_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.theorem_3.{u, u_1} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {k : ℕ} {r : Fin k → ℕ}
+  (hi : StrictMono r) (hr : ∀ (i : Fin k), 0 < r i) (hp : ∀ (i : Fin k), p.Coprime (r i))
+  (T : Fin k → Action (Polynomial F) μ) (hc : CommuteActions T) {g : Ω → ℂ} (hg : MeasureTheory.MemLp g 2 μ) :
+  ∀ᵐ (x : Ω) ∂μ,
+    ∃ a,
+      Filter.Tendsto
+        (fun n => (↑(Fintype.card F))⁻¹ ^ n * ∑ f ∈ ball F n, g (compose T (List.finRange k) (fun i => f ^ r i) x))
+        Filter.atTop (nhds a)
+'FunctionFieldBourgain.Arxiv.theorem_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.theorem_4.{v, u} {F : Type u} [Field F] [Fintype F] {k : ℕ} (r : Fin k → ℕ) :
+  ∃ C,
+    0 < C ∧
+      C ≠ ⊤ ∧
+        ∀ (Ω : Type v) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.SigmaFinite μ]
+          (T : Fin k → Action (Polynomial F) μ),
+          CommuteActions T →
+            ∀ (g : Ω → ℂ),
+              MeasureTheory.MemLp g 2 μ →
+                OscBound μ
+                  (fun n x =>
+                    (↑(Fintype.card F))⁻¹ ^ n * ∑ f ∈ ball F n, g (compose T (List.finRange k) (fun i => f ^ r i) x))
+                  (C * energy μ g)
+'FunctionFieldBourgain.Arxiv.theorem_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.theorem_5.{u_2} (F : Type u_2) [Field F] [Fintype F] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP F p] : DiscreteTheorem F p
+'FunctionFieldBourgain.Arxiv.theorem_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.theorem_6.{u_1} (F : Type u_1) [Field F] [Fintype F] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP F p] : LLW F p
+'FunctionFieldBourgain.Arxiv.theorem_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.theorem_7.{u_1} (F : Type u_1) [Field F] [Fintype F] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP F p] : EpsilonFree F p
+'FunctionFieldBourgain.Arxiv.theorem_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.corollary_C_1.{u_2} (F : Type u_2) [Field F] [Fintype F] (p : ℕ) [Fact (Nat.Prime p)]
+  [CharP F p] : CorollaryC2 F p
+'FunctionFieldBourgain.Arxiv.corollary_C_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FunctionFieldBourgain.AtInfinity.OrdLT.{u_1} : {F : Type u_1} → [inst : Field F] → LaurentSeries F → ℝ → Prop :=
+fun {F} [Field F] x t => x = 0 ∨ -↑(HahnSeries.order x) < t
+def FunctionFieldBourgain.AtInfinity.Pair.{u_1} : {F : Type u_1} →
+  [inst : Field F] → ℕ → ℕ → ℝ → LaurentSeries F → Prop :=
+fun {F} [Field F] k n L x =>
+  ∃ a g,
+    g.Monic ∧
+      IsCoprime a g ∧ AtInfinity.OrdLT (AtInfinity.embed g * x - AtInfinity.embed a) (-↑k * ↑n + L) ∧ ↑g.natDegree ≤ L
+def FunctionFieldBourgain.AtInfinity.exponentialSum.{u_1} : {F : Type u_1} →
+  [inst : Field F] → [Fintype F] → {ι : Type} → [Fintype ι] → (ι → ℕ) → ℕ → (ι → LaurentSeries F) → ℂ :=
+fun {F} [Field F] [Fintype F] {ι} [Fintype ι] r n x =>
+  ∑ f ∈ ball F n, (traceCharacter F) ((∑ i, x i * AtInfinity.embed f ^ r i).coeff 1)
+FunctionFieldBourgain.Arxiv.proposition_B_1.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} (F : Type u_2) [Field F]
+  [Fintype F] (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i) :
+  ∃ A c,
+    A ≠ ⊤ ∧
+      0 < c ∧
+        ∀ (n : ℕ) (β : ι → Torus F) (i : ι),
+          StarMax p r i →
+            ∀ (d : ℤ), Arxiv.ShiftedOrder (r i * n) d (β i) → d < ↑n → ‖weyl r n β‖ₑ ≤ A * threshold F (c * ↑d)
+'FunctionFieldBourgain.Arxiv.proposition_B_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.corollary_C_2.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} {p : ℕ} [Fact (Nat.Prime p)]
+  (F : Type u_2) [Field F] [Fintype F] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), p.Coprime (r i)) :
+  ∃ A c,
+    A ≠ ⊤ ∧
+      0 < c ∧
+        ∀ (n : ℕ) (β : ι → Torus F) (i : ι) (d : ℤ),
+          Arxiv.ShiftedOrder (r i * n) d (β i) → 2 * d < ↑n → ‖weyl r n β‖ₑ ≤ A * threshold F (c * ↑d)
+'FunctionFieldBourgain.Arxiv.corollary_C_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Arxiv.corollary_C_3.{u_2} {ι : Type} [Fintype ι] {p : ℕ} [Fact (Nat.Prime p)] {r : ι → ℕ}
+  (F : Type u_2) [Field F] [Fintype F] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), p.Coprime (r i)) :
+  ∃ B γ,
+    B ≠ ⊤ ∧
+      0 < γ ∧
+        ∀ (h : Polynomial F),
+          h.Monic →
+            ∀ (a : ι → Polynomial F),
+              IsCoprime h (Finset.univ.gcd a) → ‖Arxiv.gauss r a h‖ₑ ≤ B * threshold F (γ * ↑h.natDegree)
+'FunctionFieldBourgain.Arxiv.corollary_C_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.theorem_6.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} (F : Type u_2) [Field F] [Fintype F]
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i) :
+  ∃ c C,
+    0 < c ∧
+      0 < C ∧
+        ∀ (ε : ℝ),
+          0 < ε →
+            ∃ N,
+              ∀ n ≥ N,
+                ∀ (x : ι → LaurentSeries F) (η : ℝ),
+                  0 ≤ η →
+                    η ≤ c * ↑n →
+                      ↑(Fintype.card F) ^ (↑n - η) ≤ ‖AtInfinity.exponentialSum r n x‖ₑ →
+                        ∀ (i : ι), StarMax p r i → AtInfinity.Pair (r i) n (ε * ↑n + C * η) (x i)
+'FunctionFieldBourgain.AtInfinity.theorem_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.theorem_7.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} (F : Type u_2) [Field F] [Fintype F]
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i) :
+  ∃ c C D,
+    0 < c ∧
+      0 < C ∧
+        0 < D ∧
+          ∃ N,
+            ∀ n ≥ N,
+              ∀ (x : ι → LaurentSeries F) (η : ℝ),
+                0 ≤ η →
+                  η ≤ c * ↑n →
+                    ↑(Fintype.card F) ^ (↑n - η) ≤ ‖AtInfinity.exponentialSum r n x‖ₑ →
+                      ∀ (i : ι), StarMax p r i → AtInfinity.Pair (r i) n (C * η + D) (x i)
+'FunctionFieldBourgain.AtInfinity.theorem_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.proposition_B_1.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} (F : Type u_2) [Field F]
+  [Fintype F] (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i) :
+  ∃ A c,
+    A ≠ ⊤ ∧
+      0 < c ∧
+        ∀ (n : ℕ) (x : ι → LaurentSeries F) (i : ι),
+          StarMax p r i →
+            0 < HahnSeries.order (x i) →
+              have d := ↑(r i * n) - HahnSeries.order (x i);
+              d < ↑n → ‖AtInfinity.exponentialSum r n x‖ₑ ≤ A * ↑(Fintype.card F) ^ (↑n - c * ↑d)
+'FunctionFieldBourgain.AtInfinity.proposition_B_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.corollary_C_1.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} {p : ℕ} [Fact (Nat.Prime p)]
+  (F : Type u_2) [Field F] [Fintype F] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), p.Coprime (r i)) :
+  ∃ c C D,
+    0 < c ∧
+      0 < C ∧
+        0 < D ∧
+          ∃ N,
+            ∀ n ≥ N,
+              ∀ (x : ι → LaurentSeries F) (η : ℝ),
+                0 ≤ η →
+                  η ≤ c * ↑n →
+                    ↑(Fintype.card F) ^ (↑n - η) ≤ ‖AtInfinity.exponentialSum r n x‖ₑ →
+                      ∀ (i : ι), AtInfinity.Pair (r i) n (C * η + D) (x i)
+'FunctionFieldBourgain.AtInfinity.corollary_C_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.corollary_C_2.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} {p : ℕ} [Fact (Nat.Prime p)]
+  (F : Type u_2) [Field F] [Fintype F] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), p.Coprime (r i)) :
+  ∃ A c,
+    A ≠ ⊤ ∧
+      0 < c ∧
+        ∀ (n : ℕ) (x : ι → LaurentSeries F) (i : ι),
+          0 < HahnSeries.order (x i) →
+            have d := ↑(r i * n) - HahnSeries.order (x i);
+            2 * d < ↑n → ‖AtInfinity.exponentialSum r n x‖ₑ ≤ A * ↑(Fintype.card F) ^ (↑n - c * ↑d)
+'FunctionFieldBourgain.AtInfinity.corollary_C_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.corollary_C_3.{u_2} {ι : Type} [Fintype ι] {r : ι → ℕ} {p : ℕ} [Fact (Nat.Prime p)]
+  (F : Type u_2) [Field F] [Fintype F] [CharP F p] (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i)
+  (hp : ∀ (i : ι), p.Coprime (r i)) :
+  ∃ B γ,
+    B ≠ ⊤ ∧
+      0 < γ ∧
+        ∀ (h : Polynomial F),
+          h.Monic →
+            ∀ (a : ι → Polynomial F),
+              IsCoprime h (Finset.univ.gcd a) →
+                ‖AtInfinity.exponentialSum r h.natDegree fun i => AtInfinity.embed (a i) / AtInfinity.embed h‖ₑ ≤
+                  B * ↑(Fintype.card F) ^ (↑h.natDegree - γ * ↑h.natDegree)
+'FunctionFieldBourgain.AtInfinity.corollary_C_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.AtInfinity.trivial_estimate.{u_1} {F : Type u_1} [Field F] [Fintype F] {ι : Type} [Fintype ι]
+  (r : ι → ℕ) (n : ℕ) (x : ι → LaurentSeries F) : ‖AtInfinity.exponentialSum r n x‖ₑ ≤ ↑(Fintype.card F) ^ n
+'FunctionFieldBourgain.AtInfinity.trivial_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Unconditional.theorem_1_2.{v, u} {F : Type u} [Field F] [Fintype F] {ℓ : ℕ}
+  (P : Fin ℓ → Polynomial (Polynomial F)) : PaperTheorem P
+'FunctionFieldBourgain.Unconditional.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Unconditional.number_theory.{u_2} (F : Type u_2) [Field F] [Fintype F] (p : ℕ)
+  [Fact (Nat.Prime p)] [CharP F p] : NumberTheory F p
+'FunctionFieldBourgain.Unconditional.number_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.preliminary.{u_1} (F : Type u_1) [Field F] [Fintype F] (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] :
+  Preliminary F p
+'FunctionFieldBourgain.preliminary' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.recurrence.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι] {p n : ℕ}
+  {r : ι → ℕ} {w : Polynomial F} [Fact (Nat.Prime p)] [CharP F p] (hw : Irreducible w) (hm : w.Monic)
+  (hn : w.natDegree ≤ n) (hk : 0 < EC.height p r) (hN : n ≤ EC.height p r * w.natDegree) (s : ℕ) :
+  LLWProof.J F p r (EC.rankSize p r + s) n ≤
+    2 *
+      (↑(EC.singular p r n w).card ^ 2 * LLWProof.J F p r s n +
+        (↑(Fintype.card F) ^ w.natDegree) ^ (2 * s) *
+          (↑(Fintype.card F) ^ (EC.rankSize p r * n) *
+            (EC.lifts F p r w.natDegree * LLWProof.J F p r s (n - w.natDegree))))
+'FunctionFieldBourgain.EC.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.high_moment.{u_2, u_4} {ι : Type u_2} [Fintype ι] {δ : ℝ} (F : Type u_4) [Field F] [Fintype F]
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] (r : ι → ℕ) (hδ : 0 < δ) (hδ' : δ ≤ 1) :
+  ∃ s,
+    0 < s ∧
+      ∃ B,
+        0 < B ∧ ∀ (n : ℕ), LLWProof.J F p r s n ≤ B * ↑(Fintype.card F) ^ ((↑(2 * s) - ↑(LLWProof.weight p r) + δ) * ↑n)
+'FunctionFieldBourgain.EC.high_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Approx.reduced.{u_1} {F : Type u_1} [Field F] {k n : ℕ} {α : Torus F} {L M : ℝ}
+  (h : Approx k n L α) (hLM : L ≤ M) : ∃ g, Reduced g (roundFrac α g) ∧ ↑g.natDegree ≤ M ∧ Accuracy k n M α g
+'FunctionFieldBourgain.Approx.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FunctionFieldBourgain.LLW.{u_3} : (F : Type u_3) → [Field F] → [Fintype F] → ℕ → Prop :=
+fun F [Field F] [Fintype F] p =>
+  ∀ (κ : Type) [inst_2 : Fintype κ] (r : κ → ℕ),
+    Function.Injective r →
+      (∀ (i : κ), 0 < r i) →
+        ∃ c C,
+          0 < c ∧
+            0 < C ∧
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ N,
+                    ∀ n ≥ N,
+                      ∀ (α : κ → Torus F) (η : ℝ),
+                        0 ≤ η →
+                          η ≤ c * ↑n →
+                            threshold F η ≤ ‖weyl r n α‖ₑ →
+                              ∀ (i : κ),
+                                StarMax p r i →
+                                  ∃ g,
+                                    Reduced g (roundFrac (α i) g) ∧
+                                      ↑g.natDegree ≤ ε * ↑n + C * η ∧ Accuracy (r i) n (ε * ↑n + C * η) (α i) g
+def FunctionFieldBourgain.GaussWithLinear.{u_3} : (F : Type u_3) → [Field F] → [Fintype F] → ℕ → Prop :=
+fun F [Field F] [Fintype F] p =>
+  ∀ (κ : Type) [inst_2 : Fintype κ] (r : κ → ℕ),
+    Function.Injective r →
+      (∀ (i : κ), 0 < r i) → (∀ (i : κ), p.Coprime (r i)) → (∃ i, r i = 1) → ∃ B z, B ≠ ⊤ ∧ z < 1 ∧ GaussDecay F r B z
+def FunctionFieldBourgain.PaperTheorem.{v, u} : {F : Type u} →
+  [inst : Field F] → [Fintype F] → {ℓ : ℕ} → (Fin ℓ → Polynomial (Polynomial F)) → Prop :=
+fun {F} [Field F] [Fintype F] {ℓ} P =>
+  ∃ C D,
+    0 < C ∧
+      C ≠ ⊤ ∧
+        0 < D ∧
+          D ≠ ⊤ ∧
+            ∀ (Ω : Type v) [inst_2 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.SigmaFinite μ]
+              (T : Fin ℓ → Action (Polynomial F) μ),
+              CommuteActions T → ∀ (g : Ω → ℂ), MeasureTheory.MemLp g 2 μ → Conclusions μ g (jointAverage P T g) C D
+def FunctionFieldBourgain.Conclusions.{u_3} : {Ω : Type u_3} →
+  [inst : MeasurableSpace Ω] → MeasureTheory.Measure Ω → (Ω → ℂ) → (ℕ → Ω → ℂ) → ENNReal → ENNReal → Prop :=
+fun {Ω} [MeasurableSpace Ω] μ g f C D =>
+  OscBound μ f (C * energy μ g) ∧
+    ∫⁻ (x : Ω), maximal fun n => f n x ∂μ ≤ D * energy μ g ∧
+      (∀ᵐ (x : Ω) ∂μ, ∃ c, Filter.Tendsto (fun n => f n x) Filter.atTop (nhds c)) ∧
+        ∃ g₀,
+          MeasureTheory.MemLp g₀ 2 μ ∧ Filter.Tendsto (fun n => energy μ fun x => f n x - g₀ x) Filter.atTop (nhds 0)
+FunctionFieldBourgain.theorem_1_2.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)] [CharP F p]
+  {ℓ : ℕ} (P : Fin ℓ → Polynomial (Polynomial F)) (hl : LLW F p) (hg : GaussWithLinear F p) : PaperTheorem P
+'FunctionFieldBourgain.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.theorem_4_2.{u, u_3} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)] [CharP F p]
+  {Ω : Type u_3} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {k : ℕ} {r : Fin k → ℕ} (hi : StrictMono r)
+  (hr : ∀ (i : Fin k), 0 < r i) (hp : ∀ (i : Fin k), p.Coprime (r i)) (T : Fin k → Action (Polynomial F) μ)
+  (hc : CommuteActions T) {g : Ω → ℂ} (hg : MeasureTheory.MemLp g 2 μ) (hl : LLW F p) (ha : GaussWithLinear F p) :
+  ∀ᵐ (x : Ω) ∂μ,
+    ∃ a,
+      Filter.Tendsto
+        (fun n => (↑(Fintype.card F))⁻¹ ^ n * ∑ f ∈ ball F n, g (compose T (List.finRange k) (fun i => f ^ r i) x))
+        Filter.atTop (nhds a)
+'FunctionFieldBourgain.theorem_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.theorem_5_6.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)] [CharP F p]
+  {k : ℕ} (r : Fin k → ℕ) (hl : LLW F p) (ha : GaussWithLinear F p) :
+  ∃ C,
+    0 < C ∧
+      C ≠ ⊤ ∧
+        ∀ (Ω : Type v) [inst : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) [MeasureTheory.SigmaFinite μ]
+          (T : Fin k → Action (Polynomial F) μ),
+          CommuteActions T →
+            ∀ (g : Ω → ℂ),
+              MeasureTheory.MemLp g 2 μ →
+                OscBound μ
+                  (fun n x =>
+                    (↑(Fintype.card F))⁻¹ ^ n * ∑ f ∈ ball F n, g (compose T (List.finRange k) (fun i => f ^ r i) x))
+                  (C * energy μ g)
+'FunctionFieldBourgain.theorem_5_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.discrete_printed.{u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)] [CharP F p]
+  (hl : LLW F p) (hg : GaussWithLinear F p) : DiscreteTheorem F p
+'FunctionFieldBourgain.discrete_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.epsilonfree31.{u_1} {F : Type u_1} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)] [CharP F p]
+  (hl : LLW F p) : EpsilonFree F p
+'FunctionFieldBourgain.epsilonfree31' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.epsilonfree43.{u_1} {F : Type u_1} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)] [CharP F p]
+  (he : EpsilonFree F p) : CorollaryC2 F p
+'FunctionFieldBourgain.epsilonfree43' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.smallbeta_inverse.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι]
+  {p : ℕ} [Fact (Nat.Prime p)] {r : ι → ℕ} [CharP F p] (hl : LLW F p) (hi : Function.Injective r)
+  (hr : ∀ (i : ι), 0 < r i) :
+  ∃ A t,
+    A ≠ ⊤ ∧
+      t < 1 ∧
+        ∀ (n d : ℕ),
+          d < n → ∀ (β : ι → Torus F) (i : ι), StarMax p r i → CoeffGap (r i * n) d (β i) → ‖weyl r n β‖ₑ ≤ A * t ^ d
+'FunctionFieldBourgain.smallbeta_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.minorarcestimate.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι]
+  {r : ι → ℕ} (hi : Function.Injective r) (hr : ∀ (i : ι), 0 < r i) (hc : Simultaneous F r) :
+  ∃ E u, E ≠ ⊤ ∧ u < 1 ∧ MinorDecay F r E u
+'FunctionFieldBourgain.minorarcestimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.major_arc.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι] {r : ι → ℕ}
+  (hr : ∀ (i : ι), 0 < r i) {s n : ℕ} (hn : start r s ≤ n) {α γ : ι → Torus F} (hc : γ ∈ centers F ι s)
+  (h : InBox (wide r n) (α - γ)) : weyl r n α = weyl r s γ * weyl r n (α - γ)
+'FunctionFieldBourgain.major_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Crosc.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι] {r : ι → ℕ}
+  (hr : ∀ (i : ι), 0 < r i) (s : ℕ) {w : (ι → Torus F) → ℂ} {C : ENNReal} (hw : ∀ β ∈ centers F ι s, ‖w β‖ₑ ^ 2 ≤ C)
+  {g : (ι → Polynomial F) → ℂ} (hg : Function.HasFiniteSupport g) (τ : Times) (m : ℕ) :
+  (∑' (x : ι → Polynomial F), FunctionFieldBourgain.oscillation τ m fun n => piece r s w n g x) ≤
+    9 * loss (start r s) (period F s).natDegree * (C * mass g)
+'FunctionFieldBourgain.Crosc' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.D_maximal.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι] {r : ι → ℕ}
+  (hr : ∀ (i : ι), 0 < r i) (s : ℕ) : Dmax (D r s) (start r s) (loss (start r s) (period F s).natDegree)
+'FunctionFieldBourgain.D_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.linear_maximal.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι]
+  {Q : Polynomial F} (hq : Q ≠ 0) (r : ι → ℕ) (H : ℕ) (g : (ι → Polynomial F) → ℂ) :
+  ∑' (x : ι → Polynomial F), ⨆ n, ⨆ (_ : H ≤ n), ‖linearAvg Q r g n x‖ₑ ^ 2 ≤ 16 * ∑' (x : ι → Polynomial F), ‖g x‖ₑ ^ 2
+'FunctionFieldBourgain.linear_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.GaussSumBound.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype F] [Fintype ι]
+  {r : ι → ℕ} (hr : ∀ (i : ι), 2 ≤ r i) (hc : Simultaneous F r) : ∃ B z, B ≠ ⊤ ∧ z < 1 ∧ GaussDecay F r B z
+'FunctionFieldBourgain.GaussSumBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Supplement.discrete_from_LLW.{u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] (hl : LLW F p) : DiscreteTheorem F p
+'FunctionFieldBourgain.Supplement.discrete_from_LLW' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Supplement.theorem_1_2.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] {ℓ : ℕ} (P : Fin ℓ → Polynomial (Polynomial F)) (hl : LLW F p) : PaperTheorem P
+'FunctionFieldBourgain.Supplement.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FunctionFieldBourgain.LLWProof.MeanValue.{u_3} : (F : Type u_3) → [Field F] → [Fintype F] → ℕ → Prop :=
+fun F [Field F] [Fintype F] p =>
+  ∀ (κ : Type) [inst_2 : Fintype κ] (r : κ → ℕ),
+    Function.Injective r →
+      (∀ (i : κ), 0 < r i) →
+        ∀ (s : ℕ),
+          0 < s →
+            LLWProof.order p r ≤ s →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ (t : ℕ),
+                        0 < t →
+                          LLWProof.J F p r s t ≤ C * ↑(Fintype.card F) ^ ((↑(2 * s) - ↑(LLWProof.weight p r) + ε) * ↑t)
+FunctionFieldBourgain.LLWProof.prime_count.{u_2} (F : Type u_2) [Field F] [Fintype F] : LLWProof.PrimeCount F
+'FunctionFieldBourgain.LLWProof.prime_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.LLWProof.kg_partition.{u_2} (F : Type u_2) [Field F] [Fintype F] (p : ℕ) [CharP F p] :
+  LLWProof.KGPartition F p
+'FunctionFieldBourgain.LLWProof.kg_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.LLWProof.llw_of_mean_value.{u_1} {F : Type u_1} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] (V : LLWProof.MeanValue F p) : LLW F p
+'FunctionFieldBourgain.LLWProof.llw_of_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.theorem_1_2_of_mean_value.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] {ℓ : ℕ} (P : Fin ℓ → Polynomial (Polynomial F)) (V : LLWProof.MeanValue F p) (G : GaussWithLinear F p) :
+  PaperTheorem P
+'FunctionFieldBourgain.theorem_1_2_of_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Supplement.discrete_from_mean_value.{u} {F : Type u} [Field F] [Fintype F] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP F p] (V : LLWProof.MeanValue F p) : DiscreteTheorem F p
+'FunctionFieldBourgain.Supplement.discrete_from_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Supplement.theorem_1_2_of_mean_value.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP F p] {ℓ : ℕ} (P : Fin ℓ → Polynomial (Polynomial F)) (V : LLWProof.MeanValue F p) :
+  PaperTheorem P
+'FunctionFieldBourgain.Supplement.theorem_1_2_of_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+def FunctionFieldBourgain.LLWProof.KLZ.{u_3} : (F : Type u_3) → [Field F] → [Fintype F] → ℕ → Prop :=
+fun F [Field F] [Fintype F] p =>
+  ∀ (R T : Finset (ℕ × ℕ)),
+    LLWProof.closedExponents p R →
+      LLWProof.independentExponents p R T →
+        2 ≤ T.sup LLWProof.total →
+          ∀ (s : ℕ),
+            T.card * (T.sup LLWProof.total + 1) ≤ s →
+              ∀ (ε : ℝ),
+                0 < ε →
+                  ∃ C,
+                    0 < C ∧
+                      ∀ (t : ℕ),
+                        0 < t →
+                          LLWProof.pairCount F R s t ≤
+                            C * ↑(Fintype.card F) ^ ((↑(4 * s) - ↑(∑ j ∈ T, LLWProof.total j) + ε) * ↑t)
+def FunctionFieldBourgain.LLWProof.closedExponents : ℕ → Finset (ℕ × ℕ) → Prop :=
+fun p R => ∀ j ∈ R, ∀ (l : ℕ × ℕ), ¬p ∣ j.1.choose l.1 * j.2.choose l.2 → l ∈ R
+def FunctionFieldBourgain.LLWProof.independentExponents : ℕ → Finset (ℕ × ℕ) → Finset (ℕ × ℕ) → Prop :=
+fun p R T => ∀ (j : ℕ × ℕ), j ∈ T ↔ ¬(p ∣ j.1 ∧ p ∣ j.2) ∧ ∃ ν, (p ^ ν * j.1, p ^ ν * j.2) ∈ R
+def FunctionFieldBourgain.LLWProof.pairCount.{u_3} : (F : Type u_3) →
+  [Field F] → [Fintype F] → Finset (ℕ × ℕ) → ℕ → ℕ → ℝ :=
+fun F [Field F] [Fintype F] R s t =>
+  ∑ w ∈ LLWProof.tuples F s t,
+    ∑ u ∈ LLWProof.tuples F s t,
+      ∑ x ∈ LLWProof.tuples F s t,
+        ∑ y ∈ LLWProof.tuples F s t, if ∀ j ∈ R, LLWProof.powerPair j u y = LLWProof.powerPair j w x then 1 else 0
+FunctionFieldBourgain.LLWProof.mean_of_KLZ.{u_1} {F : Type u_1} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] (H : LLWProof.KLZ F p) : LLWProof.MeanValue F p
+'FunctionFieldBourgain.LLWProof.mean_of_KLZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.LLWProof.llw_of_KLZ.{u_1} {F : Type u_1} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] (H : LLWProof.KLZ F p) : LLW F p
+'FunctionFieldBourgain.LLWProof.llw_of_KLZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.theorem_1_2_of_KLZ.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] {ℓ : ℕ} (P : Fin ℓ → Polynomial (Polynomial F)) (H : LLWProof.KLZ F p) (G : GaussWithLinear F p) :
+  PaperTheorem P
+'FunctionFieldBourgain.theorem_1_2_of_KLZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Supplement.discrete_from_KLZ.{u} {F : Type u} [Field F] [Fintype F] {p : ℕ} [Fact (Nat.Prime p)]
+  [CharP F p] (H : LLWProof.KLZ F p) : DiscreteTheorem F p
+'FunctionFieldBourgain.Supplement.discrete_from_KLZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.Supplement.theorem_1_2_of_KLZ.{v, u} {F : Type u} [Field F] [Fintype F] {p : ℕ}
+  [Fact (Nat.Prime p)] [CharP F p] {ℓ : ℕ} (P : Fin ℓ → Polynomial (Polynomial F)) (H : LLWProof.KLZ F p) :
+  PaperTheorem P
+'FunctionFieldBourgain.Supplement.theorem_1_2_of_KLZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.field_bound.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {E : Type u_3} [Fintype I]
+  [Fintype J] [Field E] [Fintype E] (G : I → MvPolynomial I E) (d : I → ℕ) (hd : ∀ (i : I), 0 < d i)
+  (hdeg : ∀ (i : I), (G i).totalDegree ≤ d i) (x : J → I → E) (hx : Function.Injective x)
+  (hz : ∀ (a : J) (i : I), (MvPolynomial.eval (x a)) (G i) = 0) (hr : ∀ (a : J), (EC.jac G (x a)).det ≠ 0) :
+  Fintype.card J ≤ ∏ i, d i
+'FunctionFieldBourgain.EC.field_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.square_bound.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {F : Type u_3} [Fintype I]
+  [Fintype J] [Field F] [Fintype F] {w : Polynomial F} {l : ℕ} (hw : Irreducible w) (hl : 0 < l)
+  (G : I → MvPolynomial I (Polynomial F)) (d : I → ℕ) (hd : ∀ (i : I), 0 < d i)
+  (hdeg : ∀ (i : I), (G i).totalDegree ≤ d i) (a : I → Polynomial F) (x : J → I → Polynomial F)
+  (hx : ∀ (b c : J), (∀ (i : I), w ^ l ∣ x b i - x c i) → b = c)
+  (hz : ∀ (b : J) (i : I), w ^ l ∣ (MvPolynomial.eval (x b)) (G i) - a i)
+  (hr : ∀ (b : J), (EC.residueJac w G (x b)).det ≠ 0) : Fintype.card J ≤ ∏ i, d i
+'FunctionFieldBourgain.EC.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.independent_closed.{u_2} {ι : Type u_2} [Fintype ι] (p : ℕ) [Fact (Nat.Prime p)] (r : ι → ℕ) :
+  EC.extendedClosed p fun i => ↑i
+'FunctionFieldBourgain.EC.independent_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.lemma_4_3.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {F : Type u_3} [Fintype I] [Fintype J]
+  [Field F] {w : Polynomial F} {d : I → ℕ} {a b k p : ℕ} [Fact (Nat.Prime p)] [CharP F p] [Fintype F]
+  (hw : Irreducible w) (hab : a < b) (hk : 0 < k) (hd : ∀ (i : I), 0 < d i) (hk' : ∀ (i : I), d i ≤ k)
+  (hc : EC.extendedClosed p d) (σ : I → ℤ) (hs : ∀ (i : I), σ i = 1 ∨ σ i = -1) (x : J → I → Polynomial F)
+  (c : Polynomial F) (m : I → Polynomial F) (hx : ∀ (u v : J), (∀ (i : I), w ^ (k * b - a) ∣ x u i - x v i) → u = v)
+  (hz : ∀ (u : J) (i : I), w ^ (d i * b) ∣ EC.signedSum (EC.signs F σ) (fun j => w ^ a * x u j + c) (d i) - m i)
+  (hr : ∀ (u : J), (EC.powerJac w d (x u)).det ≠ 0) :
+  Fintype.card J ≤
+    (∏ i, d i) *
+      (Fintype.card F ^ w.natDegree) ^ ((Fintype.card I * k - ∑ i, d i) * b + (∑ i, d i - Fintype.card I) * a)
+'FunctionFieldBourgain.EC.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.lemma_3_2.{u_1, u_2} {F : Type u_1} {ι : Type u_2} [Field F] [Fintype ι] {t n : ℕ} [Fintype F]
+  (p : ℕ) [Fact (Nat.Prime p)] [CharP F p] (r : ι → ℕ) (s : ℕ) {w : Polynomial F} (hw : w ≠ 0) (z : Polynomial F)
+  (hz : ∀ x ∈ ball F t, w * x + z ∈ ball F n) :
+  ∑ v, ‖EC.localSum p r n t w z v‖ ^ (2 * s) = (↑(Fintype.card F) ^ ∑ i, EC.widths p r n i) * LLWProof.J F p r s t
+'FunctionFieldBourgain.EC.lemma_3_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.lemma_2_1.{u_1, u_2, u_3, u_4} {I : Type u_1} {J : Type u_2} {T : Type u_3} {E : Type u_4}
+  [Fintype I] [Fintype J] [Fintype T] [Field E] [Fintype E] {d : I → ℕ} {k : ℕ} (hk : 0 < k) (hk' : ∀ (i : I), d i ≤ k)
+  (hd : ∀ (i : I), 0 < d i) (hi : Function.Injective d) (hp : ∀ (i : I), ↑(d i) ≠ 0) (x : T → J → E)
+  (hx : Function.Injective x) (hr : ∀ (t : T), (EC.derivativeMatrix d (x t)).rank < Fintype.card I) :
+  Fintype.card T ≤ 2 * k ^ Fintype.card J * Fintype.card E ^ (Fintype.card I - 1)
+'FunctionFieldBourgain.EC.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.lemma_2_1_axis.{u_2, u_3, u_4, u_5} {J : Type u_2} {T : Type u_3} {E : Type u_4} {ι : Type u_5}
+  [Fintype J] [Fintype T] [Field E] [Fintype E] [Fintype ι] {p : ℕ} [Fact (Nat.Prime p)] [CharP E p] (r : ι → ℕ)
+  (hk : 0 < (LLWProof.independent p r).sup id) (x y : T → J → E) (hx : Function.Injective fun t => (x t, y t))
+  (hr : ∀ (t : T), (EC.derivativeMatrix (fun i => ↑i) (x t)).rank < (LLWProof.independent p r).card) :
+  Fintype.card T ≤
+    2 * (LLWProof.independent p r).sup id ^ Fintype.card J *
+      Fintype.card E ^ ((LLWProof.independent p r).card - 1 + Fintype.card J)
+'FunctionFieldBourgain.EC.lemma_2_1_axis' depends on axioms: [propext, Classical.choice, Quot.sound]
+FunctionFieldBourgain.EC.singular_case.{u_1, u_2, u_3, u_4} {F : Type u_1} {T : Type u_2} {I : Type u_3} {ι : Type u_4}
+  [Field F] [Fintype F] [Fintype T] [Fintype I] [Fintype ι] {P k : ℕ} {W : Finset (Polynomial F)} {d : I → ℕ}
+  (hm : ∀ w ∈ W, w.Monic) (hw : ∀ w ∈ W, Irreducible w) (hP : (EC.totalModulus W).natDegree ≤ P) (hk : 0 < k)
+  (hk' : ∀ (i : I), d i ≤ k) (hd : ∀ (i : I), 0 < d i) (hi : Function.Injective d) (hp : ∀ (i : I), ↑(d i) ≠ 0)
+  (x : T → I ⊕ I → Polynomial F) (hx : Function.Injective x) (hB : ∀ (t : T) (j : I ⊕ I), x t j ∈ ball F P)
+  (hr : ∀ (w : Polynomial F) (h : w ∈ W) (t : T), EC.SingularAt ⋯ d (x t)) (p s : ℕ) (r : ι → ℕ) :
+  (∑ t,
+      ∑ u ∈ LLWProof.tuples F s P,
+        ∑ v ∈ LLWProof.tuples F s P, if EC.head p r (x t) + EC.tail p r v = EC.tail p r u then 1 else 0) ≤
+    ↑((2 * k ^ (2 * Fintype.card I)) ^ W.card *
+          Fintype.card F ^
+            ((P - (EC.totalModulus W).natDegree) * (2 * Fintype.card I) +
+              (EC.totalModulus W).natDegree * (Fintype.card I - 1))) *
+      LLWProof.J F p r s P
+'FunctionFieldBourgain.EC.singular_case' depends on axioms: [propext, Classical.choice, Quot.sound]

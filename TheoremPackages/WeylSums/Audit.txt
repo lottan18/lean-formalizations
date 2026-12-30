@@ -1,0 +1,43 @@
+WeylSums.modern {k : ℕ} (hk : 3 ≤ k) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (P q : ℕ) (a : ℤ) (α : ℝ),
+        1 ≤ P →
+          1 ≤ q →
+            IsCoprime a ↑q →
+              |α - ↑a / ↑q| ≤ 1 / ↑q ^ 2 →
+                ‖∑ n ∈ Finset.Icc 1 P, CircleMethod.stdExp (α * ↑n ^ k)‖ ≤
+                  C * (↑P ^ (1 + ε) * ((↑q)⁻¹ + (↑P)⁻¹ + ↑q / ↑P ^ k) ^ (1 / (↑k * (↑k - 1))))
+'WeylSums.modern' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeylSums.differencing {k : ℕ} (hk : 3 ≤ k) {ε : ℝ} (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (P q : ℕ) (a : ℤ) (α : ℝ),
+        1 ≤ P →
+          1 ≤ q →
+            IsCoprime a ↑q →
+              |α - ↑a / ↑q| ≤ 1 / ↑q ^ 2 →
+                ‖∑ n ∈ Finset.Icc 1 P, CircleMethod.stdExp (α * ↑n ^ k)‖ ≤
+                  C * (↑P ^ (1 + ε) * ((↑q)⁻¹ + (↑P)⁻¹ + ↑q / ↑P ^ k) ^ 2 ^ (1 - ↑k))
+'WeylSums.differencing' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeylSums.cubic_linear {ε : ℝ} (hε : 0 < ε) :
+  ∃ C > 0,
+    ∀ (Y q : ℕ) (a : ℤ) (θ ξ : ℝ),
+      1 ≤ Y →
+        1 ≤ q →
+          IsCoprime a ↑q →
+            |θ - ↑a / ↑q| ≤ 1 / ↑q ^ 2 →
+              ‖∑ n ∈ Finset.Icc 1 Y, CircleMethod.stdExp (θ * ↑n ^ 3 + ξ * ↑n)‖ ≤
+                C * ↑Y ^ (1 + ε) * ((↑q)⁻¹ + (↑Y)⁻¹ + ↑q / ↑Y ^ 3) ^ (1 / 4)
+'WeylSums.cubic_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+WeylSums.cubic_real {ε : ℝ} (hε : 0 < ε) :
+  ∃ C > 0,
+    ∀ (Y : ℝ) (q : ℕ) (a : ℤ) (θ ξ : ℝ),
+      1 ≤ Y →
+        1 ≤ q →
+          IsCoprime a ↑q →
+            |θ - ↑a / ↑q| ≤ 1 / ↑q ^ 2 →
+              ‖∑ n ∈ Finset.Icc 1 ⌊Y⌋₊, CircleMethod.stdExp (θ * ↑n ^ 3 + ξ * ↑n)‖ ≤
+                C * Y ^ (1 + ε) * ((↑q)⁻¹ + Y⁻¹ + ↑q / Y ^ 3) ^ (1 / 4)
+'WeylSums.cubic_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 933 theorems in 67 local modules.

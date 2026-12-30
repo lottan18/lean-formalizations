@@ -1,0 +1,23 @@
+Native upper endpoint checks after N=188. Not verified in Lean.
+Each test assumes prior span bounds. The smaller rows and the three sums are prerequisites.
+Endpoint  upper  cap  terminal_covers  span_calls  seconds
+     198     40    6        6,669,349          89    6.588
+     202     41    5          237,510          47    0.237
+     205     42    5           17,122          25    0.017
+     207     43  via subadditivity
+     218     44    6        8,518,184      63,693   10.218
+     222     45    6        1,170,365      16,603    1.234
+     235     46   10       85,782,938   4,124,837  101.210
+     241     47    3       18,623,684          25   23.214
+     247     48    4       18,779,192         175   25.088
+     252     49    3       14,637,803          94   18.822
+     257     50    3        7,985,214         506    9.978
+     262     51    3        5,311,390       2,036    6.548
+     265     52    3          174,583         256    0.213
+     268     53    3          286,575         260    0.353
+     282     54   10      189,616,917     747,658  287.330
+     284     55  via subadditivity
+     287     56  via subadditivity
+     292     57    3          295,289          42    0.417
+     300     58    6        5,211,634      29,702    7.715
+16 of 16 searches complete, 363,317,749 terminal covers, 499.182 s summed elapsed time.

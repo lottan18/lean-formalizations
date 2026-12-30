@@ -1,0 +1,18 @@
+name = "kimmeans"
+version = "0.1.0"
+defaultTargets = ["KimMeans"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "KimMeans"
+
+[[lean_lib]]
+name = "LottTheorems"
+
+[[lean_lib]]
+name = "SimplexDensity"
+

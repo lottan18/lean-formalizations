@@ -1,0 +1,11 @@
+Vinogradov.mean_value (d : ℕ) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (X : ℕ),
+        1 ≤ X → ∀ (s : ℕ), ↑(OddPowers.VMVT.count d s X) ≤ C * (↑X ^ (↑s + ε) + ↑X ^ (2 * ↑s - ↑d * (↑d + 1) / 2 + ε))
+'Vinogradov.mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vinogradov.critical {d s : ℕ} (hd : 2 ≤ d) (hs : 2 * s = d * (d + 1)) : OddPowers.VMVT.MeanValue d s
+'Vinogradov.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+Vinogradov.decoupling {d p : ℕ} (hp : Nat.Prime p) (hd : 1 ≤ d) (hdp : d < p) : OddPowers.VMVT.Critical p d
+'Vinogradov.decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 312 theorems in 36 local modules.

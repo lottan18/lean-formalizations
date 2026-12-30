@@ -1,0 +1,5 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Passed. Audited 11776 declarations, including 6948 theorem declarations, in 200 modules with declarations.
+'Papers.arxiv_2508_03650.forbidDiffMax_posSquareSet_eq_table1SquareValue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

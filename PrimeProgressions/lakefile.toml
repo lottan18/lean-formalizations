@@ -1,0 +1,47 @@
+name = "prime-progressions"
+version = "0.1.0"
+defaultTargets = ["Progressions", "Maynard"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Progressions"
+
+# Imported Lean dependencies
+
+[[lean_lib]]
+name = "PrimeGapsTheory"
+srcDir = "Vendor/PrimeGapsLib"
+
+[[lean_lib]]
+name = "PrimeGapsCert"
+srcDir = "Vendor/PrimeGapsLib"
+
+[[lean_lib]]
+name = "BombieriVinogradov"
+srcDir = "Vendor/BV"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "Vendor/BV"
+
+[[lean_lib]]
+name = "PrimeNumberTheoremAnd"
+srcDir = "Vendor/PNT"
+
+[[lean_lib]]
+name = "Robin1984"
+srcDir = "Vendor/Robin"
+
+[[lean_lib]]
+name = "Architect"
+srcDir = "Vendor/LeanArchitect"
+
+[[lean_lib]]
+name = "Maynard"
+
+[[lean_lib]]
+name = "NamedResults"

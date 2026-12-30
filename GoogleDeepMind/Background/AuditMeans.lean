@@ -1,0 +1,5 @@
+import PaperLib.Dynamics.Homogeneous.AffineLattice.SiegelMeanValue
+import PaperLib.Dynamics.Homogeneous.SiegelMoments
+#print axioms PaperLib.Dynamics.lintegral_tsum_unimodularLattice_nonzero
+#print axioms Dynamics.measure_standardSiegelSet_lt_top
+#print axioms Dynamics.exists_borel_rightFundamentalDomain_subset_standardSiegelSet

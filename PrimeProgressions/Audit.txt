@@ -1,0 +1,1092 @@
+Passed. Audited 4288 project declarations, including 3137 theorems in 278 modules with declarations.
+Including bundled dependencies, audited 25086 declarations, including 20479 theorem declarations, in 1541 modules with declarations.
+Verified proof dependencies for Progressions.Lattice.theorem_1 [Progressions.PET.paper_schedule_and_checked,
+ Progressions.Divisor.shrink,
+ Progressions.BoundedSplit.combine,
+ Progressions.PSZ.polynomial_grid,
+ Progressions.BadPrime.good_average_dyadic,
+ Progressions.Lattice.equation_2_1,
+ PNT.primeCounting,
+ Progressions.Lattice.von_neumann]
+Verified proof dependencies for Progressions.Twins.generalized_twins [Progressions.PET.paper_schedule_and_checked,
+ Progressions.Divisor.shrink,
+ Progressions.BoundedSplit.combine,
+ Progressions.PSZ.polynomial_grid,
+ Progressions.BadPrime.good_average_dyadic,
+ Progressions.Twins.theorem_B,
+ BombieriVinogradov.bombieriVinogradov]
+Verified proof dependencies for Progressions.Twins.gap_246 [Progressions.PET.paper_schedule_and_checked,
+ Progressions.Divisor.shrink,
+ Progressions.BoundedSplit.combine,
+ Progressions.PSZ.polynomial_grid,
+ Progressions.BadPrime.good_average_dyadic,
+ Progressions.Twins.fifty,
+ PrimeGaps.existsEpsCert50,
+ BombieriVinogradov.bombieriVinogradov]
+def Progressions.generalPosition : {d k : ℕ} → Progressions.Family d k → Prop :=
+fun {d k} P => ∀ (a b : Fin k), a ≠ b → ∀ (i i' : Fin d), (P a i - P b i).degree = (P a i' - P b i').degree
+def Progressions.inBox : {d k : ℕ} →
+  Progressions.Family d k → Finset (Progressions.Vec d) → Progressions.Vec d → ℕ → Prop :=
+fun {d k} P A x y =>
+  (∀ (i : Fin d), 0 < x i) ∧
+    0 < y ∧ ∀ (j : Fin k), ∃ z ∈ A, ∀ (i : Fin d), ↑(z i) = ↑(x i) + Polynomial.eval (↑y) (P j i)
+Progressions.Lattice.equation_2_1 {δ : ℝ} (d : ℕ) (hδ : 0 < δ) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero (Progressions.size (1 / 10) X)],
+      ∀ A ⊆ Progressions.primeBox d X,
+        δ * ↑(Progressions.primeBox d X).card ≤ ↑A.card →
+          let N := Progressions.size (1 / 10) X;
+          have W := Progressions.modulus (1 / 10) X;
+          ∃ b ∈ Progressions.residues d {0} W,
+            δ / 2 * (↑N * ↑W / (↑W.totient * Real.log ↑N)) ^ d ≤
+              ↑(Progressions.points A W (Progressions.margin N) b N).card
+'Progressions.Lattice.equation_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.latticeTheorem : Prop :=
+∀ (d : ℕ),
+  0 < d →
+    ∀ (l : ℕ) (P : Fin (l + 1) → Polynomial ℤ) (v : Fin (l + 1) → Fin d → ℤ),
+      (∀ (j : Fin (l + 1)), Polynomial.eval 0 (P j) = 0) →
+        Progressions.generalPosition (Progressions.vectorFamily P v) →
+          ∃ L,
+            0 < L ∧
+              ∀ (δ : ℝ),
+                0 < δ →
+                  ∀ᶠ (X : ℕ) in Filter.atTop,
+                    ∀ A ⊆ Progressions.primeBox d X,
+                      δ * ↑(Progressions.primeBox d X).card ≤ ↑A.card →
+                        ∃ x y, Progressions.inBox (Progressions.vectorFamily P v) A x y ∧ ↑y < Real.log ↑X ^ L
+def Progressions.Twins.twinTheorem : Prop :=
+∀ (H : Finset ℕ) (m : ℕ) (ε : ℝ),
+  Progressions.Twins.Admissible H → 0 < ε → Progressions.Twins.Count H m ε → Progressions.Twins.DenseConclusion H m ε
+def Progressions.Twins.GapConclusion : Prop :=
+∃ b,
+  0 < b ∧
+    b ≤ 246 ∧
+      ∀ (k : ℕ) (P : Fin k → Polynomial ℤ),
+        (∀ (j : Fin k), Polynomial.eval 0 (P j) = 0) →
+          ∃ x y,
+            0 < x ∧
+              0 < y ∧
+                ∀ (j : Fin k),
+                  Progressions.Twins.primeAt (↑x + Polynomial.eval (↑y) (P j)) ∧
+                    Progressions.Twins.primeAt (↑x + Polynomial.eval (↑y) (P j) + ↑b)
+def Progressions.GridInput : Prop :=
+∀ (d D k : ℕ) (c : Fin k → PrimeLattice.GridIndex d D) (ρ : ℝ),
+  0 < ρ → ∃ m, 0 < m ∧ PrimeLattice.PolynomialGridRecurrence m ρ c
+def Progressions.BoxInput : {d k : ℕ} → Progressions.Family d k → Finset ℕ → ℝ → ℝ → Prop :=
+fun {d k} P H a ε =>
+  ∃ L,
+    0 < L ∧
+      ∃ u,
+        0 < u ∧
+          u < ε / 2 ∧
+            ∃ χ,
+              Progressions.Cutoff χ ∧
+                ∃ s C,
+                  0 ≤ C ∧
+                    ∀ (τ : ℝ),
+                      0 < τ →
+                        ∃ θ,
+                          0 < θ ∧
+                            ∀ (K : ℕ) (η : ℝ),
+                              0 < η →
+                                ∀ᶠ (X : ℕ) in Filter.atTop,
+                                  ∀ [inst : NeZero (Progressions.size a X)],
+                                    ∀ b ∈ Progressions.residues d H (Progressions.modulus a X),
+                                      Progressions.AtScale P (Progressions.modulus a X)
+                                        (Progressions.stepLimit L (Progressions.size a X))
+                                        (Progressions.stepLimit (2 * L) (Progressions.size a X)) (Progressions.size a X)
+                                        s K (Progressions.majorant H χ (Progressions.modulus a X) u b) C θ τ η
+def Progressions.AtScale : {d k : ℕ} →
+  Progressions.Family d k →
+    ℕ → ℕ → ℕ → (N : ℕ) → ℕ → ℕ → [NeZero N] → (Progressions.Box d N → ℝ) → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {d k} P W M Y N s K [NeZero N] nu C θ τ η =>
+  ∃ A x,
+    ∃ (_ : Nonempty A),
+      ∃ q,
+        Progressions.Model.Orthogonal nu (Progressions.Dual.tests M q) K η ∧
+          Progressions.Dual.Doubled M q nu η ∧
+            Progressions.Dual.Fourth M q nu C ∧ Progressions.Dual.VonNeumann P W M Y q nu θ τ
+Progressions.Lattice.theorem_1 : Progressions.latticeTheorem
+Progressions.Twins.theorem_1 (hg : Progressions.GridInput) (hs : Progressions.Twins.BoxEstimates) :
+  Progressions.Twins.twinTheorem
+Progressions.Twins.gap (hg : Progressions.GridInput) (hs : Progressions.Twins.BoxEstimates)
+  (hp : Progressions.Twins.PolymathInput) : Progressions.Twins.GapConclusion
+'Progressions.Lattice.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Twins.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Twins.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Twins.corollary_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Model.theorem_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Dual.tolerances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.GCS.gcs_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.recurrence_of_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.w_trick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.small_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.cubeTests : {s d N : ℕ} →
+  [NeZero N] →
+    {A : Type} → [Fintype A] → ℕ → (A → Fin s → Progressions.Box d N) → (Progressions.Box d N → ℝ) → ℕ → ℝ → Prop :=
+fun {s d N} [NeZero N] {A} [Fintype A] M q nu K γ =>
+  ∀ (I : Type) [inst_2 : Fintype I] [inst_3 : DecidableEq I],
+    Fintype.card I ≤ K →
+      Progressions.Forms.Uniform (Progressions.Axis.groupShift (Progressions.Dual.allShifts M q)) nu γ
+'Progressions.Dual.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.moment_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.models_of_forms (s : ℕ) [NeZero s] {θ τ : ℝ} (ht : 0 < τ) (hθ : 0 < θ) :
+  ∃ K γ,
+    0 < γ ∧
+      ∀ (d k W N M : ℕ) [inst : NeZero N] [NeZero M] {A : Type} [inst_2 : Fintype A] [Nonempty A]
+        (P : Progressions.Family d k) (q : A → Fin s → Progressions.Box d N) (nu : Progressions.Box d N → ℝ),
+        (∀ (x : Progressions.Box d N), 0 ≤ nu x) →
+          Progressions.cubeTests M q nu K γ →
+            Progressions.Dual.VonNeumann P W M M q nu θ (τ / (↑k + 1)) → Progressions.Models P W M N nu τ
+'Progressions.models_of_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.Diagnostic.TooLarge : ℕ →
+  ℕ → (M N : ℕ) → ℕ → [NeZero M] → [NeZero N] → (ℝ → ℝ) → ℝ → Progressions.Vec 1 → Prop :=
+fun s k M N W [NeZero M] [NeZero N] χ η b =>
+  ∀ (A : Type) (q : A → Fin s → Progressions.Box 1 N) (a : Fin k → A),
+    1 <
+      PrimeLattice.CoherentDensification.cubeNorm (Progressions.Dual.joint M q a) fun z =>
+        Progressions.majorant {0} χ W η b z - 1
+Progressions.Diagnostic.fixed_scale_obstruction {L s : ℕ} (hL : 0 < L) (hs : 0 < s) {η : ℝ} (he : 0 < η)
+  (heu : η < 1 / 2 / 2) {χ : ℝ → ℝ} (hχ : Progressions.Cutoff χ) :
+  ∃ k,
+    0 < k ∧
+      ∀ᶠ (X : ℕ) in Filter.atTop,
+        have W := Progressions.modulus (1 / 10) X;
+        let N := Progressions.size (1 / 10) X;
+        let M := Progressions.stepLimit L N;
+        1 < N ∧
+          0 < M ∧
+            ∀ [inst : NeZero N] [inst_1 : NeZero M],
+              ∃ b ∈ Progressions.residues 1 {0} W, Progressions.Diagnostic.TooLarge s k M N W χ η b
+'Progressions.Diagnostic.fixed_scale_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.Repair.Concatenation : {d N s r : ℕ} →
+  [NeZero N] →
+    {A : Type} →
+      [Fintype A] → ℕ → ℕ → (A → Fin s → Progressions.Box d N) → (Fin r → Progressions.Box d N) → ℝ → ℝ → Prop :=
+fun {d N s r} [NeZero N] {A} [Fintype A] M H q b a κ =>
+  ∀ (f : Progressions.Box d N → ℝ),
+    Progressions.Repair.unit f →
+      (a ^ 2 ^ s ≤
+          PrimeLattice.IndependentBases.average fun x =>
+            PrimeLattice.CoherentDensification.cubeNorm (Progressions.Dual.shifts M q x) f ^ 2 ^ s) →
+        κ < PrimeLattice.CoherentDensification.cubeNorm (Progressions.Dual.shifts H (fun x => b) ()) f ^ 2 ^ r
+Progressions.Repair.proposition_4_1 (s r J : ℕ) [NeZero s] {η : ℝ} (hη : 0 < η) :
+  ∃ a,
+    0 < a ∧
+      ∀ (κ : ℝ),
+        0 < κ →
+          ∃ L γ,
+            0 < γ ∧
+              ∀ (d N M H R : ℕ) [inst : NeZero N] [NeZero M] [NeZero H] [NeZero R] {A : Type} [inst_4 : Fintype A]
+                [Nonempty A] (q : A → Fin s → Progressions.Box d N) (b : Fin r → Progressions.Box d N)
+                (nu : Progressions.Box d N → ℝ),
+                (∀ (x : Progressions.Box d N), 0 ≤ nu x) →
+                  R ≤ H →
+                    12 * ↑r * ↑L * ↑R / ↑H ≤ γ →
+                      Progressions.Repair.Concatenation M H q b a κ →
+                        Progressions.Forms.Uniform (Progressions.Dual.mixedShift M R q b) nu γ →
+                          Progressions.cubeTests M q nu 2 γ →
+                            Progressions.Model.Orthogonal nu (Progressions.Dual.tests M q) J η
+'Progressions.Repair.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Dual.short_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Dual.mixed_proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Repair.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.Repair.Input : {d k : ℕ} → Progressions.Family d k → Finset ℕ → ℝ → ℝ → Prop :=
+fun {d k} P T w ε =>
+  ∃ h,
+    0 < h ∧
+      ∃ u,
+        0 < u ∧
+          u < ε / 2 ∧
+            ∃ χ,
+              Progressions.Cutoff χ ∧
+                ∃ s r,
+                  0 < s ∧
+                    ∀ (τ : ℝ),
+                      0 < τ →
+                        ∃ θ,
+                          0 < θ ∧
+                            ∀ (a : ℝ),
+                              0 < a →
+                                ∃ κ,
+                                  0 < κ ∧
+                                    ∀ (γ : ℝ),
+                                      0 < γ →
+                                        ∀ᶠ (X : ℕ) in Filter.atTop,
+                                          ∀ [inst : NeZero (Progressions.size w X)],
+                                            ∀ b ∈ Progressions.residues d T (Progressions.modulus w X),
+                                              Progressions.Repair.atCutoff P (Progressions.modulus w X)
+                                                (Progressions.stepLimit (h ^ 2) (Progressions.size w X))
+                                                (Progressions.stepLimit (2 * h ^ 2) (Progressions.size w X))
+                                                (Progressions.size w X)
+                                                (Progressions.stepLimit h (Progressions.size w X)) s r
+                                                (Progressions.majorant T χ (Progressions.modulus w X) u b) θ τ a κ γ
+def Progressions.Repair.atCutoff : {d k : ℕ} →
+  Progressions.Family d k →
+    ℕ → ℕ → ℕ → (N : ℕ) → ℕ → ℕ → ℕ → [NeZero N] → (Progressions.Box d N → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun {d k} P W M Y N H s r [NeZero N] nu θ τ a κ γ =>
+  ∃ A x,
+    ∃ (_ : Nonempty A),
+      ∃ q b,
+        Progressions.Repair.Concatenation M H q b a κ ∧
+          Progressions.Forms.Uniform (Progressions.Dual.mixedShift M H.sqrt q b) nu γ ∧
+            Progressions.cubeTests M q nu 4 γ ∧ Progressions.Dual.VonNeumann P W M Y q nu θ τ
+Progressions.Repair.theorem_1 (hg : Progressions.GridInput) (hi : Progressions.Repair.LatticeInput) :
+  Progressions.latticeTheorem
+'Progressions.Repair.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.System.double_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.System.terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.Reference.KKL : Prop :=
+∀ (d m s : ℕ),
+  0 < d →
+    0 < m →
+      0 < s →
+        ∃ t,
+          0 < t ∧
+            ∀ (a : ℝ),
+              0 < a →
+                ∃ κ,
+                  0 < κ ∧
+                    ∀ᶠ (H : ℕ) in Filter.atTop,
+                      ∀ (M N V : ℕ) [inst : NeZero N],
+                        0 < V →
+                          3 * H ≤ M →
+                            H ^ (m + 1) * M * V ≤ N →
+                              ∀ (Q : Progressions.Reference.Slopes s d) (μ : Fin s → Progressions.PET.Mon),
+                                Progressions.Reference.Eligible m V Q →
+                                  Progressions.Reference.Selection Q μ →
+                                    Progressions.Repair.Concatenation M H (Progressions.Reference.variableBox N H m Q)
+                                      (Progressions.Reference.fixedBox N t Q μ) a κ
+def Progressions.Reference.PETBound : {d k : ℕ} → Progressions.Family d k → Finset ℕ → ℝ → (ℝ → ℝ) → Prop :=
+fun {d k} P T w χ =>
+  ∃ m s C,
+    0 < m ∧
+      0 < s ∧
+        Progressions.Reference.ForScales fun u h =>
+          ∀ (τ : ℝ),
+            0 < τ →
+              ∃ θ,
+                0 < θ ∧
+                  ∀ᶠ (X : ℕ) in Filter.atTop,
+                    ∀ [inst : NeZero (Progressions.size w X)],
+                      ∀ b ∈ Progressions.residues d T (Progressions.modulus w X),
+                        ∃ Q,
+                          Progressions.Reference.Produced P (Progressions.modulus w X) m Q ∧
+                            (∀ (j : Fin s), ∃ i, Q j i ≠ 0) ∧
+                              (∀ (j : Fin s) (i : Fin d) (z : ℕ →₀ ℕ),
+                                  |MvPolynomial.coeff z (Q j i)| ≤ ↑(Progressions.modulus w X ^ C)) ∧
+                                Progressions.Dual.VonNeumann P (Progressions.modulus w X)
+                                  (Progressions.stepLimit (h ^ 2) (Progressions.size w X))
+                                  (Progressions.stepLimit (2 * h ^ 2) (Progressions.size w X))
+                                  (Progressions.Reference.variableBox (Progressions.size w X)
+                                    (Progressions.stepLimit h (Progressions.size w X)) m Q)
+                                  (Progressions.majorant T χ (Progressions.modulus w X) u b) θ τ
+def Progressions.Reference.Rectangles : (d : ℕ) → Finset ℕ → ℝ → (ℝ → ℝ) → Progressions.Reference.Test d → Prop :=
+fun d T w χ test =>
+  ∀ (m s C t : ℕ),
+    0 < m →
+      0 < s →
+        0 < t →
+          Progressions.Reference.ForScales fun u h =>
+            ∀ (γ : ℝ),
+              0 < γ →
+                ∀ᶠ (X : ℕ) in Filter.atTop,
+                  ∀ [inst : NeZero (Progressions.size w X)],
+                    ∀ b ∈ Progressions.residues d T (Progressions.modulus w X),
+                      ∀ (Q : Progressions.Reference.Slopes s d) (μ : Fin s → Progressions.PET.Mon),
+                        Progressions.Reference.Eligible m (Progressions.modulus w X ^ C) Q →
+                          Progressions.Reference.Selection Q μ →
+                            have H := Progressions.stepLimit h (Progressions.size w X);
+                            have M := Progressions.stepLimit (h ^ 2) (Progressions.size w X);
+                            have q := Progressions.Reference.variableBox (Progressions.size w X) H m Q;
+                            have v := Progressions.Reference.fixedBox (Progressions.size w X) t Q μ;
+                            test (Progressions.Dual.mixedShift M H.sqrt q v) (Progressions.modulus w X) χ u b γ ∧
+                              ∀ (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I],
+                                Fintype.card I ≤ 4 →
+                                  test (Progressions.Axis.groupShift (Progressions.Dual.allShifts M q))
+                                    (Progressions.modulus w X) χ u b γ
+def Progressions.Reference.A1 : (ℝ → ℝ) → Prop :=
+fun χ =>
+  ∀ (d : ℕ),
+    0 < d →
+      Progressions.Reference.Rectangles d {0} (1 / 10) χ fun {N} [NeZero N] {A U} [Fintype A] =>
+        Progressions.Reference.latticeScalar d
+def Progressions.Reference.twinForms : (ℝ → ℝ) → Prop :=
+fun χ =>
+  ∀ (T : Finset ℕ),
+    Progressions.Twins.Admissible T →
+      Progressions.Reference.Rectangles 1 T 1 χ fun {N} [NeZero N] {A U} [Fintype A] =>
+        Progressions.Reference.twinScalar T
+'Progressions.Reference.History.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Reference.Produced.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Reference.Eligible.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Reference.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Forms.subproduct_eq_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Twins.TwinForms.bad_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Twins.TwinForms.uniform_of_interval_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.lattice {χ : ℝ → ℝ} (hc : Progressions.Cutoff χ) (hg : Progressions.GridInput)
+  (hK : Progressions.Reference.KKL) (hA : Progressions.Reference.A1 χ) (hp : Progressions.Reference.latticePET χ) :
+  Progressions.latticeTheorem
+'Progressions.Reference.lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.twins {χ : ℝ → ℝ} (hc : Progressions.Cutoff χ) (hg : Progressions.GridInput)
+  (hK : Progressions.Reference.KKL) (hA : Progressions.Reference.twinForms χ) (hp : Progressions.Reference.twinPET χ) :
+  Progressions.Twins.twinTheorem
+'Progressions.Reference.twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.fixed_shifts {χ : ℝ → ℝ} (hc : Progressions.Cutoff χ) (hg : Progressions.GridInput)
+  (hK : Progressions.Reference.KKL) (hA : Progressions.Reference.twinForms χ) (hp : Progressions.Reference.twinPET χ)
+  {T : Finset ℕ} {m : ℕ} {ε : ℝ} (ha : Progressions.Twins.Admissible T) (he : 0 < ε)
+  (hcnt : Progressions.Twins.Count T m ε) : ∃ S ⊆ T, S.card = m + 1 ∧ Progressions.Twins.ShiftConclusion S
+'Progressions.Reference.fixed_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.gap {χ : ℝ → ℝ} (hc : Progressions.Cutoff χ) (hg : Progressions.GridInput)
+  (hK : Progressions.Reference.KKL) (hA : Progressions.Reference.twinForms χ) (hp : Progressions.Reference.twinPET χ)
+  (hcnt : Progressions.Twins.PolymathInput) : Progressions.Twins.GapConclusion
+'Progressions.Reference.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.Dual.VonNeumann : {d k N s : ℕ} →
+  [NeZero N] →
+    {A : Type} →
+      [Fintype A] →
+        Progressions.Family d k →
+          ℕ → ℕ → ℕ → (A → Fin s → Progressions.Box d N) → (Progressions.Box d N → ℝ) → ℝ → ℝ → Prop :=
+fun {d k N s} [NeZero N] {A} [Fintype A] P W M Y q nu θ τ =>
+  ∀ (j : Fin k) (F : Fin k → Progressions.Box d N → ℝ),
+    (∀ (i : Fin k) (x : Progressions.Box d N), |F i x| ≤ nu x + 1) →
+      |PrimeLattice.CoherentDensification.cubeForm (Progressions.Dual.allShifts M q) fun x => F j| ≤ θ →
+        |Progressions.multi P W Y F| ≤ τ
+Progressions.PET.van_der_corput.{u_1} {Z : Type u_1} [Fintype Z] {M H : ℕ} [NeZero H] [NeZero M] (G U : Z → ℝ)
+  (F : Z → ℤ → ℝ) (hg : ∀ (z : Z), |G z| ≤ U z) {C : ℝ} (hC : 0 ≤ C)
+  (h : ∀ (y : ℤ), |Progressions.PET.value G F y| ≤ C) :
+  max (|Progressions.Terminal.window M (Progressions.PET.value G F)| - 2 * ↑H * C / ↑M) 0 ^ 2 ≤
+    PrimeLattice.IndependentBases.average U * Progressions.Terminal.window M (Progressions.PET.doubled H U F)
+'Progressions.PET.van_der_corput' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Terminal.weighted_von_neumann.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {Z : Type u_3} [Fintype I]
+  [DecidableEq I] [Fintype J] [Fintype Z] [Nonempty J] [Nonempty Z] (F : Progressions.Terminal.Form I J Z)
+  (g ν : I → Progressions.Terminal.Form I J Z) [Nonempty I] (hg : Progressions.Terminal.Missing g)
+  (hν : Progressions.Terminal.Missing ν) (h : ∀ (j : I) (z : Z) (x : I → J), |g j z x| ≤ ν j z x) :
+  0 ≤ PrimeLattice.IndependentBases.average (Progressions.Terminal.weighted F ν) ∧
+    |Progressions.Terminal.count F g| ^ 2 ^ Fintype.card I ≤
+      PrimeLattice.IndependentBases.average (Progressions.Terminal.weighted F ν) *
+        ∏ j, PrimeLattice.IndependentBases.average (Progressions.Terminal.block (Finset.univ.erase j) (ν j))
+'Progressions.Terminal.weighted_von_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Terminal.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Terminal.active_missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Terminal.moved_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Terminal.original_bound {d N s M B : ℕ} [NeZero N] {A : Type} [Fintype A]
+  (q c : A → Fin s → Progressions.Box d N) (f : Progressions.Box d N → ℝ) (g : Fin s → Progressions.Box d N → ℝ)
+  (U : A → ℤ → Progressions.Box d N → ℝ) (ρ : Progressions.Box d N → ℝ) [Nonempty A] [NeZero M] [NeZero B] [NeZero s]
+  (hf : ∀ (x : Progressions.Box d N), |f x| ≤ ρ x) (hg : ∀ (i : Fin s) (x : Progressions.Box d N), |g i x| ≤ ρ x)
+  {C : ℝ} (hC : 0 ≤ C) (h : ∀ (y : ℤ), |Progressions.Terminal.raw q c f g U y| ≤ C) :
+  max (|Progressions.Terminal.window M (Progressions.Terminal.raw q c f g U)| - 2 * ↑(s * B) * C / ↑M) 0 ^ 2 ^ s ≤
+    (|PrimeLattice.CoherentDensification.cubeForm (Progressions.Dual.allShifts B q) fun x => f| +
+        Progressions.Terminal.removed q c U ρ B M) *
+      Progressions.Terminal.faces q c ρ B M
+'Progressions.Terminal.original_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Divisor.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Divisor.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Divisor.arbitrary_shifts {w K u : ℝ} {χ : ℝ → ℝ} (d k : ℕ) (H : Finset ℕ) (hw : 0 < w) (hw' : w ≤ 1)
+  (hu : 0 < u) (hu' : u ≤ 1) (hχ : ∀ (t : ℝ), |χ t| ≤ K) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero (Progressions.size w X)],
+      ∀ b ∈ Progressions.residues d H (Progressions.modulus w X),
+        ∀ {A : Type} [inst_1 : Fintype A] [Nonempty A] (p : A → Fin k → Progressions.Box d (Progressions.size w X))
+          (G : A → Progressions.Box d (Progressions.size w X) → ℝ),
+          (∀ (a : A) (x : Progressions.Box d (Progressions.size w X)),
+              |G a x| ≤ ∏ i, (Progressions.majorant H χ (Progressions.modulus w X) u b (x + p a i) + 1)) →
+            |PrimeLattice.IndependentBases.average fun a => PrimeLattice.IndependentBases.average (G a)| ≤
+              Real.log ↑(Progressions.size w X) ^ Progressions.Divisor.degree d k H
+'Progressions.Divisor.arbitrary_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Divisor.shrink {b m e : ℕ} (hb : b + e < m) (s : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    2 * ↑(s * Progressions.stepLimit b N) * Real.log ↑N ^ e / ↑(Progressions.stepLimit m N) ≤ δ
+'Progressions.Divisor.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Progressions.PET.Schedule : {d : ℕ} →
+  Fin d → ℕ → {ι : Type} → Finset ι → (ι → Progressions.PET.Y d) → ι → ℕ → Prop
+number of parameters: 2
+constructors:
+Progressions.PET.Schedule.finish : ∀ {d : ℕ} {i : Fin d} {n : ℕ} {ι : Type} {s : Finset ι}
+  {p : ι → Progressions.PET.Y d} {r : ι},
+  r ∈ s →
+    Progressions.PET.System n p →
+      (∀ x ∈ s, ∀ (j : Fin d), (Progressions.PET.projected p j r x).natDegree ≤ 1) →
+        Progressions.PET.Schedule i n s p r 0
+Progressions.PET.Schedule.step : ∀ {d : ℕ} {i : Fin d} {n l : ℕ} {ι : Type} {s : Finset ι}
+  {p : ι → Progressions.PET.Y d} {r : ι} (a : ι),
+  r ∈ s →
+    a ∈ s →
+      1 < (Progressions.PET.projected p i a r).natDegree →
+        Progressions.PET.System n p →
+          Progressions.PET.Schedule i (n + 2) (Progressions.PET.live s (Progressions.PET.projected p i a))
+              (Progressions.PET.double n p a id) (r, false) l →
+            Progressions.PET.Schedule i n s p r (l + 1)
+'Progressions.PET.Invariant.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PET.schedule_of_family {D d k W : ℕ} (i : Fin d) (P : Progressions.Family d k)
+  (hP : Progressions.generalPosition P) (r : Fin k) (hw : 0 < W) (hp : ∀ (b : Fin k), (P r i - P b i).natDegree ≤ D) :
+  ∃ l ≤ Progressions.PET.uniformBound D k fun x => 2 * x,
+    Progressions.PET.Schedule i 0 Finset.univ (Progressions.PET.initial P W) r l
+'Progressions.PET.schedule_of_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.Separated.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.distinct_slopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PET.lemma_3_2_and_descent {d k W D : ℕ} (i : Fin d) (P : Progressions.Family d k)
+  (hz : Progressions.Vanishes P) (hg : Progressions.generalPosition P) (hi : Function.Injective P) (r : Fin k)
+  (hw : 0 < W) (hp : ∀ (b : Fin k), (P r i - P b i).natDegree ≤ D) :
+  ∃ l ≤ Progressions.PET.uniformBound D k fun x => 2 * x,
+    Progressions.PET.Checked i 0 Finset.univ (Progressions.PET.initial P W) r l
+'Progressions.PET.lemma_3_2_and_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Alignment.eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.Alignment.compute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Alignment.no_short_common_multiple {W H M N : ℕ} (hw : 0 < W) (hN : 2 * M * (2 + 2 * W * H) < N)
+  {u v u' v' : ℤ} (hu : |u - v| ≤ ↑H) (hu' : |u' - v'| ≤ ↑H) (hd : u - v ≠ u' - v') {a b : ℤ} (ha : |a| ≤ ↑M)
+  (hb : |b| ≤ ↑M)
+  (he : ∀ (i : Fin 2), ↑(a * Progressions.Alignment.slope W u v i) = ↑(b * Progressions.Alignment.slope W u' v' i)) :
+  a = 0 ∧ b = 0
+'Progressions.Alignment.no_short_common_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.UniqueAt.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.unique_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Progressions.PET.Based.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PET.UniqueAt.varies {ι : Type} {d : ℕ} {t : Finset ι} {p : ι → Progressions.PET.Y d}
+  (hu : Progressions.PET.UniqueAt t p) (hb : Progressions.PET.Based p) {x y : ι} (hx : x ∈ t) (hy : y ∈ t) (hxy : x ≠ y)
+  (i : Fin d) : Progressions.PET.Varies (Progressions.PET.projected p i y x)
+'Progressions.PET.UniqueAt.varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PET.paper_schedule_and_checked {d D k W : ℕ} (i : Fin d) (P : Progressions.Family d k)
+  (hz : Progressions.Vanishes P) (hg : Progressions.generalPosition P) (hi : Function.Injective P) (r : Fin k)
+  (hw : 0 < W) (hp : ∀ (b : Fin k), (P r i - P b i).natDegree ≤ D) :
+  ∃ a,
+    ∃ l ≤ Progressions.PET.uniformBound D k fun x => 2 * x,
+      Progressions.PET.PaperSchedule D i 0 Finset.univ (Progressions.PET.initial P W) r a l ∧
+        Progressions.PET.Checked i 0 Finset.univ (Progressions.PET.initial P W) r l
+'Progressions.PET.paper_schedule_and_checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoundedSplit.split_power_frozen.{u_1, u_2, u_3, u_4, u_5} {G : Type u_1} {I : Type u_2} {J : Type u_3}
+  {K : Type u_4} {S : Type u_5} [Fintype G] [AddCommGroup G] [Fintype I] [Fintype J] [DecidableEq J] [Fintype K]
+  [DecidableEq K] [Fintype S] [Nonempty I] [Nonempty S] (A : I → S → G) (C : I → J → S → G) (D : K → S → G) (f : G → ℝ)
+  (hf : ∀ (x : G), |f x| ≤ 1) :
+  (PrimeLattice.IndependentBases.average fun i =>
+        Progressions.BoundedSplit.power (Progressions.BoundedSplit.prepend (A i) (Sum.elim (C i) D)) f) ^
+      2 ^ (2 * Fintype.card J + 1) ≤
+    PrimeLattice.IndependentBases.average fun a =>
+      Progressions.BoundedSplit.power
+        (Progressions.BoundedSplit.child (fun b => A (a b))
+          (Sum.elim (Progressions.BoundedSplit.copies fun b => C (a b)) D))
+        f
+'Progressions.BoundedSplit.split_power_frozen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoundedSplit.split_interval {d N s M : ℕ} [NeZero N] {A : Type} [Fintype A] [Nonempty A] [NeZero M]
+  [NeZero s] (j : Fin s) (q : A → Fin s → Progressions.Box d N) (f : Progressions.Box d N → ℝ)
+  (hf : ∀ (x : Progressions.Box d N), |f x| ≤ 1) :
+  (PrimeLattice.IndependentBases.average fun i =>
+        PrimeLattice.CoherentDensification.cubeNorm (Progressions.Dual.shifts M q i) f ^ 2 ^ s) ^
+      2 ^ (2 * (s - 1) + 1) ≤
+    PrimeLattice.IndependentBases.average fun a =>
+      Progressions.BoundedSplit.power
+        (Progressions.BoundedSplit.splitAt j (fun i => Progressions.BoundedSplit.interval M (q i)) a) f
+'Progressions.BoundedSplit.split_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Color.vdW {R : Type} [CommRing R] (s : Finset (Polynomial R)) (hs : ∀ p ∈ s, Polynomial.eval 0 p = 0)
+  (C : Type) [Fintype C] : Progressions.PSZ.Color.Win s C
+'Progressions.PSZ.Color.vdW' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Mix.weak_returns {d D k : ℕ} {μ : Progressions.PSZ.Process d D} (hμ : Progressions.PSZ.Invariant μ)
+  (hd : 0 < μ (Progressions.PSZ.atZero (Progressions.PSZ.Lattice d D))) (hw : Progressions.PSZ.Mix.WeakMix μ)
+  (c : Fin k → Progressions.PSZ.Lattice d D) : Progressions.PSZ.Returns μ c
+'Progressions.PSZ.Mix.weak_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.compact_returns {d D k : ℕ} {μ : Progressions.PSZ.Process d D} (hμ : Progressions.PSZ.Invariant μ)
+  (hd : 0 < μ (Progressions.PSZ.atZero (Progressions.PSZ.Lattice d D))) (hc : Progressions.PSZ.CompactCoordinate μ)
+  (c : Fin k → Progressions.PSZ.Lattice d D) : Progressions.PSZ.Returns μ c
+'Progressions.PSZ.compact_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.System.maximal_szp {Ω R : Type} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [CommRing R] (S : Progressions.PSZ.System R μ) :
+  ∃ b, Maximal (fun a => Progressions.PSZ.System.SZP a S) b
+'Progressions.PSZ.System.maximal_szp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.maximal_obstruction {d D k : ℕ} (c : Fin k → Progressions.PSZ.Lattice d D) {ρ : ℝ} (hρ : 0 < ρ)
+  (h : ∀ (m : ℕ), 0 < m → ¬PrimeLattice.PolynomialGridRecurrence m ρ c) :
+  ∃ μ,
+    ∃ (hi : Progressions.PSZ.Invariant μ),
+      0 < μ (Progressions.PSZ.atZero (Progressions.PSZ.Lattice d D)) ∧
+        ¬Progressions.PSZ.CompactCoordinate μ ∧
+          ¬Progressions.PSZ.Mix.WeakMix μ ∧
+            ¬Progressions.PSZ.Returns μ c ∧
+              ∃ b,
+                Maximal (fun a => Progressions.PSZ.System.SZP a (Progressions.PSZ.shiftSystem hi)) b ∧
+                  ∀ (B : Set (Progressions.PSZ.Lattice d D → Bool)),
+                    MeasurableSet B → ¬Progressions.PSZ.atZero (Progressions.PSZ.Lattice d D) =ᵐ[↑μ] B
+'Progressions.PSZ.maximal_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Mix.Rel.relative_pet.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω} {R : Type}
+  [CommRing R] (T : Progressions.PSZ.Mix.Rel.System R μ) {D : ℕ} [MeasureTheory.IsProbabilityMeasure μ]
+  (s : Finset (Polynomial R)) [IsAddTorsionFree R] (hw : Progressions.PSZ.Mix.Rel.WeakMix T)
+  (hs : Progressions.PSZ.Mix.proper s D) : Progressions.PSZ.Mix.Rel.Averages T s
+'Progressions.PSZ.Mix.Rel.relative_pet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Relative.Fibres.sz_normalize.{u_1, u_2} {R : Type} [CommRing R] {X : Type u_1} {Y : Type u_2}
+  [MeasurableSpace X] [MeasurableSpace Y] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y}
+  {T : Progressions.PSZ.Relative.Action R μ} {S : Progressions.PSZ.Relative.Action R ν}
+  (D : Progressions.PSZ.Relative.Fibres T S) [Countable R] [MeasureTheory.IsFiniteMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] (hc : D.Compact) (hS : Progressions.PSZ.Relative.SZ S)
+  (q : Polynomial R → Polynomial R) (hq : ∀ (p : Polynomial R), Polynomial.eval 0 p = 0 → Polynomial.eval 0 (q p) = 0)
+  (hq' : ∀ (p : Polynomial R) (n : ℕ), T.move 0 (Polynomial.eval (↑n) p) = T.move 0 (Polynomial.eval (↑n) (q p)))
+  (hm :
+    ∀ (I : Type) [inst : Fintype I] (Q : I → Polynomial R),
+      Function.Injective Q →
+        (∀ (i : I), Q i ∈ Set.range q) →
+          (∀ (i : I), Polynomial.eval 0 (Q i) = 0) → ∀ (A' : Set X), MeasurableSet A' → D.Mixes A' Q) :
+  Progressions.PSZ.Relative.SZ T
+'Progressions.PSZ.Relative.Fibres.sz_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.uniform_count_of_symbolic {d k : ℕ} (h : Progressions.PSZ.SymbolicRecurrence)
+  {P : Progressions.Family d k} (hp : Progressions.Vanishes P) : Progressions.Recurrence P
+'Progressions.PSZ.uniform_count_of_symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Relative.Fibres.Cuts.templates.{u_1, u_2} {R : Type} [CommRing R] {X : Type u_1} {Y : Type u_2}
+  [m : MeasurableSpace X] [MeasurableSpace Y] {μ : MeasureTheory.Measure X} {ν : MeasureTheory.Measure Y}
+  {T : Progressions.PSZ.Relative.Action R μ} {S : Progressions.PSZ.Relative.Action R ν}
+  {D : Progressions.PSZ.Relative.Fibres T S} {π : X → Y} [MeasureTheory.IsProbabilityMeasure μ]
+  [MeasureTheory.IsProbabilityMeasure ν] [Countable R] (hp : D.Cuts π) {φ : X → ℝ} (hφ : Measurable φ) {B ε : ℝ}
+  (hc : ∀ (x : X), |φ x| ≤ B) (hB : 0 ≤ B) (he : 0 < ε) :
+  ∃ K ψ,
+    (∀ (i : Fin K), Measurable (ψ i)) ∧
+      (∀ (i : Fin K) (x : X), |ψ i x| ≤ B) ∧
+        ∀ (g : R), ∃ χ, Measurable χ ∧ ∫ (x : X), |φ (T.move g 0 x) - ψ (χ (π x)) x| ∂μ ≤ ε
+'Progressions.PSZ.Relative.Fibres.Cuts.templates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Mix.Rel.conditional_events.{u_1, u_2} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  {R : Type} [CommRing R] (T : Progressions.PSZ.Mix.Rel.System R μ) [MeasureTheory.IsProbabilityMeasure μ]
+  {κ : Type u_2} [Fintype κ] (A : Set Ω) (Q : κ → Polynomial R) [IsAddTorsionFree R]
+  (hT : Progressions.PSZ.Mix.Rel.WeakMix T) (hA : MeasurableSet A) (hQ : Function.Injective Q)
+  (hz : ∀ (j : κ), Polynomial.eval 0 (Q j) = 0) :
+  Filter.Tendsto
+    (fun N =>
+      (∑ n ∈ Finset.Icc 1 N,
+          ∫ (y : Ω),
+            |T.proj (Progressions.PSZ.Mix.Rel.ind (⋂ j, Progressions.PSZ.Mix.Rel.event T A Q n j)) y -
+                ∏ j, T.proj (Progressions.PSZ.Mix.Rel.ind (Progressions.PSZ.Mix.Rel.event T A Q n j)) y| ∂μ) /
+        ↑N)
+    Filter.atTop (nhds 0)
+'Progressions.PSZ.Mix.Rel.conditional_events' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.Mix.Rel.joint_witness.{u_1} {Ω : Type u_1} {u : MeasurableSpace Ω} [m : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} {R : Type} [CommRing R] {r : R} [MeasureTheory.IsProbabilityMeasure μ]
+  [StandardBorelSpace Ω] {H : AddSubgroup R} (T : Progressions.PSZ.Mix.Rel.System R μ) (hH : H.FG) (hu : u ≤ m)
+  (hm : ∀ g ∈ H, Measurable (T.move g)) (hr : Measurable (T.move r)) (hw : Progressions.PSZ.Mix.Rel.Fails u T r)
+  (ht :
+    ∀ (φ : Ω → ℝ),
+      Measurable φ → ∀ (B : ℝ), 1 ≤ B → (∀ (x : Ω), |φ x| ≤ B) → Progressions.PSZ.Mix.Rel.Templates T H φ) :
+  ∃ φ B F,
+    1 ≤ B ∧
+      Measurable φ ∧
+        (∀ (x : Ω), |φ x| ≤ B) ∧
+          T.proj φ =ᵐ[μ] 0 ∧
+            Measurable F ∧
+              (∀ (z : Ω × Ω), |F z| ≤ B ^ 2) ∧
+                H ≤ Progressions.PSZ.Mix.Rel.fixed T F ∧
+                  r ∈ Progressions.PSZ.Mix.Rel.fixed T F ∧
+                    ∀ (g : Ω → ℝ), Measurable g → ¬Progressions.PSZ.Mix.Rel.convolution T F φ =ᵐ[μ] g
+'Progressions.PSZ.Mix.Rel.joint_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.System.larger_compact {Ω R : Type} {b : MeasurableSpace Ω} [m : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] [StandardBorelSpace Ω] [CommRing R] [Countable R]
+  (S : Progressions.PSZ.System R μ) (hb : Progressions.PSZ.System.Stable b S) (H : Submodule ℤ R) (c c' : R →+ R)
+  {r : R} (hr : ¬Progressions.PSZ.System.MixingAlong b (S.compactFactor hb c) S r) (hc : ∀ g ∈ H, ∃ x, c x = g)
+  (hc' : ∀ (x : R), c' x ∈ H ⊔ ℤ ∙ r) (hH : H.toAddSubgroup.FG) : b < S.compactFactor hb c'
+'Progressions.PSZ.System.larger_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.System.primitive {Ω R W : Type} {b u : MeasurableSpace Ω} [m : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] [CommRing R] [CommRing W]
+  (S : Progressions.PSZ.System R μ) [Countable R] [StandardBorelSpace Ω] [IsAddTorsionFree W]
+  (hb : Progressions.PSZ.System.SZP b S) (hu : Progressions.PSZ.System.Stable u S) (h : b ≤ u)
+  (L : Progressions.PSZ.Split R W) (hc : (S.fibres ⋯ hu L.c L.w).Compact)
+  (hw : ∀ (g : W), g ≠ 0 → Progressions.PSZ.System.MixingAlong b u S (L.i g)) : Progressions.PSZ.System.SZP u S
+'Progressions.PSZ.System.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.System.extend {Ω R : Type} {b : MeasurableSpace Ω} [m : MeasurableSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] [CommRing R] [Countable R] [StandardBorelSpace Ω]
+  (S : Progressions.PSZ.System R μ) [Module.Finite ℤ R] [Module.Free ℤ R] (hb : Progressions.PSZ.System.SZP b S)
+  (hle : b < m) : ∃ u, b < u ∧ Progressions.PSZ.System.SZP u S
+'Progressions.PSZ.System.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.System.recurrence {Ω R : Type} [m : MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] [CommRing R] [Countable R] [StandardBorelSpace Ω]
+  (S : Progressions.PSZ.System R μ) [Module.Finite ℤ R] [Module.Free ℤ R] : Progressions.PSZ.System.SZP m S
+'Progressions.PSZ.System.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.symbolic : Progressions.PSZ.SymbolicRecurrence
+'Progressions.PSZ.symbolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.polynomial_grid : Progressions.GridInput
+'Progressions.PSZ.polynomial_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.theorem_E {d k : ℕ} {P : Progressions.Family d k} (hp : Progressions.Vanishes P) :
+  Progressions.Recurrence P
+'Progressions.theorem_E' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoundedSplit.affine_eliminate.{u_1, u_2, u_3, u_4} {G : Type u_1} {J : Type u_2} {S : Type u_3}
+  {K : Type u_4} [Fintype G] [AddCommGroup G] [Fintype J] [DecidableEq J] [Fintype S] [Nonempty S] [Fintype K]
+  [DecidableEq K] {M R T H : ℕ} [NeZero H] [NeZero T] [NeZero M] [NeZero R] (A B : G) (C : ℤ → J → S → G)
+  (D : K → S → G) (f : G → ℝ) (hf : ∀ (x : G), |f x| ≤ 1) :
+  max
+        ((PrimeLattice.IndependentBases.average fun i =>
+            PrimeLattice.TerminalBoxes.boxPower (PrimeLattice.TerminalBoxes.uniformWeight (Fin M))
+              (Progressions.BoundedSplit.line M
+                (Progressions.BoundedSplit.affine A B (Progressions.BoundedSplit.pick i)))
+              (Sum.elim (C (Progressions.BoundedSplit.pick i)) D) f) -
+          2 * ↑T / ↑H)
+        0 ^
+      2 ^ (2 * Fintype.card J + 1) ≤
+    (PrimeLattice.IndependentBases.average fun i =>
+        PrimeLattice.IndependentBases.average fun t =>
+          PrimeLattice.TerminalBoxes.boxPower (PrimeLattice.TerminalBoxes.uniformWeight (Fin R))
+            (Progressions.BoundedSplit.line R (Progressions.BoundedSplit.fixed T A B))
+            (Sum.elim
+              (Progressions.BoundedSplit.copies fun b =>
+                C (Progressions.BoundedSplit.pick i + Progressions.BoundedSplit.pick (t b)))
+              D)
+            f) +
+      Progressions.BoundedSplit.stepLoss T M R
+'Progressions.BoundedSplit.affine_eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoundedSplit.affine_bound.{u_1} {G : Type u_1} [Fintype G] [AddCommGroup G] {M R T H s : ℕ} [NeZero T]
+  [NeZero H] [NeZero M] [NeZero R] [NeZero s] (A B : Fin s → G) (f : G → ℝ) (hf : ∀ (x : G), |f x| ≤ 1) :
+  max
+        ((PrimeLattice.IndependentBases.average fun i =>
+            Progressions.BoundedSplit.power
+              (Progressions.BoundedSplit.sides M
+                (Progressions.BoundedSplit.moving A B (Progressions.BoundedSplit.pick i)))
+              f) -
+          2 * ↑T / ↑H)
+        0 ^
+      2 ^ Progressions.BoundedSplit.depth s ≤
+    Progressions.BoundedSplit.power (Progressions.BoundedSplit.sides R (Progressions.BoundedSplit.target T A B)) f +
+      Progressions.BoundedSplit.cost s * Progressions.BoundedSplit.stepLoss T M R
+'Progressions.BoundedSplit.affine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PSZ.polynomial_szemeredi {d k : ℕ} (P : Progressions.Family d k) (hp : Progressions.Vanishes P) {δ : ℝ}
+  (hδ : 0 < δ) :
+  ∃ M,
+    0 < M ∧
+      ∀ᶠ (X : ℕ) in Filter.atTop,
+        ∀ (A : Finset (Progressions.Vec d)),
+          Progressions.inside A X → δ * ↑X ^ d ≤ ↑A.card → ∃ x y, Progressions.inBox P A x y ∧ y ≤ M
+'Progressions.PSZ.polynomial_szemeredi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoundedSplit.narrow (d m s : ℕ) (hd : 0 < d) (hm : 0 < m) (hs : 0 < s) :
+  ∃ t,
+    0 < t ∧
+      ∀ (a : ℝ),
+        0 < a →
+          ∃ κ,
+            0 < κ ∧
+              ∀ᶠ (H : ℕ) in Filter.atTop,
+                ∀ (M N V : ℕ) [inst : NeZero N],
+                  H ^ (2 * m + 1) ≤ M →
+                    ∀ (Q : Progressions.Reference.Slopes s d) (μ : Fin s → Progressions.PET.Mon),
+                      Progressions.Reference.Eligible m V Q →
+                        Progressions.Reference.Selection Q μ →
+                          Progressions.Repair.Concatenation M H (Progressions.Reference.variableBox N H m Q)
+                            (Progressions.Reference.fixedBox N t Q μ) a κ
+'Progressions.BoundedSplit.narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoundedSplit.combine {d k : ℕ} {P : Progressions.Family d k} {T : Finset ℕ} {w ε : ℝ} {χ : ℝ → ℝ}
+  (hd : 0 < d) (hp : Progressions.generalPosition P) (hw : 0 < w) (hw' : w ≤ 1) (he : 0 < ε)
+  (hc : Progressions.Cutoff χ) (hP : Progressions.Reference.PETBound P T w χ)
+  (hF :
+    Progressions.Reference.Rectangles d T w χ fun {N} [NeZero N] {A U} [Fintype A] => Progressions.Reference.full d T) :
+  Progressions.Repair.Input P T w ε
+'Progressions.BoundedSplit.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Lattice.of_forms_and_pet {χ : ℝ → ℝ} (hc : Progressions.Cutoff χ) (hA : Progressions.Reference.A1 χ)
+  (hp : Progressions.Reference.latticePET χ) : Progressions.latticeTheorem
+'Progressions.Lattice.of_forms_and_pet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.Produced.admissible {d k m W s : ℕ} {Q : Progressions.Reference.Slopes s d}
+  {P : Progressions.Family d k} (h : Progressions.Reference.Produced P W m Q) (hp : Progressions.generalPosition P)
+  (hw : 1 < W) (hne : ∀ (j : Fin s), ∃ i, Q j i ≠ 0) :
+  Progressions.Reference.Eligible m (W ^ Progressions.Reference.exponent P m) Q
+'Progressions.Reference.Produced.admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.form_pad {s t m H M d N : ℕ} [NeZero N] [NeZero H] [NeZero M]
+  (q : Progressions.PET.Params m H → Fin t → Progressions.Box d N) (f : Progressions.Box d N → ℝ) (e : Fin s ↪ Fin t) :
+  Progressions.Reference.Form M (fun a j => q a (e j)) f ^ 2 ^ (t - s) ≤ Progressions.Reference.Form M q f
+'Progressions.Reference.form_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.all_roots {d k W : ℕ} {P : Progressions.Family d k} (i : Fin d) (hz : Progressions.Vanishes P)
+  (hg : Progressions.generalPosition P) (hi : Function.Injective P) (hw : 1 < W) :
+  ∃ Q,
+    Progressions.Reference.Produced P W (Progressions.Reference.parameters P) Q ∧
+      Progressions.Reference.Eligible (Progressions.Reference.parameters P)
+          (W ^ Progressions.Reference.exponent P (Progressions.Reference.parameters P)) Q ∧
+        ∀ {N H B Y : ℕ} [inst : NeZero N] [NeZero H] [NeZero B] [NeZero Y] {ν : Progressions.Box d N → ℝ} {τ : ℝ},
+          0 < τ →
+            Progressions.Reference.TestAt P W H B Y ν (Progressions.Reference.precision P τ) →
+              Progressions.Dual.VonNeumann P W B Y
+                (Progressions.Reference.variableBox N H (Progressions.Reference.parameters P) Q) ν
+                (Progressions.Reference.thresholdPET P τ) τ
+'Progressions.Reference.all_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Reference.pet_of_moments {d k : ℕ} {P : Progressions.Family d k} {T : Finset ℕ} {w : ℝ} {χ : ℝ → ℝ}
+  (hd : 0 < d) (hz : Progressions.Vanishes P) (hg : Progressions.generalPosition P) (hi : Function.Injective P)
+  (hw : 0 < w) (hw' : w ≤ 1) (h : Progressions.Reference.MomentTests P T w χ) : Progressions.Reference.PETBound P T w χ
+'Progressions.Reference.pet_of_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PET.root_bound {d k W : ℕ} (i : Fin d) (P : Progressions.Family d k) (hz : Progressions.Vanishes P)
+  (hg : Progressions.generalPosition P) (hi : Function.Injective P) (r : Fin k) (hw : 0 < W) :
+  ∃ n ≤ 2 * Progressions.PET.budgetSteps P,
+    ∃ m,
+      0 < m ∧
+        m ≤ Progressions.PET.budgetNodes P ∧
+          ∃ Q,
+            Progressions.Reference.Produced P W n Q ∧
+              (∀ (j : Fin m) (i : Fin d), Q j i ≠ 0) ∧ Progressions.PET.RootControl P W r n Q
+'Progressions.PET.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.PET.boundary_majorant {w u L : ℝ} {χ : ℝ → ℝ} (d K : ℕ) (T : Finset ℕ) (hw : 0 < w) (hw' : w ≤ 1)
+  (hu : 0 < u) (hu' : u ≤ 1) (hχ : ∀ (t : ℝ), |χ t| ≤ L) :
+  ∀ᶠ (h : ℕ) in Filter.atTop,
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∀ᶠ (X : ℕ) in Filter.atTop,
+          ∀ [inst : NeZero (Progressions.size w X)],
+            ∀ b ∈ Progressions.residues d T (Progressions.modulus w X),
+              Progressions.PET.Boundary K (Progressions.stepLimit h (Progressions.size w X))
+                (Progressions.stepLimit (h ^ 2) (Progressions.size w X))
+                (Progressions.stepLimit (2 * h ^ 2) (Progressions.size w X))
+                (fun x => (Progressions.majorant T χ (Progressions.modulus w X) u b x + 1) / 2) ε
+'Progressions.PET.boundary_majorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Terminal.Forms.list_varies {ι : Type} {d s j n : ℕ} {u t : Finset ι} {r : ι} {p : ι → Progressions.PET.Y d}
+  (e : Fin s ≃ ↥(u.erase r)) (h : Progressions.PET.TerminalData u t p r) (hs : Progressions.PET.Scoped n p)
+  {x y : Progressions.Terminal.Forms.Index u t s j} (hne : x ≠ y) (i : Fin d) (c : ℤ) :
+  Progressions.Terminal.Forms.list n p e x i - Progressions.Terminal.Forms.list n p e y i ≠ MvPolynomial.C c
+'Progressions.Terminal.Forms.list_varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Terminal.Forms.moment_eq {ι : Type} {d s N : ℕ} {u t : Finset ι} {r : ι} (p : ι → Progressions.PET.Y d)
+  (e : Progressions.PET.Labels u r s) (ρ : Progressions.Box d N → ℝ) [NeZero N]
+  (hu : Progressions.PET.TerminalData u t p r) (n H B M j : ℕ) :
+  Progressions.Terminal.Mj (Progressions.Reference.variableBox N H n (Progressions.PET.slopes p e))
+      (Progressions.PET.offsets N H n p e) (Progressions.PET.inactive u t p r ρ) ρ B M j =
+    Progressions.Terminal.Forms.rectAverage B M H (Progressions.Terminal.Forms.list n p e) ρ
+'Progressions.Terminal.Forms.moment_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Terminal.Forms.faces_eq {ι : Type} {d s N : ℕ} {u t : Finset ι} {r : ι} (p : ι → Progressions.PET.Y d)
+  (e : Progressions.PET.Labels u r s) (ρ : Progressions.Box d N → ℝ) [NeZero N]
+  (hu : Progressions.PET.TerminalData u t p r) (n H B M : ℕ) :
+  Progressions.PET.terminalFaces B M H n p e ρ =
+    ∏ γ, Progressions.Terminal.Forms.rectAverage B M H (Progressions.Terminal.Forms.faceList n t p e γ) ρ
+'Progressions.Terminal.Forms.faces_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Terminal.Forms.fixed_varies {ι : Type} {d n : ℕ} {t : Finset ι} {p : ι → Progressions.PET.Y d}
+  (hs : Progressions.PET.Scoped n p) (hp : Progressions.PET.System n p) (hu : Progressions.PET.UniqueAt t p)
+  (hb : Progressions.PET.Based p) (i : Fin d) (a : ι) {x y : Progressions.Terminal.Forms.Stationary t p i a}
+  (hne : x ≠ y) (l : Fin d) (c : ℤ) :
+  Progressions.Terminal.Forms.fixedList n t p i a x l - Progressions.Terminal.Forms.fixedList n t p i a y l ≠
+    MvPolynomial.C c
+'Progressions.Terminal.Forms.fixed_varies' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Rect.finiteTests {d k : ℕ} (P : Progressions.Family d k) (J K : ℕ) :
+  ∃ J' K' D C,
+    ∀ (ε : ℝ),
+      0 < ε →
+        ∃ δ,
+          0 < δ ∧
+            ∀ {W H B M N : ℕ} [inst : NeZero N] {ν : Progressions.Box d N → ℝ},
+              1 < W →
+                1 ≤ H →
+                  H ≤ B →
+                    B ≤ M →
+                      Progressions.PET.Boundary K H B M (fun x => (ν x + 1) / 2) ε →
+                        (∀ (x : Progressions.Box d N), 0 ≤ ν x) →
+                          Progressions.Rect.Condition J' K' D (W ^ C) H.sqrt M ν δ →
+                            Progressions.PET.FiniteTests P W J K H B M (fun x => (ν x + 1) / 2) ε
+'Progressions.Rect.finiteTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoxForms.mixed {s t d m N H M B U J K R : ℕ} {q : Progressions.Reference.Slopes s d}
+  {μ : Fin s → Progressions.PET.Mon} [NeZero N] {δ : ℝ} {ν : Progressions.Box d N → ℝ}
+  (h : Progressions.Rect.Condition J K (m + 1) R H.sqrt U ν δ) (hq : Progressions.Reference.Eligible m B q)
+  (hμ : Progressions.Reference.Selection q μ) (h1 : H ≤ M) (h2 : M ≤ U) (hj : m + (s + s * t) * 2 ≤ J)
+  (hk : 2 ^ s * 2 ^ (s * t) ≤ K) (hr : (s + s * t) * B ≤ R) :
+  Progressions.Forms.Uniform
+    (Progressions.Dual.mixedShift M H.sqrt (Progressions.Reference.variableBox N H m q)
+      (Progressions.Reference.fixedBox N t q μ))
+    ν δ
+'Progressions.BoxForms.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BoxForms.grouped {s d m N H M B U J K R : ℕ} {I : Type} [Fintype I] [DecidableEq I]
+  {q : Progressions.Reference.Slopes s d} [NeZero N] {δ : ℝ} {ν : Progressions.Box d N → ℝ}
+  (h : Progressions.Rect.Condition J K (m + 1) R H.sqrt U ν δ) (hq : Progressions.Reference.Eligible m B q) (h1 : H ≤ M)
+  (h2 : M ≤ U) (hi : Fintype.card I ≤ 4) (hj : 4 * m + 4 * s * 2 ≤ J) (hk : (2 ^ s) ^ 4 ≤ K) (hr : 4 * s * B ≤ R) :
+  Progressions.Forms.Uniform
+    (Progressions.Axis.groupShift (Progressions.Dual.allShifts M (Progressions.Reference.variableBox N H m q))) ν δ
+'Progressions.BoxForms.grouped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Rect.Estimate.boxes {d : ℕ} {T : Finset ℕ} {w : ℝ} {χ : ℝ → ℝ} (h : Progressions.Rect.Estimate d T w χ)
+  (hw : 0 < w) (hw' : w ≤ 1) :
+  Progressions.Reference.Rectangles d T w χ fun {N} [NeZero N] {A U} [Fintype A] => Progressions.Reference.full d T
+'Progressions.Rect.Estimate.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Rect.Estimate.pet {d k : ℕ} {T : Finset ℕ} {w A : ℝ} {χ : ℝ → ℝ} (h : Progressions.Rect.Estimate d T w χ)
+  (hw : 0 < w) (hw' : w ≤ 1) (hc : ∀ (x : ℝ), |χ x| ≤ A) (hd : 0 < d) {P : Progressions.Family d k}
+  (hz : Progressions.Vanishes P) (hg : Progressions.generalPosition P) (hi : Function.Injective P) :
+  Progressions.Reference.PETBound P T w χ
+'Progressions.Rect.Estimate.pet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Lattice.of_forms {A : ℝ} {χ : ℝ → ℝ} (hc : Progressions.Cutoff χ) (hb : ∀ (x : ℝ), |χ x| ≤ A)
+  (h : ∀ (d : ℕ), 0 < d → Progressions.Rect.Estimate d {0} (1 / 10) χ) : Progressions.latticeTheorem
+'Progressions.Lattice.of_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BadPrime.proposition_2_1_moment {k : ℕ} {ρ : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1) (n J D C : ℕ) (hk : 0 < k)
+  {ε : ℝ} (hε : 0 < ε) :
+  ∀ᶠ (X : ℕ) in Filter.atTop,
+    ∀ (h : ℕ),
+      4 * k + 4 ≤ h →
+        ∀ (M : Fin n → ℕ),
+          (∀ (j : Fin n), (Progressions.stepLimit h (Progressions.size ρ X)).sqrt ≤ M j) →
+            ∀ {ι : Type} (U : Finset ι) (Q : ι → MvPolynomial (Fin n) ℤ) (a : Fin n → ℤ) (b R : ℝ),
+              0 ≤ b →
+                b * (↑J * ↑J) ≤ ↑k →
+                  1 ≤ R →
+                    R ≤ ↑(Progressions.size ρ X) →
+                      Progressions.BadPrime.System Q U (Progressions.modulus ρ X) J D C →
+                        (PrimeLattice.IndependentBases.average fun x =>
+                            Real.exp
+                                (b *
+                                  Progressions.BadPrime.score
+                                    (Progressions.BadPrime.window (Progressions.level ρ X) (R ^ Real.log R))
+                                    (Progressions.BadPrime.difference Q) U.offDiag (Progressions.BadPrime.point a x)) -
+                              1) ≤
+                          ε
+'Progressions.BadPrime.proposition_2_1_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.cutoff : Progressions.Cutoff Progressions.Selberg.χ
+'Progressions.Selberg.cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.normalize : ∫ (x : ℝ) in Set.Ioi 0, deriv Progressions.Selberg.χ x ^ 2 = 1
+'Progressions.Selberg.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.inversion : Progressions.Selberg.Inversion Progressions.Selberg.χ Progressions.Selberg.ψ
+'Progressions.Selberg.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.limiting_integral : ∫ (v : ℝ × ℝ), Progressions.Selberg.limiting v = 1
+'Progressions.Selberg.limiting_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.main_eq_integral {α : Type} [Fintype α] [DecidableEq α] {P : Finset ℕ} {χ : ℝ → ℝ}
+  {ψ : SchwartzMap ℝ ℂ} {R : ℝ} (hχ : Progressions.Cutoff χ) (hi : Progressions.Selberg.Inversion χ ψ) (hr : 1 < R)
+  (hp : ∀ p ∈ P, Nat.Prime p) (hc : ∀ (p : ℕ), Nat.Prime p → ↑p ≤ R → p ∈ P) (W b : ℕ) (h : α → ℤ) :
+  ↑(Progressions.Selberg.main χ W b R h) = ∫ (t : α → ℝ × ℝ), Progressions.Selberg.integrand P ψ W b R h t
+'Progressions.Selberg.main_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.windowCore_limit {ρ u : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1) (hu : 0 < u) (v : ℝ × ℝ) :
+  Filter.Tendsto (fun X => Progressions.Selberg.windowCore (Progressions.level ρ X) (↑(Progressions.size ρ X) ^ u) v)
+    Filter.atTop
+    (nhds
+      (Progressions.Selberg.freq v.1 * Progressions.Selberg.freq v.2 /
+        (Progressions.Selberg.freq v.1 + Progressions.Selberg.freq v.2)))
+'Progressions.Selberg.windowCore_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.windowCore_bound {ρ u : ℝ} (hρ : 0 < ρ) (hρ' : ρ ≤ 1) (hu : 0 < u) :
+  ∃ A,
+    0 < A ∧
+      ∀ᶠ (X : ℕ) in Filter.atTop,
+        ∀ (v : ℝ × ℝ),
+          ‖Progressions.Selberg.windowCore (Progressions.level ρ X) (↑(Progressions.size ρ X) ^ u) v‖ ≤
+            A * (1 + ‖v.1‖) ^ 3 * (1 + ‖v.2‖) ^ 3
+'Progressions.Selberg.windowCore_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.scalar_estimate {w : ℝ} (hw : 0 < w) (hw' : w ≤ 1) :
+  Progressions.Selberg.MainEstimate w Progressions.Selberg.χ
+'Progressions.Selberg.scalar_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.eventually_cyclic_error {χ : ℝ → ℝ} {k : ℕ} {η ε C : ℝ} (hχ : Progressions.Cutoff χ)
+  (hC : ∀ (x : ℝ), |χ x| ≤ C) (hc : 1 ≤ C) (hη : 0 < η) (hkη : η * ↑(10 * k + 2) ≤ 1) (he : 0 < ε) :
+  ∀ᶠ (N : ℕ) in Filter.atTop,
+    ∀ [inst : NeZero N] {α : Type} [inst_1 : Fintype α],
+      Fintype.card α ≤ k →
+        ∀ (W b : ℕ),
+          1 < W →
+            W.Coprime b →
+              ∀ (h : α → ℤ),
+                (∀ (i : α), |h i| ≤ ↑N.sqrt) →
+                  |Progressions.Selberg.cyclic N χ W b (↑N ^ η) h - Progressions.Selberg.main χ W b (↑N ^ η) h| ≤ ε
+'Progressions.Selberg.eventually_cyclic_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.polynomial_forms {w : ℝ} (hw : 0 < w) (hw' : w ≤ 1) (d : ℕ) :
+  Progressions.Rect.Estimate d {0} w Progressions.Selberg.χ
+'Progressions.Selberg.polynomial_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Lattice.von_neumann : Progressions.Reference.latticePET Progressions.Selberg.χ
+'Progressions.Lattice.von_neumann' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Lattice.boxes : Progressions.Lattice.BoxEstimates
+'Progressions.Lattice.boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Lattice.theorem_1 : Progressions.latticeTheorem
+'Progressions.Lattice.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.BadPrime.good_average_dyadic {n k D H w : ℕ} {Z : ℝ} {S : Finset ℕ} {c : ℤ} (hk : 0 < k) (hz : 2 ≤ Z)
+  (hs : ∀ p ∈ S, Nat.Prime p ∧ w < p ∧ ↑p ≤ Z) {M : Fin n → ℕ} (hH : 0 < H) (hM : ∀ (j : Fin n), H ≤ M j)
+  (a : Fin n → ℤ) (Q : MvPolynomial (Fin n) ℤ) (hD : Q.totalDegree ≤ D)
+  (hq : ∀ p ∈ S, ¬↑p ∣ c → Progressions.BadPrime.reduction p Q ≠ 0) :
+  (∑ p ∈ S with ¬↑p ∣ c,
+      Progressions.BadPrime.weight k p *
+        PrimeLattice.IndependentBases.average fun x =>
+          Progressions.BadPrime.hit p ((MvPolynomial.eval (Progressions.BadPrime.point a x)) Q)) ≤
+    2 ^ n * ↑D * (Progressions.BadPrime.tail k w + 2 * Progressions.BadPrime.factor k * (Real.log Z ^ k / ↑H))
+'Progressions.BadPrime.good_average_dyadic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Selberg.tuple_forms {w : ℝ} (T : Finset ℕ) (hw : 0 < w) (hw' : w ≤ 1) :
+  Progressions.Rect.Estimate 1 T w Progressions.Selberg.χ
+'Progressions.Selberg.tuple_forms' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.rough_progressions {H : Finset ℕ} (ha : Progressions.Twins.Admissible H) {ε : ℝ} (he : 0 < ε) {k : ℕ}
+  {P : Fin k → Polynomial ℤ} (hp : ∀ (j : Fin k), Polynomial.eval 0 (P j) = 0) :
+  ∃ L,
+    0 < L ∧
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ᶠ (N : ℕ) in Filter.atTop,
+            ∀ A ⊆ Finset.Icc 1 N,
+              (∀ n ∈ A, Progressions.Twins.Rough (∏ h ∈ H, (n + h)) (↑n ^ ε)) →
+                δ * ↑N / Real.log ↑N ^ H.card ≤ ↑A.card →
+                  ∃ x y,
+                    0 < x ∧ 0 < y ∧ ↑y < Real.log ↑N ^ L ∧ ∀ (j : Fin k), ∃ z ∈ A, ↑z = ↑x + Polynomial.eval (↑y) (P j)
+'Progressions.Twins.rough_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.box_estimates : Progressions.Twins.BoxEstimates
+'Progressions.Twins.box_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.polynomial_progressions : Progressions.Twins.twinTheorem
+'Progressions.Twins.polynomial_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.fixed_primes {H : Finset ℕ} {m : ℕ} {ε : ℝ} (ha : Progressions.Twins.Admissible H) (he : 0 < ε)
+  (hc : Progressions.Twins.Count H m ε) : ∃ S ⊆ H, S.card = m + 1 ∧ Progressions.Twins.ShiftConclusion S
+'Progressions.Twins.fixed_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.gap_from_count {ε : ℝ} (he : 0 < ε)
+  (hc : Progressions.Twins.Count Progressions.Twins.engelsma50 1 ε) : Progressions.Twins.GapConclusion
+'Progressions.Twins.gap_from_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.engelsma50_admissible : Progressions.Twins.Admissible Progressions.Twins.engelsma50
+'Progressions.Twins.engelsma50_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.engelsma50_diameter :
+  Progressions.Twins.engelsma50.max' Progressions.Twins.engelsma50_nonempty -
+      Progressions.Twins.engelsma50.min' Progressions.Twins.engelsma50_nonempty =
+    246
+'Progressions.Twins.engelsma50_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.Slice.slice_identity {k n p : ℕ} {E : Finset (Fin k → ℕ)} (hp : Nat.Prime p)
+  (hs : ∀ r ∈ E, Squarefree (∏ i, r i)) (hd : ∀ r ∈ E, ∀ (d : Fin k → ℕ), (∀ (i : Fin k), d i ∣ r i) → d ∈ E)
+  (y : (Fin k → ℕ) → ℝ) (hy : ∀ r ∉ E, y r = 0) (h : Fin k → ℕ) (i : Fin k) (hn : ∀ (j : Fin k), p ∣ n + h j ↔ j = i) :
+  ∑ r ∈ E, y r * Progressions.Twins.Slice.ψ h r n =
+    ∑ r ∈ Progressions.Twins.Slice.away E p, Progressions.Twins.Slice.slice p i y r * Progressions.Twins.Slice.ψ h r n
+'Progressions.Twins.Slice.slice_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.count_of_normalized {k m : ℕ} {ε c C : ℝ} (h : Fin k → ℕ) (hh : Function.Injective h)
+  (ha : Progressions.Twins.Admissible (Finset.image h Finset.univ)) (w : ℕ → ℕ) (f : ℕ → ℕ → ℝ) (hc : 0 < c)
+  (hC : 0 < C)
+  (hn :
+    ∀ᶠ (N : ℕ) in Filter.atTop,
+      have W := primorial (w N);
+      (∀ n ∈ Finset.Ioc N (2 * N), 0 ≤ f N n) ∧
+        (∀ n ∈ Finset.Ioc N (2 * N),
+            Progressions.Twins.roughAt (Finset.image h Finset.univ) ε n → f N n ≤ C * Progressions.Twins.L k W N ^ 2) ∧
+          ∀ b ∈ Progressions.allowed (Finset.image h Finset.univ) W,
+            c * Progressions.Twins.massScale k W N ≤
+                ∑ n ∈ Finset.Ioc N (2 * N) with n % W = b,
+                  Progressions.Twins.surplus (Finset.image h Finset.univ) m (f N) n ∧
+              ∑ n ∈ Progressions.Twins.discarded (Finset.image h Finset.univ) ε N with n % W = b, f N n ≤
+                c / (2 * (↑k + 1)) * Progressions.Twins.massScale k W N) :
+  Progressions.Twins.Count (Finset.image h Finset.univ) m ε
+'Progressions.Twins.count_of_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.exists_residue_loss {k : ℕ} {δ C β : ℝ} (h : Fin k → ℕ) {w : ℕ → ℕ} {Y : ℕ → ℝ}
+  (hw : Filter.Tendsto w Filter.atTop Filter.atTop) (hC : 0 < C) (hδ : 0 < δ) (hβ : β < 1)
+  (hY : ∀ᶠ (N : ℕ) in Filter.atTop, ↑N ^ ((1 + β) / 2) ≤ Y N) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ b ∈ Progressions.allowed (Finset.image h Finset.univ) (primorial (w N)),
+          ∀ (f : ℕ → ℝ),
+            (∀ n ∈ Finset.Ioc N (2 * N), 0 ≤ f n) →
+              (∀ (i : Fin k) (p : ℕ),
+                  Nat.Prime p →
+                    w N < p →
+                      ↑p ≤ (2 * ↑N) ^ ε →
+                        ∑ n ∈ Finset.Ioc N (2 * N) with n % primorial (w N) = b ∧ p ∣ n + h i, f n ≤
+                          C * Y N * (Real.log ↑p / Real.log ↑N + 1 / ↑p) ^ 2 / ↑p + ↑N ^ β) →
+                ∑ n ∈ Progressions.Twins.discarded (Finset.image h Finset.univ) ε N with n % primorial (w N) = b, f n ≤
+                  δ * Y N
+'Progressions.Twins.exists_residue_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Progressions.Twins.Count : Finset ℕ → ℕ → ℝ → Prop :=
+fun H m ε =>
+  ∃ c, 0 < c ∧ ∀ᶠ (N : ℕ) in Filter.atTop, c * ↑N / Real.log ↑N ^ H.card ≤ ↑(Progressions.Twins.ambient H m ε N).card
+def Progressions.Twins.ambient : Finset ℕ → ℕ → ℝ → ℕ → Finset ℕ :=
+fun H m ε N =>
+  {n ∈ Finset.Icc 1 N | Progressions.Twins.Rough (∏ h ∈ H, (n + h)) (↑n ^ ε) ∧ m + 1 ≤ {h ∈ H | Nat.Prime (n + h)}.card}
+def Progressions.Twins.Relative : Finset ℕ → ℕ → ℝ → Finset ℕ → Prop :=
+fun H m ε S =>
+  ∃ δ,
+    0 < δ ∧
+      ∃ᶠ (N : ℕ) in Filter.atTop,
+        δ * ↑(Progressions.Twins.ambient H m ε N).card ≤ ↑(Progressions.Twins.selected H m ε S N).card
+def Progressions.Twins.DenseConclusion : Finset ℕ → ℕ → ℝ → Prop :=
+fun H m ε =>
+  ∀ (k : ℕ) (P : Fin k → Polynomial ℤ),
+    (∀ (j : Fin k), Polynomial.eval 0 (P j) = 0) →
+      ∀ (δ : ℝ),
+        0 < δ →
+          ∀ᶠ (N : ℕ) in Filter.atTop,
+            ∀ A ⊆ Progressions.Twins.ambient H m ε N,
+              δ * ↑(Progressions.Twins.ambient H m ε N).card ≤ ↑A.card → Progressions.Twins.Pattern P A
+def Progressions.Twins.Conclusions : Finset ℕ → ℕ → ℝ → Prop :=
+fun H m ε =>
+  Progressions.Twins.Count H m ε ∧
+    Progressions.Twins.DenseConclusion H m ε ∧
+      (∃ S ⊆ H, S.card = m + 1 ∧ Progressions.Twins.Relative H m ε S) ∧
+        ∀ S ⊆ H, S.card = m + 1 → Progressions.Twins.Relative H m ε S → Progressions.Twins.ShiftConclusion S
+def Progressions.Twins.ShiftConclusion : Finset ℕ → Prop :=
+fun S =>
+  ∀ (k : ℕ) (P : Fin k → Polynomial ℤ),
+    (∀ (j : Fin k), Polynomial.eval 0 (P j) = 0) →
+      ∃ x y, 0 < x ∧ 0 < y ∧ ∀ h ∈ S, ∀ (j : Fin k), Progressions.Twins.primeAt (↑x + ↑h + Polynomial.eval (↑y) (P j))
+def Progressions.Twins.GapConclusion : Prop :=
+∃ b,
+  0 < b ∧
+    b ≤ 246 ∧
+      ∀ (k : ℕ) (P : Fin k → Polynomial ℤ),
+        (∀ (j : Fin k), Polynomial.eval 0 (P j) = 0) →
+          ∃ x y,
+            0 < x ∧
+              0 < y ∧
+                ∀ (j : Fin k),
+                  Progressions.Twins.primeAt (↑x + Polynomial.eval (↑y) (P j)) ∧
+                    Progressions.Twins.primeAt (↑x + Polynomial.eval (↑y) (P j) + ↑b)
+BombieriVinogradov.bombieriVinogradov : BombieriVinogradov
+'BombieriVinogradov.bombieriVinogradov' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeGaps.existsEpsCert50 : PrimeGaps.ExistsEpsCert 50
+'PrimeGaps.existsEpsCert50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.Slice.per_prime {k W R p N : ℕ} {y : (Fin k → ℕ) →₀ ℝ} (hy : Finsupp.HasPermissibleSupport R W y)
+  {h : Fin k → ℕ} (hi : Function.Injective h) (hp : Nat.Prime p) (hw : ¬p ∣ W) (hh : ∀ (i : Fin k), h i < p) (i : Fin k)
+  (b : ℕ) :
+  have L := PrimeGaps.yToL (Progressions.Twins.Slice.slicedY p i R W y);
+  ∑ n ∈ Finset.Ioc N (2 * N) with n % W = b ∧ p ∣ n + h i, PrimeGaps.weight h (⇑(PrimeGaps.yToL y)) n ≤
+    (∑ n ∈ Finset.Ioc N (2 * N) with n % W = b, PrimeGaps.weight h (⇑L) n) / ↑p + 2 * (∑ d ∈ L.support, |L d|) ^ 2
+'Progressions.Twins.Slice.per_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.maynard_first_upper {k : ℕ} (hk : 2 ≤ k) (h : Fin k → ℕ) (hadm : GPYSieveS1.IsAdmissible h) {a : ℝ}
+  (ha : 0 < a) (ha' : a < 1 / 2) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ (lam : (Fin k → ℕ) →₀ ℝ),
+          Finsupp.HasPermissibleSupport ⌊↑N ^ a⌋₊ (PrimeGaps.sieveModulus N) lam →
+            ∀ (v : ZMod (PrimeGaps.sieveModulus N)),
+              (∀ (i : Fin k), (↑v.val + ↑(h i)).gcd ↑(PrimeGaps.sieveModulus N) = 1) →
+                PrimeGaps.S₁ h (⇑lam) N v ≤
+                  C * (PrimeGaps.lToY lam).maxRealAbs ^ 2 *
+                    (↑N / ↑(PrimeGaps.sieveModulus N) *
+                      (↑(PrimeGaps.sieveModulus N).totient / ↑(PrimeGaps.sieveModulus N) * Real.log ↑N) ^ k)
+'Progressions.Twins.maynard_first_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.small_loss {k : ℕ} {a : ℝ} {F : EuclideanSpace ℝ (Fin k) → ℝ} {h : Fin k → ℕ} (hk : 2 ≤ k)
+  (hadm : GPYSieveS1.IsAdmissible h) (ha : 0 < a) (ha' : a < 1 / 2) (hF : ContDiff ℝ (↑⊤) F)
+  (hs : Function.support F ⊆ EuclideanSpace.scaledStdSimplex k 1) {δ : ℝ} (hd : 0 < δ) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ b ∈ Progressions.allowed (Finset.image h Finset.univ) (PrimeGaps.sieveModulus N),
+          ∑ n ∈ Progressions.Twins.discarded (Finset.image h Finset.univ) ε N with n % PrimeGaps.sieveModulus N = b,
+              Progressions.Twins.weights h a F N n ≤
+            δ * Progressions.Twins.massScale k (PrimeGaps.sieveModulus N) N
+'Progressions.Twins.small_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.cap_on_rough {k : ℕ} {a ε : ℝ} {F : EuclideanSpace ℝ (Fin k) → ℝ} (h : Fin k → ℕ) (ha' : a < 1 / 2)
+  (he : 0 < ε) (hF : ContDiff ℝ (↑⊤) F) (hs : Function.support F ⊆ EuclideanSpace.scaledStdSimplex k 1) :
+  ∃ C,
+    0 < C ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ n ∈ Finset.Ioc N (2 * N),
+          Progressions.Twins.roughAt (Finset.image h Finset.univ) ε n →
+            Progressions.Twins.weights h a F N n ≤ C * Progressions.Twins.L k (PrimeGaps.sieveModulus N) N ^ 2
+'Progressions.Twins.cap_on_rough' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.count_of_margin {k m : ℕ} {a c : ℝ} {F : EuclideanSpace ℝ (Fin k) → ℝ} {h : Fin k → ℕ} (hk : 2 ≤ k)
+  (hadm : GPYSieveS1.IsAdmissible h) (ha : 0 < a) (ha' : a < 1 / 2) (hc : 0 < c) (hF : ContDiff ℝ (↑⊤) F)
+  (hs : Function.support F ⊆ EuclideanSpace.scaledStdSimplex k 1)
+  (hm :
+    ∀ᶠ (N : ℕ) in Filter.atTop,
+      ∀ (v : ZMod (PrimeGaps.sieveModulus N)),
+        (∀ (i : Fin k), (↑v.val + ↑(h i)).gcd ↑(PrimeGaps.sieveModulus N) = 1) →
+          c * Progressions.Twins.massScale k (PrimeGaps.sieveModulus N) N ≤
+            PrimeGaps.S₂ h (⇑(Progressions.Twins.coeffs N a F)) N v -
+              ↑m * PrimeGaps.S₁ h (⇑(Progressions.Twins.coeffs N a F)) N v) :
+  ∃ ε, 0 < ε ∧ Progressions.Twins.Count (Finset.image h Finset.univ) m ε
+'Progressions.Twins.count_of_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.large_M {B : ℝ} (hb : 0 < B) : ∀ᶠ (k : ℕ) in Filter.atTop, B < PrimeGaps.M k
+'Progressions.Twins.large_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.margin50 (hBV : BombieriVinogradov) (hCert : PrimeGaps.ExistsEpsCert 50) (h : Fin 50 → ℕ)
+  (hadm : GPYSieveS1.IsAdmissible h) :
+  ∃ a c F,
+    0 < a ∧
+      a < 1 / 2 ∧
+        0 < c ∧
+          ContDiff ℝ (↑⊤) F ∧
+            Function.support F ⊆ EuclideanSpace.scaledStdSimplex 50 1 ∧
+              ∀ᶠ (N : ℕ) in Filter.atTop,
+                ∀ (v : ZMod (PrimeGaps.sieveModulus N)),
+                  (∀ (i : Fin 50), (↑v.val + ↑(h i)).gcd ↑(PrimeGaps.sieveModulus N) = 1) →
+                    have lam := PrimeGaps.l₀ (↑N ^ a) (PrimeGaps.sieveModulus N) F;
+                    c *
+                        (↑N / ↑(PrimeGaps.sieveModulus N) *
+                          (↑(PrimeGaps.sieveModulus N).totient / ↑(PrimeGaps.sieveModulus N) * Real.log ↑N) ^ 50) ≤
+                      PrimeGaps.S₂ h (⇑lam) N v - 1 * PrimeGaps.S₁ h (⇑lam) N v
+'Progressions.Twins.margin50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.theorem_B (m : ℕ) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (H : Finset ℕ), H.card = k → Progressions.Twins.Admissible H → ∃ ε, 0 < ε ∧ Progressions.Twins.Count H m ε
+'Progressions.Twins.theorem_B' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.generalized_twins (m : ℕ) :
+  ∀ᶠ (k : ℕ) in Filter.atTop,
+    ∀ (H : Finset ℕ),
+      H.card = k →
+        Progressions.Twins.Admissible H →
+          ∃ ε₀, 0 < ε₀ ∧ ∀ (ε : ℝ), 0 < ε → ε ≤ ε₀ → Progressions.Twins.Conclusions H m ε
+'Progressions.Twins.generalized_twins' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.fifty (H : Finset ℕ) (hc : H.card = 50) (ha : Progressions.Twins.Admissible H) :
+  ∃ ε, 0 < ε ∧ Progressions.Twins.Count H 1 ε
+'Progressions.Twins.fifty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.engelsma_progressions : ∃ ε, 0 < ε ∧ Progressions.Twins.Conclusions Progressions.Twins.engelsma50 1 ε
+'Progressions.Twins.engelsma_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Progressions.Twins.gap_246 : Progressions.Twins.GapConclusion
+'Progressions.Twins.gap_246' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,114 @@
+Cube witnesses and difference-free sets
+
+The December 12 archive supplies the original 39 cube proof modules and seven
+vendored sources. This version changes Local, Ramanujan, ArithmeticMass,
+MinorRamanujan and CRT, adding RamanujanBasis. The other 34 cube modules
+and seven vendored sources were checked against the ZIP byte for byte.
+The SHA-256 of the original ZIP is
+35ec2397c4276cda85bdd59133841ada958206102de4e91cd2a0972d963ace44.
+
+The local run compiled each source directly with Lean using a new output
+directory and the cached mathlib revision 0df444a360eaa60ab8c11dca51a86af692955474.
+It did not reuse any project or vendored proof objects. The module count
+includes the 40 proof modules, seven supporting modules and one root
+module. The audit and statement checks are separate Lean files.
+
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Axiom audit and expanded types
+
+Passed the audit of 1071 declarations (958 theorems) from 48 local modules.
+def LottTheorems.Cubes.cubePolynomial : ℕ → ℝ → (ℕ → ℝ) → ℝ → ℝ :=
+fun M a₀ a θ => a₀ + ∑ n ∈ Finset.Icc 1 M, a n * Real.cos (2 * Real.pi * ↑n ^ 3 * θ)
+def LottTheorems.Cubes.WitnessEstimate : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ C,
+      0 < C ∧
+        ∀ (X : ℝ),
+          1 ≤ X →
+            ∃ a₀ a,
+              0 ≤ a₀ ∧
+                a₀ ≤ C * X ^ (-(1 / 20) + ε) ∧
+                  (∀ (θ : ℝ), 0 ≤ cubePolynomial ⌊X⌋₊ a₀ a θ) ∧ cubePolynomial ⌊X⌋₊ a₀ a 0 = 1
+def LottTheorems.Cubes.CubeDifferenceFree : Finset ℕ → Prop :=
+fun A => ∀ x ∈ A, ∀ y ∈ A, ∀ (n : ℕ), 0 < n → x ≠ y + n ^ 3
+def LottTheorems.Cubes.DifferenceEstimate : Prop :=
+∀ (ε : ℝ),
+  0 < ε → ∃ C, 0 < C ∧ ∀ (N : ℕ), 1 ≤ N → ∀ A ⊆ Finset.Icc 1 N, CubeDifferenceFree A → ↑A.card ≤ C * ↑N ^ (59 / 60 + ε)
+LottTheorems.Cubes.witnessEstimate : WitnessEstimate
+LottTheorems.Cubes.differenceEstimate : DifferenceEstimate
+'LottTheorems.Cubes.witnessEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.differenceEstimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMethod.cubicWeyl_with_linear_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CircleMethod.cubicWeyl_real_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.two_mul_sqrt_le_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.gamma_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.ramanujanProduct_eq_primitive_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.primePowerRamanujan_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.ramanujanShellVector_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.shellProjection_localWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.localWeight_eq_ramanujan_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.ramanujan_twist_eq_primitive_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.norm_minor_ramanujan_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.moebiusCost_prime_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.rankinMass_eulerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.arithmeticMass_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Manuscript statements on the circle and with integer differences
+
+'LottTheorems.Cubes.Paper.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Cubes.Paper.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Successful module checks
+
+TauCeti.NumberTheory.ArithmeticFunction.DivisorBounds
+PaperLib.NumberTheory.Analytic.FareyArcs.Defs
+PaperLib.NumberTheory.Analytic.FareyArcs.ReciprocalSum
+PaperLib.NumberTheory.Analytic.FareyArcs.Basic
+PaperLib.NumberTheory.Analytic.WeylSum.Basic
+PaperLib.NumberTheory.Analytic.WeylSum.Differencing
+CubicWeyl
+LottTheorems.Cubes.DifferenceBound
+LottTheorems.Cubes.UnitSums
+LottTheorems.Cubes.DivisorCubicMean
+LottTheorems.Cubes.Vanishing
+LottTheorems.Cubes.MinorArcScale
+LottTheorems.Cubes.Local
+LottTheorems.Cubes.LocalAverage
+LottTheorems.Cubes.DivisorBound
+LottTheorems.Cubes.DivisorIndex
+LottTheorems.Cubes.Ramanujan
+LottTheorems.Cubes.MajorRational
+LottTheorems.Cubes.Arcs
+LottTheorems.Cubes.PrimeGauss
+LottTheorems.Cubes.LocalPositivity
+LottTheorems.Cubes.Periodic
+LottTheorems.Cubes.Witness
+LottTheorems.Cubes.Corollary
+LottTheorems.Cubes.Kernel
+LottTheorems.Cubes.Assembly
+LottTheorems.Cubes.CircleMethod
+LottTheorems.Cubes.MixedFactor
+LottTheorems.Cubes.RamanujanBasis
+LottTheorems.Cubes.CRT
+LottTheorems.Cubes.Truncation
+LottTheorems.Cubes.Completed
+LottTheorems.Cubes.RationalBound
+LottTheorems.Cubes.UnrestrictedMixed
+LottTheorems.Cubes.ArithmeticMass
+LottTheorems.Cubes.WeightVariation
+LottTheorems.Cubes.MinorRamanujan
+LottTheorems.Cubes.Construction
+LottTheorems.Cubes.RationalWeight
+LottTheorems.Cubes.MajorArcSummation
+LottTheorems.Cubes.MajorArcApprox
+LottTheorems.Cubes.ArithmeticMassScale
+LottTheorems.Cubes.ExplicitCircleMethod
+LottTheorems.Cubes.MajorEstimate
+LottTheorems.Cubes.MinorWeights
+LottTheorems.Cubes.MinorArcBound
+LottTheorems.Cubes.Main
+LottTheorems
+Audit
+CheckStatements

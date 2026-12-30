@@ -1,0 +1,132 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Passed. Audited 1208 declarations, including 1046 theorem declarations, in 80 modules with declarations.
+def OddPowers.Avoids : ℕ → ℕ → Finset ℕ → Prop :=
+fun k s A => ∀ x ∈ A, ∀ y ∈ A, ∀ (a : Fin s → ℕ), (∀ (j : Fin s), 0 < a j) → x ≠ y + ∑ j, a j ^ k
+def OddPowers.weylSize : ℕ → ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun k σ δ P q => P ^ (1 + δ) * (q⁻¹ + P⁻¹ + q / P ^ k) ^ σ
+def OddPowers.WeylBound : ℕ → ℝ → ℝ → ℝ → Prop :=
+fun k σ δ C =>
+  ∀ (P q : ℕ) (a : ℤ) (α : ℝ),
+    1 ≤ P →
+      1 ≤ q →
+        IsCoprime a ↑q →
+          |α - ↑a / ↑q| ≤ 1 / ↑q ^ 2 → ‖∑ n ∈ Finset.Icc 1 P, OddPowers.term k α n‖ ≤ C * OddPowers.weylSize k σ δ ↑P ↑q
+def OddPowers.Admissible : ℕ → ℝ → Prop :=
+fun k σ => 0 < σ ∧ ∀ (δ : ℝ), 0 < δ → ∃ C, 0 < C ∧ OddPowers.WeylBound k σ δ C
+def OddPowers.save : ℕ → ℝ → ℝ :=
+fun k τ => (↑k)⁻¹ * min τ (1 / 2)
+def OddPowers.Upper : ℕ → ℕ → ℝ → Prop :=
+fun k s τ =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        0 < C ∧
+          ∀ (N : ℕ),
+            0 < N → ∀ A ⊆ Finset.Icc 1 N, OddPowers.Avoids k s A → ↑A.card ≤ C * ↑N ^ (1 - OddPowers.save k τ + ε)
+def OddPowers.common : {s : ℕ} → (Fin s → ℕ) → ℕ :=
+fun {s} k => Finset.univ.lcm k
+def OddPowers.AvoidsMixed : {s : ℕ} → (Fin s → ℕ) → Finset ℕ → Prop :=
+fun {s} k A => ∀ x ∈ A, ∀ y ∈ A, ∀ (a : Fin s → ℕ), (∀ (j : Fin s), 0 < a j) → x ≠ y + ∑ j, a j ^ k j
+def OddPowers.UpperMixed : {s : ℕ} → (Fin s → ℕ) → ℝ → Prop :=
+fun {s} k σ =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        0 < C ∧
+          ∀ (N : ℕ),
+            0 < N →
+              ∀ A ⊆ Finset.Icc 1 N,
+                OddPowers.AvoidsMixed k A → ↑A.card ≤ C * ↑N ^ (1 - OddPowers.save (OddPowers.common k) (↑s * σ) + ε)
+def OddPowers.Witness : ℕ → ℕ → ℝ → Prop :=
+fun k s τ =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        0 < C ∧
+          ∀ᶠ (N : ℕ) in Filter.atTop,
+            ∃ w,
+              (∀ (n : ℕ), 0 ≤ w n) ∧
+                (∀ (n : ℕ), w n ≠ 0 → n ∈ Finset.Icc 1 N ∧ OddPowers.Represents k s n) ∧
+                  ∑ n ∈ Finset.Icc 1 N, w n = 1 ∧
+                    ∀ (α : ℝ), -(C * ↑N ^ (-τ + ε)) ≤ (∑ n ∈ Finset.Icc 1 N, ↑(w n) * CircleMethod.stdExp (↑n * α)).re
+OddPowers.Admissible.limit {k : ℕ} {σ : ℝ} (hk : 2 ≤ k) (hσ : OddPowers.Admissible k σ) : ↑k * σ ≤ 1
+OddPowers.classical_admissible {k : ℕ} (hk : 3 ≤ k) : OddPowers.Admissible k (2 ^ (1 - ↑k))
+OddPowers.theorem_1_1 {k s : ℕ} {σ : ℝ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (hsk : s ≤ k)
+  (hσ : OddPowers.Admissible k σ) : OddPowers.Upper k s (↑s * σ)
+OddPowers.theorem_1_1_classical {k s : ℕ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (hsk : s ≤ k) :
+  OddPowers.Upper k s (↑s * 2 ^ (1 - ↑k))
+OddPowers.cubic (ε : ℝ) (hε : 0 < ε) :
+  ∃ C, 0 < C ∧ ∀ (N : ℕ), 0 < N → ∀ A ⊆ Finset.Icc 1 N, OddPowers.Avoids 3 2 A → ↑A.card ≤ C * ↑N ^ (5 / 6 + ε)
+OddPowers.quintic {s : ℕ} (hs : s = 2 ∨ s = 4) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C, 0 < C ∧ ∀ (N : ℕ), 0 < N → ∀ A ⊆ Finset.Icc 1 N, OddPowers.Avoids 5 s A → ↑A.card ≤ C * ↑N ^ (1 - ↑s / 80 + ε)
+OddPowers.greedy_lower {N k s : ℕ} (hk : 0 < k) (hs : 0 < s) (hN : 0 < N) :
+  ∃ A ⊆ Finset.Icc 1 N, OddPowers.Avoids k s A ∧ ↑N ^ (1 - ↑s / ↑k) / 2 ≤ ↑A.card
+OddPowers.theorem_1_2 {s : ℕ} {k : Fin s → ℕ} {σ : ℝ} (ho : ∀ (i : Fin s), Odd (k i)) (hk : ∃ i, k i ≠ 1) (hs : 0 < s)
+  (he : Even s) (hsk : s ≤ OddPowers.common k) (hσ : OddPowers.Admissible (OddPowers.common k) σ) :
+  OddPowers.UpperMixed k σ
+OddPowers.theorem_1_2_classical {s : ℕ} {k : Fin s → ℕ} (ho : ∀ (i : Fin s), Odd (k i)) (hk : ∃ i, k i ≠ 1) (hs : 0 < s)
+  (he : Even s) (hsk : s ≤ OddPowers.common k) : OddPowers.UpperMixed k (2 ^ (1 - ↑(OddPowers.common k)))
+OddPowers.equation_1_9 {k s : ℕ} {σ : ℝ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s)
+  (hσ : OddPowers.Admissible k σ) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C, 0 < C ∧ ∀ (N : ℕ), 0 < N → ∀ A ⊆ Finset.Icc 1 N, OddPowers.Avoids k s A → ↑A.card ≤ C * ↑N ^ (1 - σ / ↑k + ε)
+OddPowers.equation_1_9_classical {k s : ℕ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N : ℕ), 0 < N → ∀ A ⊆ Finset.Icc 1 N, OddPowers.Avoids k s A → ↑A.card ≤ C * ↑N ^ (1 - 2 ^ (1 - ↑k) / ↑k + ε)
+OddPowers.vdc_witness {k s : ℕ} {σ : ℝ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (hsk : s ≤ k)
+  (hσ : OddPowers.Admissible k σ) : OddPowers.Witness k s (OddPowers.save k (↑s * σ))
+OddPowers.vdc_witness_classical {k s : ℕ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (hsk : s ≤ k) :
+  OddPowers.Witness k s (OddPowers.save k (↑s * 2 ^ (1 - ↑k)))
+'OddPowers.classical_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.theorem_1_1_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.greedy_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.theorem_1_2_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.equation_1_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.equation_1_9_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.vdc_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.vdc_witness_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+def OddPowers.VMVT.count : ℕ → ℕ → ℕ → ℕ :=
+fun d s X =>
+  {p ∈ OddPowers.VMVT.tuples s X ×ˢ OddPowers.VMVT.tuples s X |
+      ∀ j ∈ Finset.Icc 1 d, OddPowers.VMVT.moment p.1 j = OddPowers.VMVT.moment p.2 j}.card
+def OddPowers.VMVT.tuples : (s : ℕ) → ℕ → Finset (Fin s → ℕ) :=
+fun s X => Fintype.piFinset fun x => Finset.Icc 1 X
+def OddPowers.VMVT.moment : {s : ℕ} → (Fin s → ℕ) → ℕ → ℕ :=
+fun {s} x j => ∑ i, x i ^ j
+OddPowers.VMVT.critical_decoupling {d p : ℕ} (hp : Nat.Prime p) (hd : 1 ≤ d) (hdp : d < p) : OddPowers.VMVT.Critical p d
+OddPowers.VMVT.vinogradov_mean_value (d : ℕ) (hd : 1 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (X : ℕ),
+        1 ≤ X →
+          ∀ (s : ℕ), ↑(OddPowers.VMVT.count d s X) ≤ C * ↑X ^ ε * (↑X ^ s + ↑X ^ (2 * ↑s - ↑(OddPowers.VMVT.tri d)))
+OddPowers.VMVT.critical {d s : ℕ} (hd : 2 ≤ d) (hs : 2 * s = d * (d + 1)) : OddPowers.VMVT.MeanValue d s
+OddPowers.modern_admissible {k : ℕ} (hk : 3 ≤ k) : OddPowers.Admissible k (1 / (↑k * (↑k - 1)))
+OddPowers.theorem_1_1_modern {k s : ℕ} (hk : 1 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (hsk : s ≤ k) :
+  OddPowers.Upper k s (↑s * (1 / (↑k * (↑k - 1))))
+OddPowers.theorem_1_2_modern {s : ℕ} {e : Fin s → ℕ} (ho : ∀ (i : Fin s), Odd (e i)) (hk : ∃ i, e i ≠ 1) (hs : 0 < s)
+  (he : Even s) (hsk : s ≤ OddPowers.common e) :
+  OddPowers.UpperMixed e (1 / (↑(OddPowers.common e) * (↑(OddPowers.common e) - 1)))
+OddPowers.above_quintic {k s : ℕ} (hk : 5 < k) (ho : Odd k) (hs : 0 < s) (he : Even s) (hsk : s ≤ k - 1) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (N : ℕ),
+        0 < N → ∀ A ⊆ Finset.Icc 1 N, OddPowers.Avoids k s A → ↑A.card ≤ C * ↑N ^ (1 - ↑s / (↑k ^ 2 * (↑k - 1)) + ε)
+'OddPowers.VMVT.critical_decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.VMVT.vinogradov_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.VMVT.critical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.modern_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.theorem_1_1_modern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.theorem_1_2_modern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddPowers.above_quintic' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddPowers.VMVT.all_degrees (d : ℕ) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (X : ℕ),
+        1 ≤ X → ∀ (s : ℕ), ↑(OddPowers.VMVT.count d s X) ≤ C * (↑X ^ (↑s + ε) + ↑X ^ (2 * ↑s - ↑d * (↑d + 1) / 2 + ε))
+'OddPowers.VMVT.all_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]

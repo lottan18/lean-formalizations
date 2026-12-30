@@ -1,0 +1,17 @@
+Lean 4 formalizations by Google DeepMind, distributed under Apache License 2.0.
+Each directory includes the upstream attribution, README, manifest and license.
+The Papers sources are unmodified. Audit.lean is a separate local check.
+
+arXiv:2112.03127v4 (10 modules)
+https://github.com/google-deepmind/formal-papers-2021/tree/44d59df0aa601f2129f6a1eab8d44caedfddbccc/arxiv/2112.03127
+
+arXiv:2508.03650v1 (200 modules)
+https://github.com/google-deepmind/formal-papers-2025/tree/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2508.03650
+
+arXiv:2608.03661v1 (3 modules)
+https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2608.03661
+
+PaperLib v4.36.0, Google DeepMind
+https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86
+
+Local Table 1 additions for 2508.03650 include the Lott*.lean files, Certificates, Native, Table1.csv, TableAudit.txt, TABLE.md and check-table.sh. They build on the Google DeepMind development. Native contains separate computer searches.

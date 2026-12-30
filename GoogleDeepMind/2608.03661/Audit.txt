@@ -1,0 +1,5 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Passed. Audited 325 declarations, including 294 theorem declarations, in 3 modules with declarations.
+'Papers.arxiv_2608_03661.schurLikeNumber_lt_three_pow_mul_factorial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

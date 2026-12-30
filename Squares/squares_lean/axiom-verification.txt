@@ -1,0 +1,4 @@
+'Squares.upperBoundClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.LowerTheorem.lowerBoundClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.sarkozyClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 1226 project theorems depend only on propext, Classical.choice, and Quot.sound.

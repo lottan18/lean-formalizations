@@ -1,0 +1,90 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Passed the audit of 4031 declarations (3234 theorems) from 294 local modules.
+'LottTheorems.Simplex.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.corollary_1_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.corollary_1_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.density_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.hasSimilarCopy_iff_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.direct_two_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.direct_matrix_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.targetCount_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.gram_euler_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.modularNumerator_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.weighted_major_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.hasRealChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.nearCounts_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.mixedArcBounds_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.kitaokaLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.simplex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.nearCounts_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.powerSaving_paper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.manuscript_with_citations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.manuscript_of_kim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.kim_two_step_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.kim_unfold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.kim_quotient_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.kim_angular_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.compact_parabolic_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.compact_slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.flags_parabolic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.upper_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.shear_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.volume_unipotentCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.unipotent_shear_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.parabolicMeasure_haar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.measurable_sectionOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.base_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.rank_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.parabolic_transversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.lift_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.fibreEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.both_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.reduction_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified dependencies for LottTheorems.Simplex.theorem_1_1 [LottTheorems.Simplex.kim_balanced_matrix_bound,
+ LottTheorems.Simplex.Kim.flag_integral,
+ LottTheorems.Simplex.Kim.lattice_mean,
+ LottTheorems.Simplex.Kim.line_mean,
+ LottTheorems.Simplex.Kim.rank_mean_step,
+ LottTheorems.Simplex.Kim.both_orders,
+ LottTheorems.Simplex.Kim.exists_domain,
+ LottTheorems.Simplex.Kim.LowerEquation.flag_mean,
+ LottTheorems.Simplex.Kim.UpperEquation.inside_mean,
+ LottTheorems.Simplex.kitaokaLowerBound]
+Verified dependencies for LottTheorems.Simplex.corollary_1_2 [LottTheorems.Simplex.kim_balanced_matrix_bound,
+ LottTheorems.Simplex.Kim.flag_integral,
+ LottTheorems.Simplex.Kim.lattice_mean,
+ LottTheorems.Simplex.Kim.line_mean,
+ LottTheorems.Simplex.Kim.rank_mean_step,
+ LottTheorems.Simplex.Kim.both_orders,
+ LottTheorems.Simplex.Kim.exists_domain,
+ LottTheorems.Simplex.Kim.LowerEquation.flag_mean,
+ LottTheorems.Simplex.Kim.UpperEquation.inside_mean,
+ LottTheorems.Simplex.kitaokaLowerBound]
+Verified dependencies for LottTheorems.Simplex.corollary_1_3 [LottTheorems.Simplex.kim_balanced_matrix_bound,
+ LottTheorems.Simplex.Kim.flag_integral,
+ LottTheorems.Simplex.Kim.lattice_mean,
+ LottTheorems.Simplex.Kim.line_mean,
+ LottTheorems.Simplex.Kim.rank_mean_step,
+ LottTheorems.Simplex.Kim.both_orders,
+ LottTheorems.Simplex.Kim.exists_domain,
+ LottTheorems.Simplex.Kim.LowerEquation.flag_mean,
+ LottTheorems.Simplex.Kim.UpperEquation.inside_mean,
+ LottTheorems.Simplex.kitaokaLowerBound,
+ LottTheorems.Simplex.grid_identity]
+Verified dependencies for LottTheorems.Simplex.density_threshold [LottTheorems.Simplex.kim_balanced_matrix_bound,
+ LottTheorems.Simplex.Kim.flag_integral,
+ LottTheorems.Simplex.Kim.lattice_mean,
+ LottTheorems.Simplex.Kim.line_mean,
+ LottTheorems.Simplex.Kim.rank_mean_step,
+ LottTheorems.Simplex.Kim.both_orders,
+ LottTheorems.Simplex.Kim.exists_domain,
+ LottTheorems.Simplex.Kim.LowerEquation.flag_mean,
+ LottTheorems.Simplex.Kim.UpperEquation.inside_mean,
+ LottTheorems.Simplex.kitaokaLowerBound]
+'LottTheorems.Simplex.Kim.exists_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.line_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.rank_mean_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.lattice_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.flag_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LottTheorems.Simplex.Kim.model_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]

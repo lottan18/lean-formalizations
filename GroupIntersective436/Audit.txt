@@ -1,0 +1,1284 @@
+Passed. Audited 2962 declarations, including 2493 theorem declarations, in 185 modules with declarations.
+def GroupIntersective.IsIntersective : Polynomial ℤ → Prop :=
+fun h => ∀ (q : ℕ), 0 < q → ∃ n, Polynomial.eval n h ≠ 0 ∧ ↑q ∣ Polynomial.eval n h
+def GroupIntersective.Avoids : Polynomial ℤ → Set ℤ → Prop :=
+fun f A => ∀ x ∈ A, ∀ y ∈ A, ∀ (n : ℕ), 0 < n → x - y = Polynomial.eval (↑n) f → x = y
+def GroupIntersective.D : Polynomial ℤ → ℝ → ℕ :=
+fun h X => {A ∈ (box X).powerset | Avoids h ↑A}.sup Finset.card
+def GroupIntersective.Theorem_1_1 : Prop :=
+∀ (μ : ℝ),
+  0 < μ →
+    μ < 1 / 2 →
+      ∀ (h : Polynomial ℤ),
+        IsIntersective h →
+          2 ≤ h.natDegree →
+            ∃ c₀ Xmin, 0 < c₀ ∧ 0 < Xmin ∧ ∀ (X : ℝ), Xmin < X → ↑(D h X) ≤ X * Real.exp (-c₀ * Real.log X ^ μ)
+def GroupIntersective.DensityIncrement : Prop :=
+∀ (h : Polynomial ℤ) (hi : IsIntersective h),
+  2 ≤ h.natDegree → PositiveShape h → ∀ (ε : ℝ), 0 < ε → Proposition_5_1 hi ε
+def GroupIntersective.Proposition_5_1 : {h : Polynomial ℤ} → IsIntersective h → ℝ → Prop :=
+fun {h} hi ε => ∃ K, Scheme hi ε K
+def GroupIntersective.Scheme : {h : Polynomial ℤ} → IsIntersective h → ℝ → Constants → Prop :=
+fun {h} hi ε K =>
+  ∀ (X : ℝ) (ℓ : ℕ) (A : Finset ℤ),
+    K.C ≤ X →
+      0 < ℓ →
+        ↑ℓ ≤ Real.exp (Real.log X ^ modulusExponent ε) →
+          A ⊆ box X →
+            Avoids (auxiliary hi ℓ) ↑A →
+              have α := density A X;
+              0 < α →
+                α ≤ 2 / 3 →
+                  α ≤ K.c ∧ α ≤ Real.exp (-K.c * F ε X) ∨
+                    ∃ q n x,
+                      0 < q ∧
+                        0 < n ∧
+                          Progression X x (scale hi q) n ∧
+                            Increment K ε X (↑n) α (density (pullback A x (scale hi q) n) ↑n)
+def GroupIntersective.Increment : Constants → ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun K ε X Y α β =>
+  K.c < α ∧ α ^ K.C * X ≤ Y ∧ α + α ^ K.C ≤ β ∨
+    α ≤ K.c ∧ ∃ j, 1 ≤ j ∧ ↑j ≤ 2 * loss α ∧ X * Real.exp (-K.D * loss α ^ (1 + ε) * ↑j) ≤ Y ∧ α * (1 + K.d) ^ j ≤ β
+GroupIntersective.proposition_4_1 {h : Polynomial ℤ} (hi : IsIntersective h) {ℓ q : ℕ} (hℓ : 0 < ℓ) (hq : 0 < q)
+  {A A' : Set ℤ} {x : ℤ} (ha : Avoids (auxiliary hi ℓ) A) (hs : ∀ y ∈ A', x + ↑(scale hi q) * y ∈ A) :
+  Avoids (auxiliary hi (q * ℓ)) A'
+GroupIntersective.lemma_5_2 (K : Constants) {ε : ℝ} (he : 0 < ε) :
+  ∃ c₀ Xmin,
+    0 < c₀ ∧
+      c₀ ≤ K.c ∧
+        K.C ≤ Xmin ∧
+          ∀ {X Y α β : ℝ},
+            Xmin ≤ X →
+              1 ≤ Y →
+                Y ≤ X →
+                  0 < α →
+                    α ≤ 2 / 3 →
+                      0 < β →
+                        Real.exp (-K.c * F ε X) < α →
+                          Increment K ε X Y α β → β ≤ Real.exp (-c₀ * F ε Y) → α ≤ Real.exp (-c₀ * F ε X)
+GroupIntersective.theorem_1_1_of_proposition_5_1 (scheme : DensityIncrement) : Theorem_1_1
+'GroupIntersective.remark_4_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.remark_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.proposition_4_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.lemma_5_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.theorem_1_1_of_proposition_5_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.Theorem_B_i : {h : Polynomial ℤ} → IsIntersective h → Prop :=
+fun {h} hi =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        0 < C ∧
+          ∀ (ℓ : ℕ) (U : ℝ) (a : ℤ) (q : ℕ),
+            0 < ℓ →
+              2 ≤ U →
+                0 < q →
+                  IsCoprime a ↑q →
+                    have S := ‖completeSum (auxiliary hi ℓ) U a q‖;
+                    (↑q ≤ U → S ≤ C * ↑q ^ (1 / 2 + ε)) ∧ (U ≤ ↑q → S ≤ C * ↑q ^ (1 - 1 / ↑h.natDegree + ε))
+def GroupIntersective.Theorem_B_ii : {h : Polynomial ℤ} → IsIntersective h → Prop :=
+fun {h} hi =>
+  ∃ C,
+    0 < C ∧
+      ∀ (ℓ : ℕ) (N U Z θ : ℝ) (a : ℤ) (q : ℕ),
+        0 < ℓ →
+          2 ≤ N →
+            2 ≤ U →
+              2 ≤ Z →
+                0 < q →
+                  IsCoprime a ↑q →
+                    |θ - ↑a / ↑q| < (↑q ^ 2)⁻¹ →
+                      ‖weylSum (auxiliary hi ℓ) U N θ‖ ≤
+                        C * weylLoss h.natDegree (↑(auxiliary hi ℓ).leadingCoeff) q N U Z
+GroupIntersective.lemma_4_3 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (ha : 0 < h.leadingCoeff)
+  {ℓ : ℕ} (hℓ : 0 < ℓ) {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (he : (Polynomial.aeval y) (auxiliary hi ℓ) = x) :
+  |y - (x / ↑(auxiliary hi ℓ).leadingCoeff) ^ (1 / ↑h.natDegree)| ≤ ↑h.natDegree * ↑(coefficientConstant h) + 1
+GroupIntersective.lemma_6_2 {h : Polynomial ℤ} (hi : IsIntersective h) :
+  ∃ D, 0 < D ∧ ∀ (ℓ : ℕ), 0 < ℓ → linearContent (auxiliary hi ℓ) h.natDegree ≤ D
+GroupIntersective.lemma_6_3 {k q : ℕ} {f : Polynomial ℤ} (hd : f.natDegree ≤ k) (hz : zeroMod q f) :
+  q ∣ k.factorial * (Finset.range (k + 1)).gcd fun i => (f.coeff i).natAbs
+GroupIntersective.lemma_7_1 {h : Polynomial ℤ} (hi : IsIntersective h) (hd : 2 ≤ h.natDegree) :
+  ∃ B,
+    0 < B ∧
+      ∀ (ℓ : ℕ), 0 < ℓ → ∀ (U : ℝ) (q : ℕ), 0 < q → q ≤ sharp (auxiliary hi ℓ) U q ∧ sharp (auxiliary hi ℓ) U q ≤ q * B
+GroupIntersective.proposition_7_2_zero.{u_1} {f : Polynomial ℤ} {U : ℝ} {q : ℕ} {b : ℤ} (hb : ¬Wq f U q b)
+  (s : Finset ℤ) {R : Type u_1} [AddCommMonoid R] (g : ℤ → R) : ∑ n ∈ s with W f U n ∧ n ≡ b [ZMOD ↑q], g n = 0
+GroupIntersective.lemma_7_4 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hB : Theorem_B_i hi)
+  {ε : ℝ} (he : 0 < ε) :
+  ∃ D,
+    0 < D ∧
+      ∀ (ℓ : ℕ) (U : ℝ) (a : ℤ) (q : ℕ),
+        0 < ℓ →
+          2 ≤ U →
+            0 < q →
+              IsCoprime a ↑q →
+                have f := auxiliary hi ℓ;
+                have Q := sharp f U q;
+                have A := a * ↑(correction f U q);
+                ‖completeSum f U A Q‖ ≤ D * ↑Q ^ completeExponent h.natDegree ε U Q
+'GroupIntersective.lemma_4_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.lemma_6_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.lemma_6_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.lemma_6_3_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.lemma_7_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.sharp_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.sharp_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.proposition_7_2_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.lemma_7_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_4_4 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {t : ℝ} (ht : 1 ≤ t) :
+  0 < (Polynomial.aeval t) (auxiliary hi ℓ) ∧
+    0 < (Polynomial.aeval t) (Polynomial.derivative (auxiliary hi ℓ)) ∧
+      0 < (Polynomial.aeval t) (Polynomial.derivative (Polynomial.derivative (auxiliary hi ℓ)))
+GroupIntersective.Extras.section_6_obstruction :
+  ∃ h,
+    ∃ (hi : IsIntersective h),
+      PositiveShape h ∧
+        2 ≤ h.natDegree ∧
+          have f := auxiliary hi 1;
+          1 < gamma f 2 ∧ 2 ^ (gamma f 2 - 1) * (2 - 1) < j f 2
+'GroupIntersective.equation_4_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GroupIntersective.Extras.section_6_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.Sieve.FundamentalLemma : Prop :=
+∀ (κ A : ℝ),
+  1 ≤ κ →
+    1 ≤ A →
+      ∃ C,
+        0 < C ∧
+          ∀ (s D z : ℝ) (g : ℕ → ℝ) (E : ℕ → Set ℤ) (I : Finset ℤ) (a : ℤ → ℝ) (X : ℝ) (r : ℕ → ℝ),
+            1 ≤ s →
+              1 ≤ D →
+                z = D ^ (1 / s) →
+                  (∀ (p : ℕ), Nat.Prime p → 0 ≤ g p ∧ g p < 1) →
+                    (∀ (y : ℝ), Sieve.Dimension g κ A y) →
+                      (∀ n ∈ I, 0 ≤ a n) →
+                        0 < X →
+                          (∀ d ∈ Sieve.squarefreeUpTo D,
+                              ∑ n ∈ I with Sieve.joint E d n, a n = X * Sieve.primeMass g d + r d) →
+                            |∑ n ∈ I with Sieve.sifted E z n, a n - X * Sieve.V g z| ≤
+                              C * (Real.exp (-s) * X * Sieve.V g z + ∑ d ∈ Sieve.squarefreeUpTo D, |r d|)
+GroupIntersective.lemma_6_4 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) :
+  ∃ R,
+    0 < R ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ →
+          ∀ (U : ℝ),
+            2 ≤ U →
+              modelProduct h.natDegree (smallPrimes U) ≤ R * ∏ p ∈ smallPrimes U, localFactor (auxiliary hi ℓ) p ∧
+                (Real.log U ^ (h.natDegree - 1))⁻¹ ≤
+                  weightConstant (h.natDegree - 1) / Real.log 2 ^ (h.natDegree - 1) *
+                    modelProduct h.natDegree (smallPrimes U)
+'GroupIntersective.lemma_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sieve.equation_A_1 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) :
+  ∃ A,
+    1 ≤ A ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ → ∀ (U : ℝ) (q : ℕ) (z : ℝ), Sieve.Dimension (Sieve.g (auxiliary hi ℓ) U q) (↑(h.natDegree - 1)) A z
+'GroupIntersective.Sieve.equation_A_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sieve.equation_A_3 {f : Polynomial ℤ} {U : ℝ} {q : ℕ} (hcomp : Complete f U q) (b : ℤ) (d : ℕ)
+  {v u : ℝ} (hvu : v ≤ u) :
+  |↑(Finset.filter (Sieve.joint (Sieve.E f U q b) d) (Sieve.spanI v u)).card -
+        (u - v) * Sieve.primeMass (Sieve.g f U q) d| ≤
+    ↑(∏ p ∈ d.primeFactors, j f p)
+'GroupIntersective.Sieve.equation_A_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sieve.equation_A_4 {H U : ℝ} (hH : 0 < H) (hU : 3 ≤ U)
+  (h : Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log H) (k : ℕ) :
+  Sieve.level H * (mertensConstant * Real.log (Sieve.level H)) ^ k ≤ Sieve.errorConstant k * Sieve.sieveError U H
+'GroupIntersective.Sieve.equation_A_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sieve.equation_A_2 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hA : Sieve.FundamentalLemma) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ →
+          ∀ (U : ℝ) (q : ℕ) (b : ℤ) (v u H : ℝ),
+            3 ≤ U →
+              0 < q →
+                0 < H →
+                  Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (H / ↑q) →
+                    Complete (auxiliary hi ℓ) U q →
+                      Wq (auxiliary hi ℓ) U q b →
+                        v ≤ u →
+                          u ≤ v + H →
+                            have f := auxiliary hi ℓ;
+                            |↑(Finset.filter (Sieve.allowed f U q b) (Sieve.spanI v u)).card -
+                                  (u - v) / ↑q * Sieve.mainFactor f U q| ≤
+                              K * Sieve.sieveError U (H / ↑q)
+'GroupIntersective.Sieve.equation_A_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sieve.proposition_7_2 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) (hA : Sieve.FundamentalLemma) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ →
+          ∀ (U : ℝ) (q : ℕ) (b : ℤ) (v t H : ℝ),
+            3 ≤ U →
+              0 < q →
+                1 ≤ v →
+                  0 < H →
+                    Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (H / ↑q) →
+                      Complete (auxiliary hi ℓ) U q →
+                        Wq (auxiliary hi ℓ) U q b →
+                          v ≤ t →
+                            t ≤ v + H →
+                              have f := auxiliary hi ℓ;
+                              |Sieve.weightedCount f (Sieve.allowed f U q b) v t -
+                                    (Sieve.evalR f t - Sieve.evalR f v) / ↑q * Sieve.mainFactor f U q| ≤
+                                K * Sieve.sieveError U (H / ↑q) * Sieve.evalR (Polynomial.derivative f) (v + H)
+'GroupIntersective.Sieve.proposition_7_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_11 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {Y x : ℝ} (hY : 2 ≤ Y) (hx : x ∈ Set.Icc 1 Y) :
+  have f := auxiliary hi ℓ;
+  Sieve.evalR (Polynomial.derivative f) x ≤ Sieve.evalR (Polynomial.derivative f) Y ∧
+    Sieve.evalR (Polynomial.derivative f) Y ≤ 4 * ↑h.natDegree ^ 2 * (Sieve.evalR f Y / Y)
+'GroupIntersective.equation_8_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.proposition_7_2_endpoint {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h)
+  (hk : 2 ≤ h.natDegree) (hA : Sieve.FundamentalLemma) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ →
+          ∀ (U : ℝ) (q : ℕ) (b : ℤ) (v t H Y : ℝ),
+            3 ≤ U →
+              0 < q →
+                1 ≤ v →
+                  0 < H →
+                    Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (H / ↑q) →
+                      Complete (auxiliary hi ℓ) U q →
+                        Wq (auxiliary hi ℓ) U q b →
+                          v ≤ t →
+                            t ≤ v + H →
+                              v + H ≤ Y →
+                                have f := auxiliary hi ℓ;
+                                |Sieve.weightedCount f (Sieve.allowed f U q b) v t -
+                                      (Sieve.evalR f t - Sieve.evalR f v) / ↑q * Sieve.mainFactor f U q| ≤
+                                  K * Sieve.sieveError U (H / ↑q) * (Sieve.evalR f Y / Y)
+'GroupIntersective.proposition_7_2_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.Theorem_A : Prop :=
+∀ (α X : ℝ) (Q : Finset ℕ) (d : ℕ) (f : ℤ → ℂ),
+  0 < α →
+    α < 1 / 2 →
+      1 ≤ X →
+        2 * X ^ (-1 / 2) < α →
+          (∀ q ∈ Q, 0 < q ∧ ↑q ≤ X ^ (1 / (32 * loss α))) →
+            (↑Q).Pairwise Nat.Coprime →
+              1 ≤ d →
+                ↑d ≤ loss α / 128 →
+                  (∀ x ∈ box X, ‖f x‖ ≤ 1) →
+                    levelEnergy f X Q d ≤ α ^ 2 * X ^ 2 * (2 ^ 13 * loss α / ↑d) ^ d ∨
+                      ∃ S r,
+                        S ⊆ Q ∧
+                          1 ≤ S.card ∧
+                            ↑S.card ≤ 2 * loss α ∧
+                              have P := arithmeticFiber X S r;
+                              2 ^ S.card * α < (∑ x ∈ P, ‖f x‖) / ↑P.card
+def GroupIntersective.Lemma_5_4 : Prop :=
+∃ c,
+  0 < c ∧
+    ∀ (h : Polynomial ℤ) (hi : IsIntersective h) (X : ℝ) (A : Finset ℤ) (η : ℝ) (q : ℕ) (ξ : ℝ),
+      1 ≤ X →
+        A ⊆ box X →
+          0 < η →
+            η < 1 →
+              0 < q →
+                have α := density A X;
+                have F := fourierSum (box X) (balanced A X);
+                (∃ a, η * α * X ≤ ‖F (↑a / ↑q + ξ)‖) ∨
+                    3 * ↑q ≤ X ∧ η * α ^ 2 * X ^ 2 ≤ ∑ a ∈ Finset.range q, ‖F (↑a / ↑q + ξ)‖ ^ 2 →
+                  ∃ x n,
+                    0 < n ∧
+                      Progression X x (scale hi q) n ∧
+                        c * η * X / (↑(scale hi q) * max 1 (|ξ| * X)) ≤ ↑n ∧
+                          (1 + η / 20) * α ≤ density (pullback A x (scale hi q) n) ↑n
+def GroupIntersective.Lemma_8_1 : Prop :=
+∃ w, SmoothWeight w
+GroupIntersective.dvd_scale {h : Polynomial ℤ} (hi : IsIntersective h) {q : ℕ} (hq : 0 < q) : q ∣ scale hi q
+'GroupIntersective.dvd_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.scale_upper {h : Polynomial ℤ} (hi : IsIntersective h) {q : ℕ} (hq : 0 < q) :
+  scale hi q ≤ q ^ h.natDegree
+'GroupIntersective.scale_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_8_2 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (ha : 0 < h.leadingCoeff)
+  (hB : Theorem_B_ii hi) :
+  ∃ E,
+    1 ≤ E ∧
+      ∀ (ε a β η : ℝ),
+        0 < ε →
+          0 < a →
+            0 < β →
+              0 < η →
+                ∀ᶠ (X : ℝ) in Filter.atTop,
+                  ∀ (ℓ : ℕ) (N θ δ : ℝ),
+                    0 < ℓ →
+                      a * X ^ β ≤ N →
+                        have k := h.natDegree;
+                        have b := ↑(auxiliary hi ℓ).leadingCoeff;
+                        have T := weylT k X b N;
+                        δ * N ≤ ‖weylSum (auxiliary hi ℓ) (sieveCutoff X) N θ‖ →
+                          weylThreshold k E X b N ε ≤ δ →
+                            ∃ q r,
+                              0 < q ∧
+                                IsCoprime r ↑q ∧
+                                  ↑q ≤ (4 * E * T / δ) ^ 2 ^ k ∧
+                                    |↑q * θ - ↑r| ≤ (4 * E * T / δ) ^ 2 ^ k * (N ^ η / N ^ k)
+'GroupIntersective.lemma_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_9 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {X Y : ℝ} (he : Sieve.evalR (auxiliary hi ℓ) Y = X) (U θ : ℝ) (w : ℝ → ℝ) :
+  have f := auxiliary hi ℓ;
+  weightHat w f U X Y θ = 2 * ↑(J f U) * ↑(phaseSum f U Y (-θ) (smoothD w f X)).re
+'GroupIntersective.equation_8_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_10 {w : ℝ → ℝ} (hw : SmoothWeight w) (f : Polynomial ℤ) (U X Y θ : ℝ) :
+  phaseSum f U Y (-θ) (smoothD w f X) = ∫ (ξ : ℝ), transform w ξ * phaseSum f U Y (-θ + ξ / X) (Dweight f)
+'GroupIntersective.equation_8_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_12 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {X Y : ℝ} (hY : 2 ≤ Y) (he : Sieve.evalR (auxiliary hi ℓ) Y = X) (U β : ℝ) :
+  have f := auxiliary hi ℓ;
+  ‖phaseSum f U Y β (Dweight f)‖ ≤ 4 * ↑h.natDegree ^ 2 * X
+'GroupIntersective.equation_8_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_13 {w : ℝ → ℝ} {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h)
+  (hk : 2 ≤ h.natDegree) (hw : SmoothWeight w) {ℓ : ℕ} (hℓ : 0 < ℓ) {X Y U θ δ : ℝ} (hY : 2 ≤ Y) (hδ : 0 < δ)
+  (he : Sieve.evalR (auxiliary hi ℓ) Y = X) (hl : δ * X ≤ ‖weightHat w (auxiliary hi ℓ) U X Y θ‖) :
+  have f := auxiliary hi ℓ;
+  have R := δ / (2 * J f U);
+  ∃ ξ,
+    |ξ| ≤ 4 * (4 * ↑h.natDegree ^ 2) * firstMoment w / R ∧
+      R * X / (4 * firstMass w) ≤ ‖phaseSum f U Y (-θ + ξ / X) (Dweight f)‖
+'GroupIntersective.equation_8_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_14 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {Y : ℝ} (hY : 2 ≤ Y) {R U β : ℝ} (hR : 0 < R)
+  (hl : R * Sieve.evalR (auxiliary hi ℓ) Y ≤ ‖phaseSum (auxiliary hi ℓ) U Y β (Dweight (auxiliary hi ℓ))‖) :
+  have f := auxiliary hi ℓ;
+  have D := Sieve.evalR (Polynomial.derivative f) Y;
+  ∃ y ∈ Set.Icc 0 1, R * Y / (8 * ↑h.natDegree ^ 2) ≤ ‖terminalSum f U Y β (y * D)‖
+'GroupIntersective.equation_8_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_8_15 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {Y : ℝ} (hY : 2 ≤ Y) {R U β : ℝ} (hR : 0 < R)
+  (hl : R * Sieve.evalR (auxiliary hi ℓ) Y ≤ ‖phaseSum (auxiliary hi ℓ) U Y β (Dweight (auxiliary hi ℓ))‖) :
+  have r := R / (16 * ↑h.natDegree ^ 2);
+  ∃ N, r * Y ≤ N ∧ N ≤ Y ∧ r * N ≤ ‖weylSum (auxiliary hi ℓ) U N β‖
+'GroupIntersective.equation_8_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.J_le {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) :
+  ∃ C,
+    0 < C ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ → ∀ (X : ℝ), 1 ≤ Real.log X → J (auxiliary hi ℓ) (sieveCutoff X) ≤ C * Real.log X ^ (h.natDegree - 1)
+'GroupIntersective.J_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.PositiveShape.leading_pos {h : Polynomial ℤ} (hk : 2 ≤ h.natDegree) (hs : PositiveShape h) :
+  0 < h.leadingCoeff
+'GroupIntersective.PositiveShape.leading_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.endpoint_exists {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℝ) in Filter.atTop, ∀ (ℓ : ℕ), 0 < ℓ → ↑ℓ ≤ weylCutoff ε X → ∃! Y, 1 ≤ Y ∧ Sieve.evalR (auxiliary hi ℓ) Y = X
+'GroupIntersective.endpoint_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.endpoint_bounds {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ : ℕ) (Y : ℝ),
+      0 < ℓ →
+        ↑ℓ ≤ weylCutoff ε X →
+          0 < Y →
+            Sieve.evalR (auxiliary hi ℓ) Y = X →
+              have b := ↑(auxiliary hi ℓ).leadingCoeff;
+              2 ≤ Y ∧ Y ≤ X ∧ X ≤ b * (2 * Y) ^ h.natDegree ∧ Y ^ h.natDegree ≤ 2 ^ h.natDegree * X
+'GroupIntersective.endpoint_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.large_partial {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) :
+  ∃ C B,
+    0 < C ∧
+      0 < B ∧
+        ∀ (ℓ : ℕ) (X Y U θ δ : ℝ),
+          0 < ℓ →
+            2 ≤ Y →
+              0 < δ →
+                have f := auxiliary hi ℓ;
+                have r := δ / (C * J f U);
+                Sieve.evalR f Y = X →
+                  δ * X ≤ ‖weightHat w f U X Y θ‖ →
+                    ∃ ξ N, |ξ| ≤ B * J f U / δ ∧ r * Y ≤ N ∧ N ≤ Y ∧ r * N ≤ ‖weylSum f U N (-θ + ξ / X)‖
+'GroupIntersective.large_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.minor_factors {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {ε E B C η : ℝ} (he : 0 < ε) (hE : 1 ≤ E) (hB : 0 < B) (hC : 0 < C) (hη : 0 < η) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ : ℕ),
+      0 < ℓ →
+        ↑ℓ ≤ weylCutoff ε X →
+          have Z := weylCutoff ε X;
+          have k := h.natDegree;
+          have K := 2 ^ k;
+          have b := ↑(auxiliary hi ℓ).leadingCoeff;
+          have j := J (auxiliary hi ℓ) (sieveCutoff X);
+          1 ≤ b ∧
+            b * (2 * Z) ^ k ≤ X ^ (1 / 2) ∧
+              ∀ (N : ℝ),
+                2 ≤ N →
+                  N ≤ X →
+                    have T := weylT k X b N;
+                    (4 * E * T * Z) ^ K * Z ≤ X ^ (1 / 2 / ↑k) ∧
+                      (4 * E * T * (C * j)) ^ K * (b * (2 * (C * j)) ^ k + B * j + 1) ≤ X ^ (η / 2)
+'GroupIntersective.minor_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.phase_change {k K q : ℕ} {a : ℤ} {η X θ N δ ξ A Q D : ℝ} (hk : 2 ≤ k) (hη : 0 < η) (hX : 1 < X)
+  (hN : 0 < N) (hNX : N ≤ X) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hQ : 0 < Q) (hA : 0 < A) (hD : 0 < D)
+  (hr : X * δ ^ k ≤ A * N ^ k) (hξ : |ξ| ≤ D / δ) (hsmall : Q * (A + D + 1) ≤ X ^ (η / 2)) (hq : ↑q ≤ Q / δ ^ K)
+  (hclose : |↑q * (-θ + ξ / X) - ↑a| ≤ Q / δ ^ K * (N ^ (η / 2) / N ^ k)) :
+  ↑q ≤ X ^ η / δ ^ K ∧ |↑q * θ - ↑(-a)| ≤ X ^ η / (X * δ ^ (K + k))
+'GroupIntersective.phase_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_8_3 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hB : Theorem_B_ii hi) :
+  ∃ D,
+    0 < D ∧
+      ∀ (ε η : ℝ),
+        0 < ε →
+          0 < η →
+            ∀ᶠ (X : ℝ) in Filter.atTop,
+              ∀ (ℓ : ℕ) (Y δ θ : ℝ),
+                0 < ℓ →
+                  ↑ℓ ≤ weylCutoff ε X →
+                    have f := auxiliary hi ℓ;
+                    have k := h.natDegree;
+                    have K := 2 ^ k;
+                    have U := sieveCutoff X;
+                    0 < Y →
+                      Sieve.evalR f Y = X →
+                        0 < δ →
+                          δ < 1 →
+                            D * (logWeight k X * Real.exp (-F ε X)) ≤ δ / J f U →
+                              δ * X ≤ ‖weightHat w f U X Y θ‖ →
+                                ∃ q a,
+                                  0 < q ∧
+                                    IsCoprime a ↑q ∧ ↑q ≤ X ^ η / δ ^ K ∧ |↑q * θ - ↑a| ≤ X ^ η / (X * δ ^ (K + k))
+'GroupIntersective.lemma_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.weighted_parts {G H : ℝ → ℂ} (hd : ∀ (x : ℝ), HasDerivAt G (H x) x) (hc : Continuous H)
+  (f : Polynomial ℤ) (P : ℤ → Prop) {v t B C : ℝ} (hvt : v ≤ t)
+  (hbound : ∀ x ∈ Set.Icc v t, |Sieve.weightedCount f P v x - C * (Sieve.evalR f x - Sieve.evalR f v)| ≤ B) :
+  ‖classSum f P G v t - ↑C * mainIntegral f G v t‖ ≤ B * (‖G t‖ + ∫ (x : ℝ) in Set.Icc v t, ‖H x‖)
+'GroupIntersective.weighted_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_9_4 {w : ℝ → ℝ} (hw : SmoothWeight w) {h : Polynomial ℤ} (hi : IsIntersective h)
+  (hs : PositiveShape h) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ : ℕ) (X Y R H v θ : ℝ),
+        0 < ℓ →
+          2 ≤ Y →
+            0 < H →
+              R * H = Y - 1 →
+                1 + |θ| * X ≤ R →
+                  1 ≤ v →
+                    v + H ≤ Y →
+                      have f := auxiliary hi ℓ;
+                      Sieve.evalR f Y = X →
+                        ‖smoothFactor w f X θ (v + H)‖ + ∫ (x : ℝ) in Set.Icc v (v + H), ‖smoothPrime w f X θ x‖ ≤ K
+'GroupIntersective.equation_9_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_9_5 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ Q R : ℕ) (X Y H U θ : ℝ) (b : ℤ),
+        0 < ℓ →
+          0 < Q →
+            2 ≤ Y →
+              0 < H →
+                ↑R * H = Y - 1 →
+                  1 + |θ| * X ≤ ↑R →
+                    3 ≤ U →
+                      Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (H / ↑Q) →
+                        have f := auxiliary hi ℓ;
+                        have G := smoothFactor w f X θ;
+                        Sieve.evalR f Y = X →
+                          Complete f U Q →
+                            Wq f U Q b →
+                              ‖classSum f (Sieve.allowed f U Q b) G 1 Y -
+                                    ↑(Sieve.mainFactor f U Q / ↑Q) * mainIntegral f G 1 Y‖ ≤
+                                K * (X / ↑Q) * arcError U (H / ↑Q)
+'GroupIntersective.equation_9_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_9_6 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ Q R : ℕ) (X Y H U θ : ℝ) (b : ℤ),
+        0 < ℓ →
+          0 < Q →
+            2 ≤ Y →
+              0 < H →
+                ↑R * H = Y - 1 →
+                  1 + |θ| * X ≤ ↑R →
+                    3 ≤ U →
+                      Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (H / ↑Q) →
+                        have f := auxiliary hi ℓ;
+                        have G := smoothFactor w f X θ;
+                        Sieve.evalR f Y = X →
+                          Complete f U Q →
+                            Wq f U Q b →
+                              ‖classSum f (Sieve.allowed f U Q b) G 1 Y - classMain w f Q U X θ‖ ≤
+                                K * (X * arcError U (H / ↑Q) + ↑ℓ ^ (h.natDegree - 1)) / ↑Q
+'GroupIntersective.equation_9_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_9_7 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) :
+  ∃ K,
+    0 < K ∧
+      ∀ (ℓ q R : ℕ) (X Y H U θ : ℝ) (a : ℤ),
+        0 < ℓ →
+          0 < q →
+            2 ≤ Y →
+              0 < H →
+                ↑R * H = Y - 1 →
+                  1 + |θ| * X ≤ ↑R →
+                    3 ≤ U →
+                      have f := auxiliary hi ℓ;
+                      have Q := sharp f U q;
+                      have A := -a * ↑(correction f U q);
+                      Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (H / ↑Q) →
+                        Sieve.evalR f Y = X →
+                          ‖weightHat w f U X Y (↑a / ↑q + θ) - majorMain w f Q A U X θ‖ ≤
+                            K * J f U * (X * arcError U (H / ↑Q) + ↑ℓ ^ (h.natDegree - 1))
+'GroupIntersective.equation_9_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.SectionSixBound : {h : Polynomial ℤ} → IsIntersective h → Prop :=
+fun {h} hi =>
+  ∀ (ℓ : ℕ),
+    0 < ℓ →
+      ∀ (p : ℕ),
+        Nat.Prime p →
+          have f := auxiliary hi ℓ;
+          1 < gamma f p → j f p ≤ p ^ (gamma f p - 1) * (p - 1)
+def GroupIntersective.ExceptionalProduct : {h : Polynomial ℤ} → IsIntersective h → Prop :=
+fun {h} hi =>
+  ∃ B,
+    0 < B ∧
+      ∀ (ℓ : ℕ),
+        0 < ℓ →
+          ∀ (s : Finset ℕ),
+            (∀ p ∈ s, Nat.Prime p ∧ 1 < gamma (auxiliary hi ℓ) p) → ∏ p ∈ s, (localFactor (auxiliary hi ℓ) p)⁻¹ ≤ B
+def GroupIntersective.Lemma_9_1 : {h : Polynomial ℤ} → IsIntersective h → (ℝ → ℝ) → Prop :=
+fun {h} hi w =>
+  ∀ (ε : ℝ),
+    0 < ε →
+      ∃ C,
+        0 < C ∧
+          ∀ᶠ (X : ℝ) in Filter.atTop,
+            ∀ (ℓ q n : ℕ) (a : ℤ) (Y θ : ℝ),
+              0 < ℓ →
+                ↑ℓ ≤ weylCutoff ε X →
+                  0 < q →
+                    IsCoprime a ↑q →
+                      have f := auxiliary hi ℓ;
+                      have U := sieveCutoff X;
+                      have Q := sharp f U q;
+                      0 < Y →
+                        Sieve.evalR f Y = X →
+                          ↑q < X ^ majorPower h.natDegree →
+                            |θ| ≤ X ^ (-1 + majorPower h.natDegree) →
+                              2 * Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ Real.log (Y / ↑q) →
+                                n = h.natDegree ∨ n = 2 ∧ ↑Q ≤ U →
+                                  ‖weightHat w f U X Y (↑a / ↑q + θ)‖ ≤
+                                    C * (X * bumpDecay θ X * qDecay n ε q + J f U * X * majorError U Y q)
+GroupIntersective.equation_9_1 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ q : ℕ) (Y U θ : ℝ),
+      0 < ℓ →
+        ↑ℓ ≤ weylCutoff ε X →
+          0 < Y →
+            Sieve.evalR (auxiliary hi ℓ) Y = X →
+              0 < q →
+                ↑q < X ^ majorPower h.natDegree →
+                  |θ| ≤ X ^ (-1 + majorPower h.natDegree) →
+                    have R := ⌈1 + |θ| * X⌉₊;
+                    have H := (Y - 1) / ↑R;
+                    have Q := sharp (auxiliary hi ℓ) U q;
+                    0 < H ∧ ↑R * H = Y - 1 ∧ 1 + |θ| * X ≤ ↑R ∧ Real.log (Y / ↑q) / 2 ≤ Real.log (H / ↑Q)
+'GroupIntersective.equation_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.local_major_bound {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hP : ExceptionalProduct hi) {η : ℝ} (hη : 0 < η) :
+  ∃ C,
+    0 < C ∧
+      ∀ (ℓ Q : ℕ) (U : ℝ),
+        0 < ℓ →
+          0 < Q →
+            have f := auxiliary hi ℓ;
+            J f U * Sieve.mainFactor f U Q ≤ C * ↑Q ^ η
+'GroupIntersective.local_major_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_9_1_printed {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) (hB : Theorem_B_i hi)
+  (hj : SectionSixBound hi) : Lemma_9_1 hi w
+'GroupIntersective.lemma_9_1_printed' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_9_1_of_exceptional {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) (hB : Theorem_B_i hi)
+  (hP : ExceptionalProduct hi) : Lemma_9_1 hi w
+'GroupIntersective.lemma_9_1_of_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Extras.exceptional_product {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) :
+  ExceptionalProduct hi
+'GroupIntersective.Extras.exceptional_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Extras.lemma_9_1 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) (hB : Theorem_B_i hi) :
+  Lemma_9_1 hi w
+'GroupIntersective.Extras.lemma_9_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.MajorArc : ℝ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun ε C α X ξ => ∃ q a θ, 0 < q ∧ IsCoprime a ↑q ∧ ξ = ↑a / ↑q + θ ∧ ↑q ≤ C * α ^ (-(2 + ε)) ∧ |θ| ≤ arcRadius C α X
+GroupIntersective.equation_10_3 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hB : Theorem_B_ii hi) :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∀ᶠ (X : ℝ) in Filter.atTop,
+            ∀ (ℓ : ℕ) (Y α ξ : ℝ),
+              0 < ℓ →
+                ↑ℓ ≤ weylCutoff ε X →
+                  have f := auxiliary hi ℓ;
+                  have U := sieveCutoff X;
+                  have c := majorPower h.natDegree;
+                  0 < Y →
+                    Sieve.evalR f Y = X →
+                      α ≤ 2 / 3 →
+                        C * densityThreshold h.natDegree ε X ≤ α →
+                          α / 512 * X ≤ ‖weightHat w f U X Y ξ‖ →
+                            Real.exp (-F ε X) ≤ α ∧
+                              ∃ q a θ,
+                                0 < q ∧
+                                  IsCoprime a ↑q ∧
+                                    ξ = ↑a / ↑q + θ ∧
+                                      ↑q < X ^ c ∧
+                                        |θ| ≤ X ^ (-1 + c) ∧
+                                          2 * Sieve.sieveC * Real.log U * Real.log (Real.log U) ≤ c * Real.log X ∧
+                                            c * Real.log X ≤ Real.log (Y / ↑q)
+'GroupIntersective.equation_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_10_2 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hB : Theorem_B_ii hi) (hmajor : Lemma_9_1 hi w) :
+  ∃ F₀,
+    1 ≤ F₀ ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ C₀,
+            0 < C₀ ∧
+              ∀ (C₁ : ℝ),
+                C₀ ≤ C₁ →
+                  ∀ᶠ (X : ℝ) in Filter.atTop,
+                    ∀ (ℓ : ℕ) (Y α ξ : ℝ),
+                      0 < ℓ →
+                        ↑ℓ ≤ weylCutoff ε X →
+                          have f := auxiliary hi ℓ;
+                          have U := sieveCutoff X;
+                          0 < Y →
+                            Sieve.evalR f Y = X →
+                              α ≤ 2 / 3 →
+                                F₀ * densityThreshold h.natDegree ε X ≤ α →
+                                  ¬MajorArc ε C₁ α X ξ → ‖weightHat w f U X Y ξ‖ ≤ α / 512 * X
+'GroupIntersective.lemma_10_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_7 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) {ℓ : ℕ} (hℓ : 0 < ℓ) (U X Y : ℝ) (A : Finset ℤ) (hA : A ⊆ box X) :
+  have f := auxiliary hi ℓ;
+  J f U * ∑ n ∈ siftedBox f U Y, smoothD w f X n * prefixCard A X f n ≤ physical A X (weight w f U X Y)
+'GroupIntersective.equation_10_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_8 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) {ℓ : ℕ} (hℓ : 0 < ℓ) {u v Y X U : ℝ} (hx : 0 < X) (hu : 1 ≤ u) (hv : v ≤ Y)
+  (hu' : Sieve.evalR (auxiliary hi ℓ) u = X / 4) (hv' : Sieve.evalR (auxiliary hi ℓ) v = 3 * X / 4) (A : Finset ℤ)
+  (hA : A ⊆ box X) (hsmall : physical A X (weight w (auxiliary hi ℓ) U X Y) ≤ density A X * X ^ 2 / 256) :
+  have f := auxiliary hi ℓ;
+  J f U * ∑ n ∈ Sieve.spanI u v with (W f U) n, Dweight f n * prefixCard A X f n ≤ density A X * X ^ 2 / 128
+'GroupIntersective.equation_10_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_9 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  (hA : Sieve.FundamentalLemma) {ε η : ℝ} (he : 0 < ε) (hη : 0 < η) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ : ℕ) (Y u v : ℝ),
+      0 < ℓ →
+        ↑ℓ ≤ weylCutoff ε X →
+          1 ≤ u →
+            u < v →
+              v ≤ Y →
+                have f := auxiliary hi ℓ;
+                have U := sieveCutoff X;
+                Sieve.evalR f Y = X →
+                  Sieve.evalR f u = X / 4 →
+                    Sieve.evalR f v = 3 * X / 4 → |J f U * Sieve.weightedCount f (W f U) u v - X / 2| ≤ η * X
+'GroupIntersective.equation_10_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_10_3 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hA : Sieve.FundamentalLemma) {ε : ℝ} (he : 0 < ε) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ : ℕ) (Y : ℝ) (A : Finset ℤ),
+      0 < ℓ →
+        ↑ℓ ≤ weylCutoff ε X →
+          0 < Y →
+            A ⊆ box X →
+              have f := auxiliary hi ℓ;
+              have U := sieveCutoff X;
+              Sieve.evalR f Y = X →
+                density A X * X ^ 2 / 256 < physical A X (weight w f U X Y) ∨
+                  ∃ x n, 0 < n ∧ Progression X x 1 n ∧ X / 4 ≤ ↑n ∧ 5 / 4 * density A X ≤ density (pullback A x 1 n) ↑n
+'GroupIntersective.lemma_10_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.orthogonality (t : ℝ) (k : ℤ) : ∫ (x : ℝ) in Set.Icc t (t + 1), e (↑k * x) = if k = 0 then 1 else 0
+'GroupIntersective.orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.fourier_inversion (t : ℝ) {s : Finset ℤ} (f : ℤ → ℂ) {m : ℤ} (hm : m ∈ s) :
+  ∫ (x : ℝ) in Set.Icc t (t + 1), e (↑m * x) * fourierSum s f x = f m
+'GroupIntersective.fourier_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.parseval (s : Finset ℤ) (f : ℤ → ℂ) (t : ℝ) :
+  ∫ (x : ℝ) in Set.Icc t (t + 1), ‖fourierSum s f x‖ ^ 2 = ∑ n ∈ s, ‖f n‖ ^ 2
+'GroupIntersective.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.fourier_triple (A : Finset ℤ) (X t : ℝ) (hA : A ⊆ box X) (f g : ℤ → ℂ) :
+  ∫ (ξ : ℝ) in Set.Icc t (t + 1),
+      indicatorHat A ξ * fourierSum (box X) f (-ξ) * fourierSum (Finset.Icc (-⌊X⌋) ⌊X⌋) g ξ =
+    ∑ x ∈ A, ∑ y ∈ box X, f y * g (y - x)
+'GroupIntersective.fourier_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_10 {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {A : Finset ℤ} {w : ℝ → ℝ} {U X Y : ℝ} (hx : 0 < X) (hA : A ⊆ box X) (hfree : Avoids (auxiliary hi ℓ) ↑A)
+  (hlarge : density A X * X ^ 2 / 256 < physical A X (weight w (auxiliary hi ℓ) U X Y)) (t : ℝ) :
+  density A X ^ 2 * X ^ 2 / 256 ≤ ‖∫ (ξ : ℝ) in Set.Icc t (t + 1), trilinear A X (weightHat w (auxiliary hi ℓ) U X Y) ξ‖
+'GroupIntersective.equation_10_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.minor_mass {A : Finset ℤ} {X t : ℝ} (hx : 0 < X) (hA : A ⊆ box X) {g : ℝ → ℂ} {S : Set ℝ}
+  (hs : MeasurableSet S) (hsub : S ⊆ Set.Icc t (t + 1)) (hsmall : ∀ ξ ∈ S, ‖g ξ‖ ≤ density A X / 512 * X) :
+  ‖∫ (ξ : ℝ) in S, trilinear A X g ξ‖ ≤ density A X ^ 2 * X ^ 2 / 512
+'GroupIntersective.minor_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_11 {A : Finset ℤ} {X t : ℝ} (hx : 0 < X) (hA : A ⊆ box X) {g : ℝ → ℂ} (hg : Continuous g)
+  {S : Set ℝ} (hs : MeasurableSet S) (hsub : S ⊆ Set.Icc t (t + 1))
+  (hsmall : ∀ ξ ∈ Set.Icc t (t + 1) \ S, ‖g ξ‖ ≤ density A X / 512 * X)
+  (hlarge : density A X ^ 2 * X ^ 2 / 256 ≤ ‖∫ (ξ : ℝ) in Set.Icc t (t + 1), trilinear A X g ξ‖) :
+  density A X ^ 2 * X ^ 2 / 512 ≤ ‖∫ (ξ : ℝ) in S, trilinear A X g ξ‖
+'GroupIntersective.equation_10_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Narrow.disjoint {D τ : ℝ} (h : Narrow D τ) :
+  (↑(fractions D)).Pairwise (Function.onFun Disjoint (fractionArc τ))
+'GroupIntersective.Narrow.disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Narrow.contains {D τ : ℝ} (h : Narrow D τ) {ξ θ : ℝ} {q : ℕ} {a : ℤ} (hx : ξ ∈ period τ) (hq : 0 < q)
+  (ha : IsCoprime a ↑q) (he : ξ = ↑a / ↑q + θ) (hqd : ↑q ≤ D) (hθ : |θ| ≤ τ) : ξ ∈ majorSet D τ
+'GroupIntersective.Narrow.contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.arc_parameters {ε C : ℝ} (he : 0 < ε) (hC : 1 ≤ C) {k : ℕ} (hk : 2 ≤ k) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (α : ℝ),
+      Real.exp (-F ε X) ≤ α →
+        α ≤ 2 / 3 →
+          have D := arcCount ε C α;
+          have τ := arcRadius C α X;
+          Narrow D τ ∧ D < X ^ majorPower k ∧ τ ≤ X ^ (-1 + majorPower k)
+'GroupIntersective.arc_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.local_arc_bound {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {w : ℝ → ℝ} (hmajor : Lemma_9_1 hi w) {ε C : ℝ} (he : 0 < ε) (hC : 1 ≤ C) :
+  ∃ K,
+    0 < K ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ (ℓ q : ℕ) (a : ℤ) (α Y θ : ℝ),
+          0 < ℓ →
+            ↑ℓ ≤ weylCutoff ε X →
+              Real.exp (-F ε X) ≤ α →
+                α ≤ 2 / 3 →
+                  0 < Y →
+                    Sieve.evalR (auxiliary hi ℓ) Y = X →
+                      0 < q →
+                        ↑q ≤ arcCount ε C α →
+                          IsCoprime a ↑q →
+                            |θ| ≤ arcRadius C α X →
+                              ‖weightHat w (auxiliary hi ℓ) (sieveCutoff X) X Y (↑a / ↑q + θ)‖ ≤
+                                K * (X * bumpDecay θ X * qDecay 2 ε q) + α * X / 4096
+'GroupIntersective.local_arc_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.envelope_integral {τ X : ℝ} (ht : 0 < τ) (hx : 0 < X) :
+  ∫ (x : ℝ) in Set.Icc (-τ) τ, X * bumpDecay x X ≤ envelopeMass
+'GroupIntersective.envelope_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.central_integral {X α C K : ℝ} (hx : 0 < X) (ha : 0 < α) (hu : α ≤ 2 / 3) (hc : 0 < C) (hk : 0 < K)
+  {g : ℝ → ℂ} (hb : ∀ (ξ : ℝ), |ξ| ≤ arcRadius C α X → ‖g ξ‖ ≤ K * (X * bumpDecay ξ X) + α * X / 4096) :
+  have τ := arcRadius C α X;
+  ∫ (ξ : ℝ) in Set.Icc (-τ) τ, ‖g ξ‖ ≤ K * envelopeMass + C
+'GroupIntersective.central_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_14 {A : Finset ℤ} {X τ η : ℝ} {g : ℝ → ℂ} (hg : Continuous g) (hx : 0 < X)
+  (hA : A ⊆ box X) (ha : 0 < density A X) (_hη : 0 < η)
+  (hlarge : density A X ^ 2 * X ^ 2 / 1024 ≤ ‖∫ (ξ : ℝ) in Set.Icc (-τ) τ, trilinear A X g ξ‖)
+  (hint : η * ∫ (ξ : ℝ) in Set.Icc (-τ) τ, ‖g ξ‖ < 1 / 1024) : ∃ ξ, |ξ| ≤ τ ∧ η * density A X * X ≤ ‖balancedHat A X ξ‖
+'GroupIntersective.equation_10_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.central_gain {h : Polynomial ℤ} (hi : IsIntersective h) (hp : Lemma_5_4) {C K : ℝ} (hc : 1 ≤ C)
+  (hk : 0 < K) :
+  ∃ c,
+    0 < c ∧
+      ∀ (A : Finset ℤ) (X : ℝ) (g : ℝ → ℂ),
+        1 ≤ X →
+          A ⊆ box X →
+            Continuous g →
+              have α := density A X;
+              have τ := arcRadius C α X;
+              0 < α →
+                α ≤ 2 / 3 →
+                  (∀ (ξ : ℝ), |ξ| ≤ τ → ‖g ξ‖ ≤ K * (X * bumpDecay ξ X) + α * X / 4096) →
+                    α ^ 2 * X ^ 2 / 1024 ≤ ‖∫ (ξ : ℝ) in Set.Icc (-τ) τ, trilinear A X g ξ‖ → IntervalGain A X c
+'GroupIntersective.central_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.Lemma_10_1 : {h : Polynomial ℤ} → IsIntersective h → Prop :=
+fun {h} hi =>
+  ∃ F₀,
+    1 ≤ F₀ ∧
+      ∀ (ε : ℝ),
+        0 < ε →
+          ∃ C c,
+            1 ≤ C ∧
+              0 < c ∧
+                ∀ᶠ (X : ℝ) in Filter.atTop,
+                  ∀ (ℓ : ℕ) (A : Finset ℤ),
+                    0 < ℓ →
+                      ↑ℓ ≤ weylCutoff ε X →
+                        A ⊆ box X →
+                          Avoids (auxiliary hi ℓ) ↑A →
+                            have α := density A X;
+                            α ≤ 2 / 3 →
+                              F₀ * densityThreshold h.natDegree ε X ≤ α →
+                                (∃ ξ,
+                                    |ξ| ≤ arcRadius C α X ∧ c * α ^ 2 * X ^ 2 ≤ frequencyMass ε (arcCount ε C α) A ξ) ∨
+                                  IntervalGain A X c
+GroupIntersective.equation_10_15 {A : Finset ℤ} {X : ℝ} (hx : 0 < X) (hA : A ⊆ box X) (ξ : ℝ) :
+  ‖balancedHat A X (-ξ) - indicatorHat A (-ξ)‖ = density A X * ‖indicatorHat (box X) ξ‖
+'GroupIntersective.equation_10_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_16 {A : Finset ℤ} {X D τ : ℝ} (hx : 0 < X) (hA : A ⊆ box X) (hn : Narrow D τ) {ξ : ℝ}
+  (hξ : ξ ∈ away D τ) : ‖balancedHat A X (-ξ) - indicatorHat A (-ξ)‖ ≤ density A X * D
+'GroupIntersective.equation_10_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.weight_energy {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ} (hℓ : 0 < ℓ)
+  {w : ℝ → ℝ} {X Y U : ℝ} (he : Sieve.evalR (auxiliary hi ℓ) Y = X) (t : ℝ) :
+  have f := auxiliary hi ℓ;
+  ∫ (ξ : ℝ) in Set.Icc t (t + 1), ‖weightHat w f U X Y ξ‖ ^ 2 =
+    2 * J f U ^ 2 * ∑ n ∈ siftedBox f U Y, smoothD w f X n ^ 2
+'GroupIntersective.weight_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.weight_energy_le {h : Polynomial ℤ} (hi : IsIntersective h) (hs : PositiveShape h) {ℓ : ℕ}
+  (hℓ : 0 < ℓ) {w : ℝ → ℝ} {X Y U : ℝ} (hw : SmoothWeight w) (hY : 2 ≤ Y) (he : Sieve.evalR (auxiliary hi ℓ) Y = X)
+  (t : ℝ) :
+  have f := auxiliary hi ℓ;
+  ∫ (ξ : ℝ) in Set.Icc t (t + 1), ‖weightHat w f U X Y ξ‖ ^ 2 ≤
+    2 * J f U ^ 2 * (Y * (4 * ↑h.natDegree ^ 2 * (X / Y)) ^ 2)
+'GroupIntersective.weight_energy_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.replacement_loss {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) {ε C : ℝ}
+  (he : 0 < ε) (hC : 1 ≤ C) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ : ℕ) (Y α : ℝ),
+      0 < ℓ →
+        2 ≤ Y →
+          Real.exp (-F ε X) ≤ α →
+            have D := arcCount ε C α;
+            have V := J (auxiliary hi ℓ) (sieveCutoff X);
+            have B := 4 * ↑h.natDegree ^ 2;
+            α * D * (√(α * X) * √(2 * V ^ 2 * (Y * (B * (X / Y)) ^ 2))) ≤ α ^ 2 * X ^ 2 / 2048
+'GroupIntersective.replacement_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_10_17 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {w : ℝ → ℝ} (hw : SmoothWeight w) {ε C : ℝ} (he : 0 < ε) (hC : 1 ≤ C) :
+  ∀ᶠ (X : ℝ) in Filter.atTop,
+    ∀ (ℓ : ℕ) (Y : ℝ) (A : Finset ℤ),
+      0 < ℓ →
+        2 ≤ Y →
+          Sieve.evalR (auxiliary hi ℓ) Y = X →
+            A ⊆ box X →
+              have α := density A X;
+              have D := arcCount ε C α;
+              have τ := arcRadius C α X;
+              have g := weightHat w (auxiliary hi ℓ) (sieveCutoff X) X Y;
+              Real.exp (-F ε X) ≤ α →
+                α ≤ 2 / 3 →
+                  α ^ 2 * X ^ 2 / 1024 ≤ ‖∫ (ξ : ℝ) in away D τ, trilinear A X g ξ‖ →
+                    α ^ 2 * X ^ 2 / 2048 ≤ ∫ (ξ : ℝ) in away D τ, ‖indicatorHat A ξ‖ ^ 2 * ‖g ξ‖
+'GroupIntersective.equation_10_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.weighted_frequency {A : Finset ℤ} {X D τ ε K : ℝ} (hx : 0 < X) (ha : 0 < density A X)
+  (hn : Narrow D τ) (hk : 0 < K) {g : ℝ → ℂ} (hg : Continuous g)
+  (hloc :
+    ∀ p ∈ fractions D,
+      ∀ (ξ : ℝ), |ξ| ≤ τ → ‖g (point p + ξ)‖ ≤ K * (X * bumpDecay ξ X * qDecay 2 ε p.1) + density A X * X / 4096)
+  (hbig : density A X ^ 2 * X ^ 2 / 2048 ≤ ∫ (ξ : ℝ) in away D τ, ‖indicatorHat A ξ‖ ^ 2 * ‖g ξ‖) :
+  ∃ ξ, |ξ| ≤ τ ∧ massConstant K * density A X ^ 2 * X ^ 2 ≤ frequencyMass ε D A ξ
+'GroupIntersective.weighted_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_10_1 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) (hs : PositiveShape h)
+  {w : ℝ → ℝ} (hw : SmoothWeight w) (hp : Lemma_5_4) (hA : Sieve.FundamentalLemma) (hB : Theorem_B_ii hi)
+  (hmajor : Lemma_9_1 hi w) : Lemma_10_1 hi
+'GroupIntersective.lemma_10_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.ClassicalCase : {h : Polynomial ℤ} → IsIntersective h → ℝ → ℝ → ℝ → Prop :=
+fun {h} hi ε c C =>
+  ∀ (X : ℝ) (ℓ : ℕ) (A : Finset ℤ),
+    C ≤ X →
+      0 < ℓ →
+        ↑ℓ ≤ weylCutoff ε X →
+          A ⊆ box X →
+            Avoids (auxiliary hi ℓ) ↑A →
+              have α := density A X;
+              c < α →
+                α ≤ 2 / 3 →
+                  ∃ q n x,
+                    0 < q ∧
+                      0 < n ∧
+                        Progression X x (scale hi q) n ∧
+                          α ^ C * X ≤ ↑n ∧ α + α ^ C ≤ density (pullback A x (scale hi q) n) ↑n
+GroupIntersective.fractions_card {D : ℝ} (hd : 0 ≤ D) : ↑(fractions D).card ≤ D ^ 2
+'GroupIntersective.fractions_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.maximum_frequency {A : Finset ℤ} {D X ξ ε α c : ℝ} (he : 0 < ε) (hd : 0 < D) (ha : 0 < α) (hx : 0 < X)
+  (hc : 0 < c) (hm : c * α ^ 2 * X ^ 2 ≤ frequencyMass ε D A ξ) :
+  ∃ p ∈ fractions D, √c * α * X ≤ D * ‖indicatorHat A (point p + ξ)‖
+'GroupIntersective.maximum_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_11_3 {A : Finset ℤ} {X ξ ε α c C E : ℝ} (he : 0 < ε) (hC : 1 ≤ C) (ha : 0 < α) (hx : 0 < X)
+  (hc : 0 < c) (hE : 2 * E * C ≤ √c) (hm : c * α ^ 2 * X ^ 2 ≤ frequencyMass ε (arcCount ε C α) A ξ) :
+  ∃ p ∈ fractions (arcCount ε C α), 2 * (E * α ^ (2 + ε)) * α * X ≤ ‖indicatorHat A (point p + ξ)‖
+'GroupIntersective.equation_11_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_11_4 {ε C c : ℝ} (he : 0 < ε) (hC : 1 ≤ C) (hc : 0 < c) :
+  ∃ E,
+    0 < E ∧
+      E < 1 ∧
+        ∀ᶠ (X : ℝ) in Filter.atTop,
+          ∀ (A : Finset ℤ) (ξ : ℝ),
+            A ⊆ box X →
+              have α := density A X;
+              Real.exp (-F ε X) ≤ α →
+                α ≤ 2 / 3 →
+                  |ξ| ≤ arcRadius C α X →
+                    c * α ^ 2 * X ^ 2 ≤ frequencyMass ε (arcCount ε C α) A ξ →
+                      ∃ p ∈ fractions (arcCount ε C α), E * α ^ (2 + ε) * α * X ≤ ‖balancedHat A X (point p + ξ)‖
+'GroupIntersective.equation_11_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_11_7 {h : Polynomial ℤ} (hi : IsIntersective h) {q : ℕ} {ε α ξ X C E c : ℝ} (hx : 0 < X)
+  (ha : 0 < α) (hu : α ≤ 2 / 3) (hc : 0 < c) (hC : 1 ≤ C) (hE : 0 < E) (hq : 0 < q) (hqd : ↑q ≤ arcCount ε C α)
+  (hξ : |ξ| ≤ arcRadius C α X) :
+  c * E / (C ^ h.natDegree * C) * α ^ classicalPower h.natDegree ε * X ≤
+    c * (E * α ^ (2 + ε)) * X / (↑(scale hi q) * max 1 (|ξ| * X))
+'GroupIntersective.equation_11_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.classical_progression {h : Polynomial ℤ} (hi : IsIntersective h) (hp : Lemma_5_4) {ε C c : ℝ}
+  (he : 0 < ε) (hC : 1 ≤ C) (hc : 0 < c) :
+  ∃ b,
+    0 < b ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ A ⊆ box X,
+          have α := density A X;
+          Real.exp (-F ε X) ≤ α →
+            α ≤ 2 / 3 →
+              (∃ ξ, |ξ| ≤ arcRadius C α X ∧ c * α ^ 2 * X ^ 2 ≤ frequencyMass ε (arcCount ε C α) A ξ) ∨
+                  IntervalGain A X c →
+                ∃ q n x,
+                  0 < q ∧
+                    0 < n ∧
+                      Progression X x (scale hi q) n ∧
+                        b * α ^ classicalPower h.natDegree ε * X ≤ ↑n ∧
+                          α + b * α ^ (3 + ε) ≤ density (pullback A x (scale hi q) n) ↑n
+'GroupIntersective.classical_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.absorb_power {b : ℝ} (hb : 0 < b) (t : ℝ) :
+  ∀ᶠ (R : ℝ) in Filter.atTop, ∀ (α : ℝ), 0 < α → α ≤ 2 / 3 → α ^ R ≤ b * α ^ t
+'GroupIntersective.absorb_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_11_1 {F₀ ε c : ℝ} (hf : 1 ≤ F₀) (he : 0 < ε) (hc : 0 < c) (k : ℕ) :
+  ∀ᶠ (X : ℝ) in Filter.atTop, F₀ * densityThreshold k ε X ≤ c
+'GroupIntersective.equation_11_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.classical_case {h : Polynomial ℤ} (hi : IsIntersective h) (hp : Lemma_5_4) (hm : Lemma_10_1 hi)
+  {ε c : ℝ} (he : 0 < ε) (hc : 0 < c) : ∀ᶠ (C : ℝ) in Filter.atTop, ClassicalCase hi ε c C
+'GroupIntersective.classical_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.FourierInput : Finset ℤ → ℝ → ℝ → ℝ → ℝ → Prop :=
+fun A X ε C b =>
+  have α := density A X;
+  ∃ ξ, |ξ| ≤ arcRadius C α X ∧ b * α ^ 2 * X ^ 2 ≤ frequencyMass (ε / 6) (arcCount (ε / 6) C α) A ξ
+def GroupIntersective.SparseGain : {h : Polynomial ℤ} → IsIntersective h → ℝ → ℝ → ℝ → ℝ → Finset ℤ → Prop :=
+fun {h} hi ε D d X A =>
+  have α := density A X;
+  ∃ q n x,
+    0 < q ∧
+      0 < n ∧
+        Progression X x (scale hi q) n ∧
+          ∃ j,
+            1 ≤ j ∧
+              ↑j ≤ 2 * loss α ∧
+                X * Real.exp (-D * loss α ^ (1 + ε) * ↑j) ≤ ↑n ∧
+                  α * (1 + d) ^ j ≤ density (pullback A x (scale hi q) n) ↑n
+GroupIntersective.sparse_window {ε : ℝ} (he : 0 < ε) {X : ℝ} (hx : 1 ≤ Real.log X) :
+  F ε X ≤ F (ε / 6) X ∧ weylCutoff ε X ≤ weylCutoff (ε / 6) X
+'GroupIntersective.sparse_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_12_2 {h : Polynomial ℤ} (hi : IsIntersective h) (hm : Lemma_10_1 hi) {ε : ℝ} (he : 0 < ε) :
+  ∃ C b,
+    1 ≤ C ∧
+      0 < b ∧
+        ∀ᶠ (X : ℝ) in Filter.atTop,
+          ∀ (ℓ : ℕ) (A : Finset ℤ) (c : ℝ),
+            0 < ℓ →
+              ↑ℓ ≤ weylCutoff ε X →
+                A ⊆ box X →
+                  Avoids (auxiliary hi ℓ) ↑A →
+                    c < 1 / 10 →
+                      Real.exp (-c * F ε X) < density A X →
+                        density A X ≤ c → FourierInput A X ε C b ∨ IntervalGain A X b
+'GroupIntersective.equation_12_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.sparse_interval {h : Polynomial ℤ} (hi : IsIntersective h) {ε X D d b : ℝ} (he : 0 < ε) (hx : 0 < X)
+  (hb : 0 < b) (hD : 2 + |Real.log b| ≤ D) (hd : d ≤ b) {A : Finset ℤ} (ha : 0 < density A X)
+  (hu : density A X ≤ 1 / 10) (hg : IntervalGain A X b) : SparseGain hi ε D d X A
+'GroupIntersective.sparse_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+def GroupIntersective.SparseFourier : {h : Polynomial ℤ} → IsIntersective h → ℝ → Prop :=
+fun {h} hi ε =>
+  ∀ (C b : ℝ),
+    1 ≤ C →
+      0 < b →
+        ∃ c D d,
+          0 < c ∧
+            c < 1 / 10 ∧
+              2 + |Real.log b| ≤ D ∧
+                0 < d ∧
+                  d ≤ b ∧
+                    ∀ᶠ (X : ℝ) in Filter.atTop,
+                      ∀ (ℓ : ℕ) (A : Finset ℤ),
+                        0 < ℓ →
+                          ↑ℓ ≤ weylCutoff ε X →
+                            A ⊆ box X →
+                              Avoids (auxiliary hi ℓ) ↑A →
+                                Real.exp (-c * F ε X) < density A X →
+                                  density A X ≤ c → FourierInput A X ε C b → SparseGain hi ε D d X A
+GroupIntersective.proposition_5_1_of_sparse {h : Polynomial ℤ} (hi : IsIntersective h) (hp : Lemma_5_4)
+  (hm : Lemma_10_1 hi) {ε : ℝ} (he : 0 < ε) (hsparse : SparseFourier hi ε) : Proposition_5_1 hi ε
+'GroupIntersective.proposition_5_1_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_1_1_of_sparse (hp : Lemma_5_4) (hA : Sieve.FundamentalLemma) (hw : Lemma_8_1)
+  (hB : ∀ (h : Polynomial ℤ) (hi : IsIntersective h), 2 ≤ h.natDegree → PositiveShape h → Theorem_B_ii hi)
+  (hmajor :
+    ∀ (h : Polynomial ℤ) (hi : IsIntersective h),
+      2 ≤ h.natDegree → PositiveShape h → ∀ (w : ℝ → ℝ), SmoothWeight w → Lemma_9_1 hi w)
+  (hsparse :
+    ∀ (h : Polynomial ℤ) (hi : IsIntersective h),
+      2 ≤ h.natDegree → PositiveShape h → ∀ (ε : ℝ), 0 < ε → SparseFourier hi ε) :
+  Theorem_1_1
+'GroupIntersective.theorem_1_1_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.residue_orthogonal {q : ℕ} [NeZero q] (b c : ZMod q) :
+  ∑ a ∈ Finset.range q, residuePhase b ↑a * (starRingEnd ℂ) (residuePhase c ↑a) = if b = c then ↑q else 0
+'GroupIntersective.residue_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.fourier_fiber (S : Finset ℤ) (f : ℤ → ℂ) {q : ℕ} [NeZero q] (a : ℤ) (ξ : ℝ) :
+  fourierSum S f (↑a / ↑q + ξ) = ∑ b, fourierSum (fiber S b) f ξ * residuePhase b a
+'GroupIntersective.fourier_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.fourier_fiber_energy (S : Finset ℤ) (f : ℤ → ℂ) (q : ℕ) [NeZero q] (ξ : ℝ) :
+  ∑ a ∈ Finset.range q, ‖fourierSum S f (↑a / ↑q + ξ)‖ ^ 2 = ↑q * ∑ b, ‖fourierSum (fiber S b) f ξ‖ ^ 2
+'GroupIntersective.fourier_fiber_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.block_induction {P : Finset ℤ → Prop} {X : ℝ} {s M : ℕ} (hs : 0 < s) (hM : 0 < M)
+  (hu : ∀ (A B : Finset ℤ), Disjoint A B → P A → P B → P (A ∪ B))
+  (hb : ∀ (x : ℤ) (n : ℕ), M ≤ n → n < 2 * M → block x s n ⊆ box X → P (block x s n)) (x : ℤ) (n : ℕ) (hn : M ≤ n)
+  (h : block x s n ⊆ box X) : P (block x s n)
+'GroupIntersective.block_induction' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.quiet_small {A S : Finset ℤ} {X ξ η r : ℝ} (hx : 0 < X) (hη : 0 < η) (hη' : η < 1)
+  (hm : ↑(S ∩ A).card ≤ (1 + η / 20) * density A X * ↑S.card) (hr : ∀ n ∈ S, 8 * |-↑n * ξ - r| ≤ η / 32) :
+  quiet A X ξ η S
+'GroupIntersective.quiet_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.quiet_l1 {A : Finset ℤ} {X ξ η : ℝ} {q : ℕ} [NeZero q] (hx : 0 < X) (hA : A ⊆ box X) (hη : 0 < η)
+  (h : ∀ (b : ZMod q), quiet A X ξ η (fiber (box X) b)) :
+  ∑ b, ‖fourierSum (fiber (box X) b) (balanced A X) ξ‖ ≤ 31 / 160 * η * density A X * X
+'GroupIntersective.quiet_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.quiet_class {A : Finset ℤ} {X ξ η : ℝ} {q : ℕ} [NeZero q] (hx : 0 < X) (hη : η < 1) (hq : 3 * ↑q ≤ X)
+  {b : ZMod q} (h : quiet A X ξ η (fiber (box X) b)) :
+  ‖fourierSum (fiber (box X) b) (balanced A X) ξ‖ ≤ 5 * density A X * X / ↑q
+'GroupIntersective.quiet_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.no_gain {s : ℕ} [NeZero s] {A : Finset ℤ} {X ξ η : ℝ} (hx : 0 < X) (hη : 0 < η) (hη' : η < 1)
+  (hg : ¬HasGain A s X ξ η) (b : ZMod s) : quiet A X ξ η (fiber (box X) b)
+'GroupIntersective.no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.gain_single {A : Finset ℤ} {X ξ η : ℝ} {q : ℕ} [NeZero q] (a : ℤ) (hx : 0 < X) (hA : A ⊆ box X)
+  (ha : 0 < density A X) (hη : 0 < η) (h : ∀ (b : ZMod q), quiet A X ξ η (fiber (box X) b))
+  (hbig : η * density A X * X ≤ ‖balancedHat A X (↑a / ↑q + ξ)‖) : False
+'GroupIntersective.gain_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.gain_energy {A : Finset ℤ} {X ξ η : ℝ} {q : ℕ} [NeZero q] (hx : 0 < X) (hA : A ⊆ box X)
+  (ha : 0 < density A X) (hη : 0 < η) (hη' : η < 1) (hq : 3 * ↑q ≤ X)
+  (h : ∀ (b : ZMod q), quiet A X ξ η (fiber (box X) b))
+  (hbig : η * density A X ^ 2 * X ^ 2 ≤ ∑ a ∈ Finset.range q, ‖balancedHat A X (↑a / ↑q + ξ)‖ ^ 2) : False
+'GroupIntersective.gain_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_5_4 : Lemma_5_4
+'GroupIntersective.lemma_5_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_1_1_of_sparse_inputs (hA : Sieve.FundamentalLemma) (hw : Lemma_8_1)
+  (hB : ∀ (h : Polynomial ℤ) (hi : IsIntersective h), 2 ≤ h.natDegree → PositiveShape h → Theorem_B_ii hi)
+  (hmajor :
+    ∀ (h : Polynomial ℤ) (hi : IsIntersective h),
+      2 ≤ h.natDegree → PositiveShape h → ∀ (w : ℝ → ℝ), SmoothWeight w → Lemma_9_1 hi w)
+  (hsparse :
+    ∀ (h : Polynomial ℤ) (hi : IsIntersective h),
+      2 ≤ h.natDegree → PositiveShape h → ∀ (ε : ℝ), 0 < ε → SparseFourier hi ε) :
+  Theorem_1_1
+'GroupIntersective.theorem_1_1_of_sparse_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.cube_uniform {σ : ℝ} (hσ : 1 < σ * 3) :
+  ∃ C, ∀ (A : Finset ℕ), (∀ n ∈ A, CubeFull n) → ∑ n ∈ A, ↑n ^ (-σ) ≤ C
+'GroupIntersective.cube_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.equation_12_3 {ε : ℝ} (he : 0 < ε) (he' : ε < 6) :
+  Summable fun n => if CubeFull n then qDecay 2 (ε / 6) n else 0
+'GroupIntersective.equation_12_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.split {q : ℕ} (hq : 0 < q) : Sparse.star q * Sparse.rest q = q
+'GroupIntersective.Sparse.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.star_full (q : ℕ) : CubeFull (Sparse.star q)
+'GroupIntersective.Sparse.star_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.coprime (q : ℕ) : (Sparse.star q).Coprime (Sparse.rest q)
+'GroupIntersective.Sparse.coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.divide {q : ℕ} (hq : 0 < q) (B : ℝ) :
+  q ∣ Sparse.firstModulus (Sparse.star q) B * Sparse.secondModulus q B
+'GroupIntersective.Sparse.divide' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.coprime_moduli (q : ℕ) (B : ℝ) :
+  (Sparse.firstModulus (Sparse.star q) B).Coprime (Sparse.secondModulus q B)
+'GroupIntersective.Sparse.coprime_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.equation_12_6 (A : Finset ℤ) (R : ℕ) [NeZero R] (θ : ℝ) :
+  ∑ a ∈ Finset.range R, ‖indicatorHat A (↑a / ↑R + θ)‖ ^ 2 = ↑R * ∑ b, ‖indicatorHat (Sparse.slice A b) (↑R * θ)‖ ^ 2
+'GroupIntersective.Sparse.equation_12_6' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.modulated_hat {R : ℕ} [NeZero R] {X : ℝ} {A : Finset ℤ} (b : ZMod R) (hA : A ⊆ box X)
+  (hx : 0 ≤ X) (ξ θ : ℝ) :
+  ‖indicatorHat (Sparse.slice A b) (↑R * ξ + θ)‖ = ‖fourierSum (box ↑(Sparse.length X b)) (Sparse.signal A X ξ b) θ‖
+'GroupIntersective.Sparse.modulated_hat' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.total_length_sq {X : ℝ} (R : ℕ) [NeZero R] (hx : 0 < X) (hr : ↑R ≤ X) :
+  ↑R * ∑ b, ↑(Sparse.length X b) ^ 2 ≤ 2 * X ^ 2
+'GroupIntersective.Sparse.total_length_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.family_pairwise (D B : ℝ) (t : ℕ) : (↑(Sparse.family D B t)).Pairwise Nat.Coprime
+'GroupIntersective.Sparse.family_pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.lifted_not_dvd {q a p : ℕ} {B : ℝ} (hq : 0 < q) (ha : a.Coprime q)
+  (hp : p ∈ Sparse.large q B) :
+  ¬p ^ 2 ∣ Sparse.lifted (Sparse.firstModulus (Sparse.star q) B) (Sparse.secondModulus q B) q a
+'GroupIntersective.Sparse.lifted_not_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.crt_fraction {R T q : ℕ} [NeZero R] [NeZero T] (hc : R.Coprime T) (hd : q ∣ R * T) (a : ℕ) :
+  have w := Sparse.lifted R T q a;
+  ∃ k, ↑a / ↑q = ↑(Sparse.inverseIndex T R w) / ↑R + ↑(Sparse.inverseIndex R T w) / ↑T + ↑k
+'GroupIntersective.Sparse.crt_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.residue_permutation {S : Finset ℕ} {R : ℕ} [NeZero (modulus S)] (hc : R.Coprime (modulus S))
+  (F : ℕ → ℝ) : ∑ v ∈ numerators S, F (R * v % modulus S) = ∑ a ∈ numerators S, F a
+'GroupIntersective.Sparse.residue_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.encode_inj {D B : ℝ} {t d : ℕ} {P : Finset (ℕ × ℕ)} (h : ∀ p ∈ P, Sparse.InClass D B t d p) :
+  Set.InjOn (Sparse.encode (Sparse.firstModulus t B) B) ↑P
+'GroupIntersective.Sparse.encode_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.energy_crt {D B : ℝ} {t d : ℕ} {P : Finset (ℕ × ℕ)} (h : ∀ p ∈ P, Sparse.InClass D B t d p)
+  (A : Finset ℤ) (ξ : ℝ) :
+  have R := Sparse.firstModulus t B;
+  ∑ p ∈ P, ‖indicatorHat A (point p + ξ)‖ ^ 2 ≤
+    ∑ S ∈ Finset.powersetCard d (Sparse.family D B t),
+      ∑ v ∈ numerators S, ∑ u ∈ Finset.range R, ‖indicatorHat A (↑u / ↑R + (↑v / ↑(modulus S) + ξ))‖ ^ 2
+'GroupIntersective.Sparse.energy_crt' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.equation_12_7 {t d : ℕ} {D B : ℝ} {P : Finset (ℕ × ℕ)} (h : ∀ p ∈ P, Sparse.InClass D B t d p)
+  [NeZero (Sparse.firstModulus t B)] (A : Finset ℤ) (ξ : ℝ) :
+  let R := Sparse.firstModulus t B;
+  ∑ p ∈ P, ‖indicatorHat A (point p + ξ)‖ ^ 2 ≤
+    ↑R *
+      ∑ b,
+        ∑ S ∈ Finset.powersetCard d (Sparse.family D B t),
+          ∑ a ∈ numerators S, ‖indicatorHat (Sparse.slice A b) (↑R * ξ + ↑a / ↑(modulus S))‖ ^ 2
+'GroupIntersective.Sparse.equation_12_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.level_comparison {t d : ℕ} {D B X : ℝ} {P : Finset (ℕ × ℕ)}
+  (h : ∀ p ∈ P, Sparse.InClass D B t d p) [NeZero (Sparse.firstModulus t B)] {A : Finset ℤ} (ξ : ℝ) (hA : A ⊆ box X)
+  (hx : 0 ≤ X) :
+  let R := Sparse.firstModulus t B;
+  ∑ p ∈ P, ‖indicatorHat A (point p + ξ)‖ ^ 2 ≤
+    ↑R * ∑ b, levelEnergy (Sparse.signal A X ξ b) (↑(Sparse.length X b)) (Sparse.family D B t) d
+'GroupIntersective.Sparse.level_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.fiber_refine {q s : ℕ} {X β : ℝ} {A : Finset ℤ} [NeZero s] (hs : q ∣ s)
+  (hd : Sparse.DenseFiber A X q β) : Sparse.DenseFiber A X s β
+'GroupIntersective.Sparse.fiber_refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.dense_gain {q : ℕ} [NeZero q] {X : ℝ} {A : Finset ℤ} {h : Polynomial ℤ} (hi : IsIntersective h)
+  {j : ℕ} {ε D d : ℝ} (hA : A ⊆ box X) (hx : 0 < X) (hd : 0 < d) (hd' : d ≤ 1) (hj : 1 ≤ j)
+  (hj' : ↑j ≤ 2 * loss (density A X)) (hsmall : 2 * ↑(scale hi q) ≤ X)
+  (hl : 2 * ↑(scale hi q) ≤ Real.exp (D * loss (density A X) ^ (1 + ε) * ↑j))
+  (hdense : Sparse.DenseFiber A X q (2 ^ j * density A X)) : SparseGain hi ε D d X A
+'GroupIntersective.Sparse.dense_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.dense_signal {R : ℕ} [NeZero R] {X : ℝ} {A : Finset ℤ} (b : ZMod R) (hx : 0 ≤ X) (S : Finset ℕ)
+  (r : ℤ) {ξ β : ℝ} (hβ : 0 ≤ β)
+  (hd :
+    have P := arithmeticFiber (↑(Sparse.length X b)) S r;
+    β < (∑ x ∈ P, ‖Sparse.signal A X ξ b x‖) / ↑P.card) :
+  Sparse.DenseFiber A X (R * modulus S) β
+'GroupIntersective.Sparse.dense_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.equation_12_4 {t d : ℕ} {D B X : ℝ} {A : Finset ℤ} (GS : Theorem_A) {P : Finset (ℕ × ℕ)}
+  (h : ∀ p ∈ P, Sparse.InClass D B t d p) (ξ : ℝ) (hA : A ⊆ box X) (ht : t ≠ 0) (hx : 0 < X)
+  (hr : ↑(Sparse.firstModulus t B) ≤ X) (ha : 0 < density A X) (ha' : density A X < 1 / 2) (hd : 1 ≤ d)
+  (hd' : ↑d ≤ loss (density A X) / 128)
+  (hsize :
+    ∀ (b : ZMod (Sparse.firstModulus t B)),
+      have n := ↑(Sparse.length X b);
+      1 ≤ n ∧ 2 * n ^ (-1 / 2) < density A X ∧ D ^ 2 ≤ n ^ (1 / (32 * loss (density A X)))) :
+  have α := density A X;
+  Sparse.energy A ξ P ≤ 2 * α ^ 2 * X ^ 2 * (2 ^ 13 * loss α / ↑d) ^ d ∨
+    ∃ S ⊆ Sparse.family D B t,
+      1 ≤ S.card ∧ ↑S.card ≤ 2 * loss α ∧ Sparse.DenseFiber A X (Sparse.firstModulus t B * modulus S) (2 ^ S.card * α)
+'GroupIntersective.Sparse.equation_12_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.common_modulus {Q : ℕ} {D X : ℝ} {A : Finset ℤ} {P : Finset (ℕ × ℕ)} (ξ : ℝ) (hx : 0 < X)
+  (hq : 0 < Q) (hq' : ↑Q ≤ X) (h : ∀ p ∈ P, p ∈ fractions D ∧ p.1 ∣ Q) :
+  Sparse.energy A ξ P ≤ 4 * density A X ^ 2 * X ^ 2 ∨ Sparse.DenseFiber A X Q (2 * density A X)
+'GroupIntersective.Sparse.common_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.equation_12_10 {t : ℕ} {D B : ℝ} {P : Finset (ℕ × ℕ)} (A : Finset ℤ) (ξ : ℝ) (ht : t ≠ 0)
+  (h : ∀ p ∈ P, Sparse.InClass D B t 0 p) :
+  have Q := Sparse.firstModulus t B;
+  Sparse.energy A ξ P ≤ ∑ a ∈ (Finset.range Q).erase 0, ‖indicatorHat A (↑a / ↑Q + ξ)‖ ^ 2
+'GroupIntersective.Sparse.equation_12_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.remove_background {Q : ℕ} {X ξ : ℝ} {A : Finset ℤ} (hx : 0 < X) (hA : A ⊆ box X)
+  (hξ : |ξ| ≤ 1 / (2 * ↑Q)) :
+  (∑ a ∈ (Finset.range Q).erase 0, ‖indicatorHat A (↑a / ↑Q + ξ)‖ ^ 2) / 2 ≤
+    ∑ a ∈ Finset.range Q, ‖balancedHat A X (↑a / ↑Q + ξ)‖ ^ 2 + density A X ^ 2 * ↑Q ^ 3
+'GroupIntersective.Sparse.remove_background' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.extract_cube {ε : ℝ} (he : 0 < ε) (he' : ε < 6) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (D B : ℝ) (A : Finset ℤ) (ξ M : ℝ),
+        0 ≤ M →
+          K * M < Sparse.weighted ε A ξ (Sparse.low D B) →
+            ∃ t ∈ Sparse.cubeParts (Sparse.low D B), M < Sparse.energy A ξ (Sparse.part (Sparse.low D B) t)
+'GroupIntersective.Sparse.extract_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.extract_low {ε b : ℝ} (he : 0 < ε) (he' : ε < 6) (hb : 0 < b) :
+  ∃ η,
+    0 < η ∧
+      η < 1 ∧
+        ∀ (D B ξ X : ℝ) (A : Finset ℤ),
+          0 < X →
+            0 < density A X →
+              b * density A X ^ 2 * X ^ 2 ≤ frequencyMass (ε / 6) D A ξ →
+                Sparse.weighted ε A ξ (Sparse.high D B) ≤ b / 2 * density A X ^ 2 * X ^ 2 →
+                  ∃ t,
+                    0 < t ∧
+                      ↑t ≤ D ∧
+                        have Q := Sparse.firstModulus t B;
+                        4 * η * density A X ^ 2 * X ^ 2 ≤
+                          ∑ a ∈ (Finset.range Q).erase 0, ‖indicatorHat A (↑a / ↑Q + ξ)‖ ^ 2
+'GroupIntersective.Sparse.extract_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sparse.low_progression {ε b : ℝ} {h : Polynomial ℤ} (hi : IsIntersective h) (he : 0 < ε) (he' : ε < 6)
+  (hb : 0 < b) :
+  ∃ η c,
+    0 < η ∧
+      η < 1 ∧
+        0 < c ∧
+          ∀ (D B ξ X : ℝ) (A : Finset ℤ),
+            1 ≤ X →
+              A ⊆ box X →
+                0 < density A X →
+                  b * density A X ^ 2 * X ^ 2 ≤ frequencyMass (ε / 6) D A ξ →
+                    Sparse.weighted ε A ξ (Sparse.high D B) ≤ b / 2 * density A X ^ 2 * X ^ 2 →
+                      (∀ (t : ℕ),
+                          0 < t →
+                            ↑t ≤ D →
+                              have Q := Sparse.firstModulus t B;
+                              |ξ| ≤ 1 / (2 * ↑Q) ∧ ↑Q ^ 3 ≤ η * X ^ 2 ∧ 3 * ↑Q ≤ X) →
+                        ∃ t,
+                          0 < t ∧
+                            ↑t ≤ D ∧
+                              have Q := Sparse.firstModulus t B;
+                              ∃ x n,
+                                0 < n ∧
+                                  Progression X x (scale hi Q) n ∧
+                                    c * η * X / (↑(scale hi Q) * max 1 (|ξ| * X)) ≤ ↑n ∧
+                                      (1 + η / 20) * density A X ≤ density (pullback A x (scale hi Q) n) ↑n
+'GroupIntersective.Sparse.low_progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Sieve.fundamentalLemma : Sieve.FundamentalLemma
+'GroupIntersective.Sieve.fundamentalLemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.lemma_8_1 : Lemma_8_1
+'GroupIntersective.lemma_8_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_1_1_of_estimates (hw : Lemma_8_1)
+  (hB :
+    ∀ (h : Polynomial ℤ) (hi : IsIntersective h),
+      2 ≤ h.natDegree → PositiveShape h → Theorem_B_i hi ∧ Theorem_B_ii hi) :
+  Theorem_1_1
+'GroupIntersective.theorem_1_1_of_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Rice.lemma_8_2 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) :
+  ∃ E,
+    1 ≤ E ∧
+      ∀ (ε α η : ℝ),
+        0 < ε →
+          0 < α →
+            0 < η →
+              ∀ᶠ (X : ℝ) in Filter.atTop,
+                ∀ (ℓ : ℕ) (N θ δ : ℝ),
+                  0 < ℓ →
+                    ↑ℓ ≤ weylCutoff ε X →
+                      X ^ α ≤ N →
+                        N ≤ X →
+                          1 ≤ ↑(auxiliary hi ℓ).leadingCoeff →
+                            δ * N ≤ ‖weylSum (auxiliary hi ℓ) (sieveCutoff X) N θ‖ →
+                              4 * E * (logWeight h.natDegree X * Real.exp (-F ε X)) ≤ δ →
+                                Rice.Approximable h.natDegree N θ (X ^ η)
+'GroupIntersective.Rice.lemma_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Rice.lemma_8_3 {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree)
+  (hs : PositiveShape h) {w : ℝ → ℝ} (hw : SmoothWeight w) : MinorEstimate hi w
+'GroupIntersective.Rice.lemma_8_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Rice.theorem_B_i (hw : Rice.FiniteFieldWeil) {h : Polynomial ℤ} (hi : IsIntersective h)
+  (hk : 2 ≤ h.natDegree) : Theorem_B_i hi
+'GroupIntersective.Rice.theorem_B_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_1_1_of_complete
+  (hB : ∀ (h : Polynomial ℤ) (hi : IsIntersective h), 2 ≤ h.natDegree → PositiveShape h → Theorem_B_i hi) : Theorem_1_1
+'GroupIntersective.theorem_1_1_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Rice.theorem_1_1_of_weil (hw : Rice.FiniteFieldWeil) : Theorem_1_1
+'GroupIntersective.Rice.theorem_1_1_of_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.Rice.finiteFieldWeil : Rice.FiniteFieldWeil
+'GroupIntersective.Rice.finiteFieldWeil' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_B_i {h : Polynomial ℤ} (hi : IsIntersective h) (hk : 2 ≤ h.natDegree) : Theorem_B_i hi
+'GroupIntersective.theorem_B_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_1_1 : Theorem_1_1
+'GroupIntersective.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+GroupIntersective.theorem_A : Theorem_A
+'GroupIntersective.theorem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified dependencies for GroupIntersective.theorem_1_1 [GroupIntersective.Rice.finiteFieldWeil,
+ GroupIntersective.Rice.theorem_B_i,
+ GroupIntersective.Rice.lemma_8_3,
+ GroupIntersective.Extras.lemma_9_1,
+ GroupIntersective.Extras.exceptional_product,
+ GroupIntersective.Sieve.fundamentalLemma,
+ GroupIntersective.lemma_7_4,
+ GroupIntersective.lemma_8_1,
+ ExponentialSum.norm_sum_addChar_poly_le_of_lt]

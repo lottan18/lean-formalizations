@@ -1,0 +1,53 @@
+PolynomialSzemeredi.polynomial_van_der_waerden {R : Type} [CommRing R] (s : Finset (Polynomial R))
+  (hs : ∀ p ∈ s, Polynomial.eval 0 p = 0) (C : Type) [Fintype C] :
+  ∃ B T, ∀ (χ : R → C), ∃ x ∈ B, ∃ n ∈ T, 0 < n ∧ ∀ p ∈ s, χ (x + Polynomial.eval (↑n) p) = χ x
+'PolynomialSzemeredi.polynomial_van_der_waerden' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolynomialSzemeredi.polynomial_multiple_recurrence {Ω R ι : Type} [MeasurableSpace Ω] [StandardBorelSpace Ω]
+  {μ : MeasureTheory.Measure Ω} [MeasureTheory.IsProbabilityMeasure μ] [CommRing R] [Countable R] [Module.Finite ℤ R]
+  [Module.Free ℤ R] [Fintype ι] (S : Progressions.PSZ.System R μ) {E : Set Ω} (hE : MeasurableSet E) (hμ : 0 < μ.real E)
+  (P : ι → Polynomial R) (hp : ∀ (i : ι), Polynomial.eval 0 (P i) = 0) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        c ≤ (∑ n ∈ Finset.Icc 1 N, μ.real (E ∩ ⋂ i, S.move (Polynomial.eval (↑n) (P i)) ⁻¹' E)) / ↑N
+'PolynomialSzemeredi.polynomial_multiple_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolynomialSzemeredi.polynomial_szemeredi {d k : ℕ} (P : Fin k → Fin d → Polynomial ℤ)
+  (hp : ∀ (j : Fin k) (i : Fin d), Polynomial.eval 0 (P j i) = 0) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ M,
+    0 < M ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ (A : Finset (Fin d → ℕ)),
+          (∀ z ∈ A, ∀ (i : Fin d), z i ≤ N) →
+            δ * ↑N ^ d ≤ ↑A.card →
+              ∃ x ∈ A,
+                (∀ (i : Fin d), 0 < x i) ∧
+                  ∃ t,
+                    0 < t ∧
+                      t ≤ M ∧ ∀ (j : Fin k), ∃ z ∈ A, ∀ (i : Fin d), ↑(z i) = ↑(x i) + Polynomial.eval (↑t) (P j i)
+'PolynomialSzemeredi.polynomial_szemeredi' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolynomialSzemeredi.multidimensional_szemeredi {d : ℕ} (V : Finset (Fin d → ℤ)) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ M,
+    0 < M ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ (A : Finset (Fin d → ℕ)),
+          (∀ z ∈ A, ∀ (i : Fin d), z i ≤ N) →
+            δ * ↑N ^ d ≤ ↑A.card →
+              ∃ x ∈ A, ∃ t, 0 < t ∧ t ≤ M ∧ ∀ v ∈ V, ∃ z ∈ A, ∀ (i : Fin d), ↑(z i) = ↑(x i) + v i * ↑t
+'PolynomialSzemeredi.multidimensional_szemeredi' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolynomialSzemeredi.szemeredi (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
+  ∃ M,
+    0 < M ∧
+      ∀ᶠ (N : ℕ) in Filter.atTop,
+        ∀ A ⊆ Finset.Icc 1 N, δ * ↑N ≤ ↑A.card → ∃ x ∈ A, ∃ t, 0 < t ∧ t ≤ M ∧ ∀ j < k, x + j * t ∈ A
+'PolynomialSzemeredi.szemeredi' depends on axioms: [propext, Classical.choice, Quot.sound]
+PolynomialSzemeredi.uniform_polynomial_count {d k : ℕ} (P : Progressions.Family d k) (hp : Progressions.Vanishes P)
+  {δ : ℝ} (hδ : 0 < δ) :
+  ∃ c,
+    0 < c ∧
+      ∀ᶠ (M : ℕ) in Filter.atTop,
+        ∀ (W N : ℕ) [inst : NeZero N],
+          0 < W →
+            ∀ (g : Progressions.Box d N → ℝ),
+              (∀ (x : Progressions.Box d N), 0 ≤ g x ∧ g x ≤ 1) → δ ≤ Progressions.mass g → c ≤ Progressions.avg P W M g
+'PolynomialSzemeredi.uniform_polynomial_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 916 theorems in 73 local modules.

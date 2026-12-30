@@ -1,0 +1,19 @@
+Freiman.three_k_minus_four {A : Finset ℤ} {b : ℕ} (he : (A + A).card = 2 * A.card - 1 + b)
+  (hs : (A + A).card ≤ 3 * A.card - 4) : ∃ x d, 0 < d ∧ A ⊆ Early.SumProduct.arithmetic x d (A.card + b)
+'Freiman.three_k_minus_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Freiman.three_k_minus_three {A : Finset ℤ} (hk : 7 ≤ A.card) (hs : (A + A).card ≤ 3 * A.card - 3) :
+  (∃ x d, 0 < d ∧ A ⊆ Early.SumProduct.arithmetic x d (2 * A.card + 1)) ∨
+    ∃ x y d m n,
+      0 < d ∧
+        0 < m ∧
+          0 < n ∧
+            Disjoint (Early.SumProduct.arithmetic x d m) (Early.SumProduct.arithmetic y d n) ∧
+              A = Early.SumProduct.arithmetic x d m ∪ Early.SumProduct.arithmetic y d n
+'Freiman.three_k_minus_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Freiman.products_two {A : Finset ℝ} {b : ℕ} (hp : ∀ a ∈ A, 0 < a) (he : (A * A).card = 2 * A.card - 1 + b)
+  (h : (A * A).card ≤ 3 * A.card - 4) : ∃ x r, 0 < x ∧ 1 < r ∧ A ⊆ Early.SumProduct.geometric x r (A.card + b)
+'Freiman.products_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Freiman.products_three {A : Finset ℝ} (hp : ∀ a ∈ A, 0 < a) (hk : 7 ≤ A.card) (h : (A * A).card ≤ 3 * A.card - 3) :
+  (∃ x r, 0 < x ∧ 1 < r ∧ A ⊆ Early.SumProduct.geometric x r (2 * A.card + 1)) ∨ Early.SumProduct.TwoRealGP A
+'Freiman.products_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 818 theorems in 50 local modules.

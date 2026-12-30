@@ -1,0 +1,11 @@
+name = "function-field-sarkozy"
+version = "0.1.0"
+defaultTargets = ["FunctionFieldSarkozy"]
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "dededb26c6db71b8847698487a26eecb6cfa095f"
+
+[[lean_lib]]
+name = "FunctionFieldSarkozy"

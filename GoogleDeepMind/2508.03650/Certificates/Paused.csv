@@ -1,0 +1,9 @@
+N,bound,generator,cap,depth,penalty,budget,parts_checked,parts_generated,generation_complete,conditional_reduction_checked
+235,46,balanced,12,5,12,130,115,750,yes,no
+241,47,batch,4,6,12,130,161,161,yes,yes
+247,48,batch,4,8,12,130,0,168,yes,no
+252,49,batch,3,10,12,130,25,118,yes,no
+257,50,batch,3,10,12,130,62,62,yes,yes
+262,51,batch,3,10,12,130,50,50,yes,yes
+282,54,balanced,12,7,4,130,2,377,no,no
+300,58,balanced,12,9,12,130,58,58,yes,no

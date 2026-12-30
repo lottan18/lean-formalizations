@@ -1,0 +1,14 @@
+Kitaoka.lower_bound {k d : ℕ} {Δ : Fin (k + 1) → LottTheorems.Simplex.Point d} (hK : 3 ≤ k + 1)
+  (hd : 4 * (k + 1) + 4 ≤ d) (hne : LottTheorems.Simplex.Nondegenerate Δ) : LottTheorems.Simplex.KitaokaLowerBound Δ
+'Kitaoka.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kitaoka.simplex_count {k d : ℕ} {Δ : Fin (k + 1) → LottTheorems.Simplex.Point d} (hK : 3 ≤ k + 1)
+  (hd : 4 * (k + 1) + 4 ≤ d) (hne : LottTheorems.Simplex.Nondegenerate Δ) :
+  ∃ c > 0,
+    ∃ D n₀,
+      ∀ (N R : ℕ),
+        0 < R →
+          n₀ ≤ R ^ 2 →
+            4 * D * R ≤ N →
+              c * ↑N ^ d * ↑R ^ (k * (d - (k + 1))) ≤ LottTheorems.Simplex.weightedCount Δ N R fun x x_1 => 1
+'Kitaoka.simplex_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 2789 theorems in 251 local modules.

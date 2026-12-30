@@ -1,0 +1,119 @@
+LEAN_NUM_THREADS 1
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+2026-12-29T19:47:07Z Squares.GaussAlgebra Squares.CompleteSum
+✔ [2643/2644] Built Squares.CompleteSum
+✔ [2644/2644] Built Squares.GaussAlgebra
+Build completed successfully.
+2026-12-29T19:48:39Z Squares.DivisorRoot Squares.GaussBounds
+✔ [2796/2808] Built Squares.DivisorRoot
+✔ [2808/2808] Built Squares.GaussBounds
+Build completed successfully.
+2026-12-29T19:50:05Z Squares.Weights Squares.Witness
+✔ [2817/2818] Built Squares.Witness
+✔ [2818/2818] Built Squares.Weights
+Build completed successfully.
+2026-12-29T19:50:53Z ExternalPNT.PNTSobolev ExternalPNT.PNTSupport
+✔ [2387/2388] Built ExternalPNT.PNTSupport
+✔ [2388/2388] Built ExternalPNT.PNTSobolev
+Build completed successfully.
+2026-12-29T19:51:05Z Squares.DivisorBound Squares.GaussReduction
+✔ [1755/1924] Built Squares.DivisorBound
+✔ [2811/2811] Built Squares.GaussReduction
+Build completed successfully.
+2026-12-29T19:51:14Z Squares.LowerBound Squares.Polynomial
+✔ [2794/2819] Built Squares.LowerBound
+✔ [2819/2819] Built Squares.Polynomial
+Build completed successfully.
+2026-12-29T19:51:24Z Squares.PrimeEstimates ExternalPNT.PNTAsymptotics
+✔ [2821/2822] Built ExternalPNT.PNTAsymptotics
+✔ [2822/2822] Built Squares.PrimeEstimates
+Build completed successfully.
+2026-12-29T19:51:37Z ExternalPNT.PNTFourier ExternalPNT.PNTSmoothExistence
+✔ [2491/2530] Built ExternalPNT.PNTFourier
+✔ [2530/2530] Built ExternalPNT.PNTSmoothExistence
+Build completed successfully.
+2026-12-29T19:51:47Z Squares.ArithmeticWeights Squares.Chebyshev
+✔ [2825/2826] Built Squares.Chebyshev
+✔ [2826/2826] Built Squares.ArithmeticWeights
+Build completed successfully.
+2026-12-29T19:52:00Z Squares.CompoundPoisson Squares.Corollary
+✔ [2811/2817] Built Squares.CompoundPoisson
+✔ [2817/2817] Built Squares.Corollary
+Build completed successfully.
+2026-12-29T19:52:14Z Squares.Gaussian Squares.Harnack
+✔ [2932/2935] Built Squares.Gaussian
+✔ [2935/2935] Built Squares.Harnack
+Build completed successfully.
+2026-12-29T19:52:34Z Squares.LowerReduction Squares.Mobius
+✔ [2820/2821] Built Squares.Mobius
+✔ [2821/2821] Built Squares.LowerReduction
+Build completed successfully.
+2026-12-29T19:52:49Z Squares.ResidueDecomposition Squares.Statements
+✔ [2811/2812] Built Squares.Statements
+✔ [2812/2812] Built Squares.ResidueDecomposition
+Build completed successfully.
+2026-12-29T19:52:59Z Squares.TailProduct ExternalPNT.WienerCore
+✔ [2825/2863] Built Squares.TailProduct
+⚠ [3233/3233] Built ExternalPNT.WienerCore
+warning: ././././ExternalPNT/WienerCore.lean:1294:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ExternalPNT/WienerCore.lean:1956:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Build completed successfully.
+2026-12-29T19:53:21Z Squares.ArithmeticApproximation Squares.Asymptotic
+✔ [2848/2849] Built Squares.Asymptotic
+✔ [2849/2849] Built Squares.ArithmeticApproximation
+Build completed successfully.
+2026-12-29T19:53:32Z Squares.Dirichlet Squares.GaussianExpansion
+✔ [2801/2810] Built Squares.Dirichlet
+✔ [2937/2937] Built Squares.GaussianExpansion
+Build completed successfully.
+2026-12-29T19:53:45Z Squares.LocalMeasure Squares.LowerAnalytic
+✔ [2818/2819] Built Squares.LocalMeasure
+✔ [2855/2855] Built Squares.LowerAnalytic
+Build completed successfully.
+2026-12-29T19:54:06Z ExternalPNT.ArithmeticProgressionWeightedPNT Squares.LowerMeasure
+⚠ [3229/3246] Replayed ExternalPNT.WienerCore
+warning: ././././ExternalPNT/WienerCore.lean:1294:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ExternalPNT/WienerCore.lean:1956:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3237/3256] Built ExternalPNT.ArithmeticProgressionWeightedPNT
+✔ [3256/3256] Built Squares.LowerMeasure
+Build completed successfully.
+2026-12-29T19:54:19Z Squares.UpperAsymptotic Squares.UpperConstruction
+✔ [2833/2887] Built Squares.UpperAsymptotic
+✔ [2955/2955] Built Squares.UpperConstruction
+Build completed successfully.
+2026-12-29T19:54:33Z Squares.UpperParameters ExternalPNT.ArithmeticProgressionChebyshevPNT
+✔ [2847/2885] Built Squares.UpperParameters
+⚠ [3244/3246] Replayed ExternalPNT.WienerCore
+warning: ././././ExternalPNT/WienerCore.lean:1294:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ExternalPNT/WienerCore.lean:1956:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3246/3246] Built ExternalPNT.ArithmeticProgressionChebyshevPNT
+Build completed successfully.
+2026-12-29T19:54:46Z Squares.LowerAsymptotic Squares.UpperError
+✔ [2859/2985] Built Squares.LowerAsymptotic
+✔ [2985/2985] Built Squares.UpperError
+Build completed successfully.
+2026-12-29T19:55:06Z Squares.LowerTheorem Squares.UpperTheorem
+⚠ [3256/3275] Replayed ExternalPNT.WienerCore
+warning: ././././ExternalPNT/WienerCore.lean:1294:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ExternalPNT/WienerCore.lean:1956:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3270/3286] Built Squares.LowerTheorem
+✔ [3286/3286] Built Squares.UpperTheorem
+Build completed successfully.
+All modules compiled. Checking project root.
+⚠ [3278/3288] Replayed ExternalPNT.WienerCore
+warning: ././././ExternalPNT/WienerCore.lean:1294:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ExternalPNT/WienerCore.lean:1956:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3287/3288] Built Squares
+Build completed successfully.
+All modules and root built.

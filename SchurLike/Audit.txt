@@ -1,0 +1,51 @@
+Passed. Audited 252 declarations, including 218 theorem declarations, in 13 modules with declarations.
+def SchurLike.Solution : {r : ℕ} → (ℕ → Fin r) → ℕ → ℕ → Prop :=
+fun {r} φ N m =>
+  ∃ c xs ys,
+    xs.length = m + 1 ∧
+      ys.length = m ∧ (∀ a ∈ xs, SchurLike.Good φ N c a) ∧ (∀ a ∈ ys, SchurLike.Good φ N c a) ∧ xs.sum = ys.sum
+def SchurLike.Good : {r : ℕ} → (ℕ → Fin r) → ℕ → Fin r → ℕ → Prop :=
+fun {r} φ N c a => a ∈ Finset.Icc 1 N ∧ φ a = c
+def SchurLike.Forces : ℕ → ℕ → ℕ → Prop :=
+fun m r N => ∀ (φ : ℕ → Fin r), SchurLike.Solution φ N m
+def SchurLike.S : ℕ → ℕ → ℕ :=
+fun m r => sInf {N | SchurLike.Forces m r N}
+SchurLike.lemma_2 {r m N : ℕ} (φ : ℕ → Fin r) {H : Finset ℕ} {v i j : ℕ} {c : Fin r} (hH : H ⊆ Finset.Icc 1 (N + 1))
+  (hv : v ∈ H) (hfree : ¬SchurLike.Solution φ N m) (hi : i ≤ m) : SchurLike.Independent φ c (SchurLike.Z φ H v c i j)
+SchurLike.lemma_3 {r : ℕ} (φ : ℕ → Fin r) (H : Finset ℕ) (v : ℕ) (c : Fin r) (i j : ℕ) :
+  SchurLike.neighbors φ H c (SchurLike.Z φ H v c i j) ⊆
+    SchurLike.Z φ H v c (i + 1) j ∪ SchurLike.Z φ H v c (i + 1) (j + 1)
+SchurLike.proposition_4 {r m N : ℕ} (φ : ℕ → Fin r) (hm : 1 ≤ m) (hfree : ¬SchurLike.Solution φ N m) (H : Finset ℕ)
+  (hH : H ⊆ Finset.Icc 1 (N + 1)) : SchurLike.mass φ m H H ≤ 1
+SchurLike.weighted_induction {r m N : ℕ} (φ : ℕ → Fin r) (hm : 1 ≤ m) (hfree : ¬SchurLike.Solution φ N m) (H : Finset ℕ)
+  (hH : H ⊆ Finset.Icc 1 (N + 1)) : SchurLike.mass φ m H H ≤ 1 ∧ (1 < H.card → SchurLike.mass φ m H H < 1)
+SchurLike.theorem_1_interval {r m N : ℕ} (hr : 1 ≤ r) (hm : 1 ≤ m)
+  (h : ∏ k ∈ Finset.Icc 1 r, (1 + 2 * ↑k ^ (↑m)⁻¹) ≤ ↑N) (φ : ↥(Finset.Icc 1 N) → Fin r) :
+  ∃ c x y, (∀ (i : Fin (m + 1)), φ (x i) = c) ∧ (∀ (j : Fin m), φ (y j) = c) ∧ ∑ i, ↑(x i) = ∑ j, ↑(y j)
+SchurLike.theorem_1 {r m N : ℕ} (hm : 1 ≤ m) (h : ∏ k ∈ Finset.Icc 1 r, (1 + 2 * ↑k ^ (↑m)⁻¹) ≤ ↑N) (φ : ℕ → Fin r) :
+  SchurLike.Solution φ N m
+SchurLike.equation_2 {r m : ℕ} (hr : 1 ≤ r) (hm : 1 ≤ m) :
+  ↑(SchurLike.S m r) < ∏ k ∈ Finset.Icc 1 r, (1 + 2 * ↑k ^ (↑m)⁻¹) ∧
+    ∏ k ∈ Finset.Icc 1 r, (1 + 2 * ↑k ^ (↑m)⁻¹) ≤ 3 ^ r * ↑r.factorial ^ (↑m)⁻¹
+SchurLike.fixed_m {m : ℕ} (hm : 1 ≤ m) :
+  ∃ e,
+    Filter.Tendsto (fun r => e r / ↑r) Filter.atTop (nhds 0) ∧
+      ∀ (r : ℕ), 1 ≤ r → ↑(SchurLike.S m r) ≤ 2 ^ (↑r + e r) * ↑r.factorial ^ (↑m)⁻¹
+SchurLike.growing_m (M : ℕ → ℕ) (hm : ∀ᶠ (r : ℕ) in Filter.atTop, 1 ≤ M r)
+  (h : Filter.Tendsto (fun r => ↑(M r) / Real.log ↑r) Filter.atTop Filter.atTop) :
+  ∃ e,
+    Filter.Tendsto (fun r => e r / ↑r) Filter.atTop (nhds 0) ∧
+      ∀ᶠ (r : ℕ) in Filter.atTop, ↑(SchurLike.S (M r) r) ≤ 3 ^ (↑r + e r)
+SchurLike.lower_bound {r m : ℕ} (hr : 1 ≤ r) (hm : 1 ≤ m) : 2 ^ r ≤ SchurLike.S m r
+SchurLike.Refined.weighted {r N m : ℕ} (φ : ℕ → Fin r) (hm : 1 ≤ m) (hf : ¬SchurLike.Solution φ N m) (H : Finset ℕ)
+  (hH : H ⊆ Finset.Icc 1 (N + 1)) : SchurLike.Refined.total φ m H H ≤ 1
+SchurLike.Refined.S_le_product {m : ℕ} (hm : 1 ≤ m) (r : ℕ) : ↑(SchurLike.S m r) ≤ SchurLike.Refined.product m r
+SchurLike.sharper_product {r m : ℕ} (hr : 1 ≤ r) (hm : 1 ≤ m) :
+  ↑(SchurLike.S m r) ≤ 5 * ∏ k ∈ Finset.Icc 3 r, (1 + 2 ^ (1 - (↑m)⁻¹) * ↑k ^ (↑m)⁻¹)
+'SchurLike.theorem_1_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurLike.theorem_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurLike.equation_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurLike.fixed_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurLike.growing_m' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurLike.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SchurLike.sharper_product' depends on axioms: [propext, Classical.choice, Quot.sound]

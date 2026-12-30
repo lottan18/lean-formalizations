@@ -1,0 +1,34 @@
+FiniteTransference.dense_model.{u_1} {ε : ℝ} (hε : 0 < ε) :
+  ∃ K η,
+    0 < η ∧
+      ∀ (α : Type u_1) [inst : Fintype α] [Nonempty α] (F : Set (α → ℝ)),
+        (∀ u ∈ F, ∀ (x : α), |u x| ≤ 1) →
+          ∀ (ν : α → ℝ),
+            (∀ j ≤ K,
+                ∀ (U : Fin j → α → ℝ),
+                  (∀ (i : Fin j), U i ∈ F) → |(∑ x, (ν x - 1) * ∏ i, U i x) / ↑(Fintype.card α)| ≤ η) →
+              ∀ (f : α → ℝ),
+                (∀ (x : α), 0 ≤ f x ∧ f x ≤ ν x) →
+                  ∃ g, (∀ (x : α), 0 ≤ g x ∧ g x ≤ 1) ∧ ∀ u ∈ F, |(∑ x, (f x - g x) * u x) / ↑(Fintype.card α)| ≤ ε
+'FiniteTransference.dense_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteTransference.gowers_cauchy_schwarz.{u_1, u_2, u_3} {I : Type u_1} {J : Type u_2} {G : Type u_3} [Fintype I]
+  [DecidableEq I] [Fintype J] [Fintype G] [AddCommGroup G] (D : (I → J) → G) (F : (I → Bool) → G → ℝ) :
+  |Progressions.GCS.cube D F| ^ Fintype.card (I → Bool) ≤ ∏ v, |Progressions.GCS.cube D fun x => F v|
+'FiniteTransference.gowers_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+FiniteTransference.bounded_concatenation (d m s : ℕ) (hd : 0 < d) (hm : 0 < m) (hs : 0 < s) :
+  ∃ t,
+    0 < t ∧
+      ∀ (a : ℝ),
+        0 < a →
+          ∃ κ,
+            0 < κ ∧
+              ∀ᶠ (H : ℕ) in Filter.atTop,
+                ∀ (M N V : ℕ) [inst : NeZero N],
+                  H ^ (2 * m + 1) ≤ M →
+                    ∀ (Q : Progressions.Reference.Slopes s d) (μ : Fin s → Progressions.PET.Mon),
+                      Progressions.Reference.Eligible m V Q →
+                        Progressions.Reference.Selection Q μ →
+                          Progressions.Repair.Concatenation M H (Progressions.Reference.variableBox N H m Q)
+                            (Progressions.Reference.fixedBox N t Q μ) a κ
+'FiniteTransference.bounded_concatenation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Passed. Audited 1057 theorems in 92 local modules.

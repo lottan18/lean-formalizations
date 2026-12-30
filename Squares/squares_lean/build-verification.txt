@@ -1,0 +1,15 @@
+✔ [3278/3288] Built ExternalPNT.PNTSupport
+✔ [3279/3288] Built ExternalPNT.PNTAsymptotics
+✔ [3280/3288] Built ExternalPNT.PNTSmoothExistence
+✔ [3281/3288] Built ExternalPNT.PNTSobolev
+✔ [3282/3288] Built ExternalPNT.PNTFourier
+⚠ [3283/3288] Built ExternalPNT.WienerCore
+warning: ././././ExternalPNT/WienerCore.lean:1294:15: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: ././././ExternalPNT/WienerCore.lean:1956:90: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3284/3288] Built ExternalPNT.ArithmeticProgressionWeightedPNT
+✔ [3285/3288] Built ExternalPNT.ArithmeticProgressionChebyshevPNT
+✔ [3286/3288] Built Squares.LowerTheorem
+✔ [3287/3288] Built Squares
+Build completed successfully.

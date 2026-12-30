@@ -1,0 +1,7 @@
+Google DeepMind, PaperLib v4.36.0, Apache License 2.0.
+https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/NumberTheory/Sieve
+
+Local adaptations for Lean and mathlib 4.33.1. The upstream library
+uses the beta sieve to prove the superexponential fundamental lemma.
+
+Lean 4.33 changes include the earlier Mathlib.Data.Real.Basic import and the identity for the cardinality of the deduplicated list of prime factors.

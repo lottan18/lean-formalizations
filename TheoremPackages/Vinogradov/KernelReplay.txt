@@ -1,0 +1,43 @@
+Lean 4.33.1
+Fresh compilation of 36 proof modules and Audit.lean using the pinned mathlib.
+The replay covers the 36 proof modules.
+
+Passed. Audited 312 theorems in 36 local modules.
+Fresh build complete 37
+replaying Vinogradov
+replaying OddPowers.Vinogradov
+replaying OddPowers.VMVTStep
+replaying OddPowers.VMVTSlope
+replaying OddPowers.VMVTScale
+replaying OddPowers.VMVTReduce
+replaying OddPowers.VMVTProjection
+replaying OddPowers.VMVTOne
+replaying OddPowers.VMVTMoves
+replaying OddPowers.VMVTMesh
+replaying OddPowers.VMVTJetsField
+replaying OddPowers.VMVTJetsExpansion
+replaying OddPowers.VMVTJetsDigit
+replaying OddPowers.VMVTJetsDefs
+replaying OddPowers.VMVTJets
+replaying OddPowers.VMVTIteration
+replaying OddPowers.VMVTImproveEnvelope
+replaying OddPowers.VMVTImprove
+replaying OddPowers.VMVTHolderProducts
+replaying OddPowers.VMVTHolderBasic
+replaying OddPowers.VMVTHolder
+replaying OddPowers.VMVTGrid
+replaying OddPowers.VMVTDefs
+replaying OddPowers.VMVTCountEnergy
+replaying OddPowers.VMVTCount
+replaying OddPowers.VMVTCost
+replaying OddPowers.VMVTCorrelation
+replaying OddPowers.VMVTBroadSlices
+replaying OddPowers.VMVTBroadPointwise
+replaying OddPowers.VMVTBroadClasses
+replaying OddPowers.VMVTBroad
+replaying OddPowers.VMVTBoost
+replaying OddPowers.VMVTBase
+replaying OddPowers.VMVTAllGrid
+replaying OddPowers.VMVTAll
+replaying OddPowers.VMVT
+Kernel replay passed
