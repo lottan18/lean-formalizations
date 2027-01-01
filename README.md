@@ -1,10 +1,8 @@
-# AI disclosure
+# Lean formalizations
 
-**Andrew Lott did not write any of the Lean code or proof notes for this project.**
+This repository contains formalizations of results from 16 arXiv manuscripts authored or coauthored by Andrew Lott.
 
-OpenAI Codex generated 100% of the new Lean code, wrote the notes from the Lean proofs and verification output, and created this repository. Third-party formalizations and libraries are credited separately.
-
-**Project credit**  Codex (6.3 Astra Ultra)
+**All new Lean code in this repository is AI-generated.**
 
 [All 16 papers](#papers) · [Major theorem imports](#major-theorem-imports) · [Verification records](STATUS.md) · [Build instructions](BUILD.md)
 
